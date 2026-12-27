@@ -55,6 +55,20 @@ and spends nothing; these numbers verify the pipeline, not model quality.
 caught, 10/10 normal phrases cleared. Question bank validation: 161/161
 curated questions valid (12 categories; 44 junior, 53 semi-senior, 64 senior).
 
+## First real run (2026-12-27)
+
+One live candidate/weak run against SenseNova (`sensenova-6.8-flash-lite`)
+was executed with the user's approval. The first attempt exposed an
+inverted mode mapping in the runner code (both sides acted as candidates,
+4 word-limit violations, judge returned empty content). After fixing the
+mapping in code — prompt templates were not touched — a second approved
+run completed with **judge verdict pass and 0 code violations**, although
+the session itself stayed incomplete (the agent never got to ask a
+question within 14 turns; the report honestly records
+`complete: false`). Findings are logged for the prompt-tuning phase
+(`docs/trazabilidad/T09_primera_corrida_real.md`, `T11_alineacion_modos.md`).
+Dry suite: 9/9 pass.
+
 ## Data
 
 See `data/database/README.md`. Questions are plain JSON files — no database
