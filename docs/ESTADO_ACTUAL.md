@@ -16,7 +16,9 @@
 - P08: `app/judge.py` + `run_sim.py`; suite dry 9/9 pass, 0 violaciones.
 - P10 (autoverificación del mismo agente): 32/32 tests, sin claves en repo ni logs, archivos privados fuera de git. Falta el verificador independiente.
 - P13: README final en inglés con resultados reales y límites honestos.
-- Trazabilidad T01–T08, T09–T13 en `docs/trazabilidad/` (privado).
+- P14: pantalla web (`python -m app.server --dry`) con chat dry en el navegador, Call me tras flags y topes, capturas reales en 360/768/1280 px sin scroll horizontal.
+- P14B: botón de llamada desde el navegador + token JWT de 10 min tras flags (apagado por defecto); guía oficial leída y anotada en T14B. Falta cuenta de Twilio para probarlo en vivo.
+- Trazabilidad T01–T14B en `docs/trazabilidad/` (privado).
 
 ## Siguiente
 P12 en vivo: cuando den el cupo de Twilio, rellenar `TWILIO_*`, exponer el adaptador por HTTPS y probar una llamada real (el adaptador ya existe: `app/twilio_adapter.py`). Opcional: verificador independiente (P10 lo hizo el mismo agente).
