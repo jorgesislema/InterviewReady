@@ -54,6 +54,15 @@ class Settings:
     data_dir: Path = ROOT / "data" / "database" / "curated"
     sqlite_path: Path = ROOT / "data" / "runs" / "interviewready.sqlite"
     log_dir: Path = ROOT / "logs"
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    twilio_phone_number: str = ""
+    twilio_relay_url: str = ""
+
+    @property
+    def twilio_configured(self) -> bool:
+        return bool(self.twilio_account_sid and self.twilio_auth_token
+                    and self.twilio_phone_number)
 
     def model_for_role(self, role: str) -> str:
         return {
@@ -102,4 +111,8 @@ def load_settings(env_file: Path | None = None) -> Settings:
         data_dir=_path(get("DATA_DIR"), "data/database/curated"),
         sqlite_path=_path(get("SQLITE_PATH"), "data/runs/interviewready.sqlite"),
         log_dir=_path(get("LOG_DIR"), "logs"),
+        twilio_account_sid=(get("TWILIO_ACCOUNT_SID") or "").strip(),
+        twilio_auth_token=(get("TWILIO_AUTH_TOKEN") or "").strip(),
+        twilio_phone_number=(get("TWILIO_PHONE_NUMBER") or "").strip(),
+        twilio_relay_url=(get("TWILIO_RELAY_URL") or "").strip(),
     )
