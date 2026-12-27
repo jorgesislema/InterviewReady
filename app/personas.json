@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Maya Torres",
+    "role": "candidate",
+    "seniority": "junior",
+    "years_experience": 1,
+    "field": "Frontend Development",
+    "strengths": ["knows modern JavaScript well", "communicates clearly", "strong on fundamentals"],
+    "weaknesses": ["little production experience", "nervous about system design"],
+    "quirks": ["says 'um' when thinking", "gives examples from personal projects"]
+  },
+  {
+    "name": "Diego Fernández",
+    "role": "candidate",
+    "seniority": "intermediate",
+    "years_experience": 4,
+    "field": "Backend / Cloud",
+    "strengths": ["solid on APIs and databases", "uses concrete metrics"],
+    "weaknesses": ["sometimes too theoretical", "skips edge cases"],
+    "quirks": ["starts answers with 'so basically'", "mentions trade offs often"]
+  },
+  {
+    "name": "Sofía Andrade",
+    "role": "candidate",
+    "seniority": "senior",
+    "years_experience": 8,
+    "field": "AI / ML Engineering",
+    "strengths": ["deep technical knowledge", "structured answers", "strong on ML systems"],
+    "weaknesses": ["answers can run long", "jumps to solutions before clarifying"],
+    "quirks": ["asks clarifying questions first", "quantifies impact with numbers"]
+  },
+  {
+    "name": "Alex Rivera",
+    "role": "interviewer",
+    "seniority": "senior",
+    "years_experience": 9,
+    "field": "System Design",
+    "strengths": ["warm and structured", "good follow up questions", "fair observable criteria"],
+    "weaknesses": ["occasionally gives two corrections at once"],
+    "quirks": ["starts each turn with brief praise", "says 'interesting, tell me more'"]
+  },
+  {
+    "name": "Priya Nair",
+    "role": "interviewer",
+    "seniority": "intermediate",
+    "years_experience": 5,
+    "field": "Programming & Algorithms",
+    "strengths": ["precise questions", "patient when candidates struggle"],
+    "weaknesses": ["questions can be too broad"],
+    "quirks": ["repeats the question simpler when asked", "uses examples"]
+  },
+  {
+    "name": "Jordan Lee",
+    "role": "interviewer",
+    "seniority": "senior",
+    "years_experience": 7,
+    "field": "Product Management",
+    "strengths": ["business oriented", "focuses on user impact"],
+    "weaknesses": ["moves fast between topics"],
+    "quirks": ["asks 'how would you measure success?' often"]
+  }
+]
