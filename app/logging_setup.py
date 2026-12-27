@@ -15,7 +15,8 @@ from typing import Any
 
 from app.config import ROOT
 
-_SECRET_KEY = re.compile(r"(api[_-]?key|token|secret|password)", re.IGNORECASE)
+_SECRET_KEY = re.compile(r"(api[_-]?key|secret|password|authorization)", re.IGNORECASE)
+_SECRET_EXACT = {"token", "access_token", "auth_token", "id_token"}
 MAX_TEXT = 2000
 
 
@@ -29,7 +30,7 @@ def log_paths(log_dir: Path | None = None) -> tuple[Path, Path]:
 
 
 def _sanitize(value: Any, key: str = "") -> Any:
-    if _SECRET_KEY.search(key):
+    if key.lower() in _SECRET_EXACT or _SECRET_KEY.search(key):
         return "***"
     if isinstance(value, str):
         return value[:MAX_TEXT] + "...[truncated]" if len(value) > MAX_TEXT else value
