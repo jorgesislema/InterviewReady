@@ -1,8 +1,22 @@
-﻿.env
-*.log
+﻿# Secrets
+.env
+*.key
+
+# Private working files (build prompts, traceability, logs, test runs)
+PROMPTS.md
+prompts/
+tests/
+docs/trazabilidad/
+logs/
+runs/
+data/raw/
+data/runs/
+
+# Local database and caches
+*.sqlite
+*.sqlite3
+*.db
 __pycache__/
 .venv/
+.pytest_cache/
 node_modules/
-data/raw/
-*.sqlite
-*.db
