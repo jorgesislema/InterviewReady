@@ -34,6 +34,18 @@ stored in SQLite (`data/runs/interviewready.sqlite`). Real model mode needs a
 filled `.env` (copy `.env.example`) and typing `approved` before the run;
 per-run and total call caps are enforced in code.
 
+### Twilio adapter (phase 2, thin)
+
+```bash
+uvicorn app.twilio_adapter:app --port 8000
+```
+
+Endpoints: `GET /health`, `POST /voice` (Twilio webhook; answers 503 until
+the hackathon credit/credentials are configured, then returns Conversation
+Relay TwiML), `WS /twilio/relay` (stub until the credit lands), and
+`POST /preview-call` (dry preview through the same conversation runner;
+real model calls are refused here and must use the CLI approval flow).
+
 ## Dry suite results (last verified run)
 
 Category `system_design`, level `intermediate`, seed 1. Dry mode is scripted
@@ -88,7 +100,8 @@ Raw source files are not published (third-party licenses not yet reviewed).
 
 ## Honest limits
 
-- Text simulator only: no voice, no Twilio number yet (phase 2 needs the credit).
+- Text simulator first; the Twilio webhook/relay adapter exists but live
+  voice needs the hackathon credit (no number yet).
 - `--dry` runs are scripted; quality numbers for the real model land with P09.
 - Pronunciation is not scored: it cannot be measured from text.
 - Legality of interview questions is decided by fixed code rules, never by the model.
