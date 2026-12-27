@@ -19,7 +19,7 @@
 - Trazabilidad T01–T08, T09–T13 en `docs/trazabilidad/` (privado).
 
 ## Siguiente
-P12 (adaptador Twilio, cuando den el cupo). Opcional: más corridas reales con `approved` para verificar otros modos/perfiles; la sesión actual toca el tope de 14 turnos antes del cierre del agente.
+P12 en vivo: cuando den el cupo de Twilio, rellenar `TWILIO_*`, exponer el adaptador por HTTPS y probar una llamada real (el adaptador ya existe: `app/twilio_adapter.py`). Opcional: verificador independiente (P10 lo hizo el mismo agente).
 
 ## P09 — primera corrida real (2026-12-27, con `aprobado` del usuario)
 Corrida candidate/weak/system_design/intermediate ejecutada contra SenseNova; el flujo falló (ambos roles actuaron como candidatos, bucle de repeticiones, 4 violaciones word_limit, juez sin JSON válido). Detalle y citas en T09. Sin correcciones de prompts.
