@@ -99,7 +99,8 @@ class LLMClient:
 
     # -- chat -----------------------------------------------------------------
     def chat(self, role: str, messages: list[dict], tools: list[dict] | None = None,
-             run_id: str = "default") -> dict:
+             run_id: str = "default", _length_retry: bool = False,
+             _max_tokens_override: int | None = None) -> dict:
         started = time.time()
         if self.dry:
             content = {"agent": DRY_AGENT, "user_sim": DRY_USER,
@@ -123,7 +124,7 @@ class LLMClient:
         payload = {
             "model": self.settings.model_for_role(role),
             "messages": messages,
-            "max_tokens": self.settings.max_tokens_per_reply,
+            "max_tokens": _max_tokens_override or self.settings.max_tokens_per_reply,
         }
         if tools:
             payload["tools"] = tools
@@ -145,7 +146,21 @@ class LLMClient:
                 log_model_call(run_id, "llm_client", "chat", {
                     "role": role, "model": payload["model"],
                     "tokens": usage.get("total_tokens"),
+                    "finish_reason": body["choices"][0].get("finish_reason"),
+                    "content_chars": len(message.get("content") or ""),
                     "ms": int((time.time() - started) * 1000)}, log_dir=self.settings.log_dir)
+                if (not _length_retry
+                        and body["choices"][0].get("finish_reason") == "length"
+                        and not (message.get("content") or "").strip()
+                        and not message.get("tool_calls")):
+                    # reasoning model spent the token budget thinking and
+                    # returned nothing: retry once with more headroom
+                    bigger = min(payload["max_tokens"] * 3, 6000)
+                    log_model_call(run_id, "llm_client", "chat_length_retry", {
+                        "role": role, "max_tokens": bigger},
+                        log_dir=self.settings.log_dir)
+                    return self.chat(role, messages, tools=tools, run_id=run_id,
+                                     _length_retry=True, _max_tokens_override=bigger)
                 return {
                     "content": message.get("content") or "",
                     "tool_calls": [self._normalize_tool_call(tc)
