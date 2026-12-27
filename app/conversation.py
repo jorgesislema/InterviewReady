@@ -29,8 +29,11 @@ MAX_TURNS = 14
 ENGLISH_LEVELS = {"strong": "C1", "average": "B2", "weak": "B1",
                   "chaotic": "B1", "bad_interviewer": "B2"}
 PROFILES_BY_MODE = {
-    "candidate": {"strong", "average", "weak", "chaotic", "bad_interviewer"},
-    "interviewer": {"strong", "average", "weak", "chaotic"},
+    # Canonical semantics (README + templates): in candidate mode the USER is
+    # the candidate (agent interviews); in interviewer mode the USER is the
+    # interviewer (agent plays candidate, so bad_interviewer is valid there).
+    "candidate": {"strong", "average", "weak", "chaotic"},
+    "interviewer": {"strong", "average", "weak", "chaotic", "bad_interviewer"},
 }
 PERSONA_SENIORITY = {"junior": "junior", "semi_senior": "intermediate",
                      "senior": "senior"}
@@ -209,10 +212,10 @@ class Runner:
 
     # -- real mode ----------------------------------------------------------
     def _run_real(self) -> None:
-        persona_role = "candidate" if self.mode == "candidate" else "interviewer"
+        persona_role = "interviewer" if self.mode == "candidate" else "candidate"
         persona = self.tools.get_persona(
             role=persona_role, seniority=PERSONA_SENIORITY.get(self.level_norm))
-        agent_tpl = "candidate_agent" if self.mode == "candidate" else "interviewer_agent"
+        agent_tpl = "interviewer_agent" if self.mode == "candidate" else "candidate_agent"
         agent_system = render(load_template(agent_tpl), {
             "persona": json.dumps(persona, ensure_ascii=False)})
         user_system = render(load_template("user_simulator"), {
@@ -225,6 +228,15 @@ class Runner:
         while len(self.turns) < MAX_TURNS and not self.ended:
             resp = self.client.chat("agent", agent_msgs, tools=TOOL_SCHEMAS,
                                     run_id=self.run_id)
+            if not (resp.get("content") or "").strip() and not resp.get("tool_calls"):
+                # reasoning models may return empty content; nudge once
+                # instead of recording a blank agent turn.
+                retry = self.client.chat(
+                    "agent",
+                    agent_msgs + [{"role": "user", "content": "Please continue briefly."}],
+                    tools=TOOL_SCHEMAS, run_id=self.run_id)
+                if (retry.get("content") or "").strip() or retry.get("tool_calls"):
+                    resp = retry
             tool_records = []
             raw_tool_calls = []
             for tc in resp.get("tool_calls", []):
@@ -263,13 +275,16 @@ class Runner:
             user_msgs.append({"role": "assistant", "content": u_text})
             agent_msgs.append({"role": "user", "content": u_text})
         if not self.ended:
-            self.call_tool("end_session", {})
+            # runner-closed session: report must not look like a pass
+            self.call_tool("end_session", {"complete": False})
 
     def run(self) -> None:
         try:
             if self.dry:
-                (self._dry_candidate if self.mode == "candidate"
-                 else self._dry_interviewer)()
+                # _dry_interviewer: agent plays the interviewer (candidate mode);
+                # _dry_candidate: agent plays the candidate (interviewer mode).
+                (self._dry_interviewer if self.mode == "candidate"
+                 else self._dry_candidate)()
             else:
                 # clear config error before any approval prompt / spend
                 self.settings.validate_model_config("agent")
