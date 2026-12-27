@@ -19,7 +19,13 @@
 - Trazabilidad T01–T08, T10, T13 en `docs/trazabilidad/` (privado).
 
 ## Siguiente
-P09 (primera corrida real con modelo) — bloqueado hasta que el usuario escriba `approved` y entregue URL + nombre del modelo SenseNova. Después: P11 (cerebro afina prompts) y P12 (adaptador Twilio, cuando den el cupo).
+P11 (cerebro): definir la semántica única de los modos y alinear prompts con los límites del código (hallazgos en `docs/trazabilidad/T09_primera_corrida_real.md`). Después, otra corrida P09 con `approved` y P12 (adaptador Twilio, cuando den el cupo).
+
+## P09 — primera corrida real (2026-12-27, con `aprobado` del usuario)
+Corrida candidate/weak/system_design/intermediate ejecutada contra SenseNova; el flujo falló (ambos roles actuaron como candidatos, bucle de repeticiones, 4 violaciones word_limit, juez sin JSON válido). Detalle y citas en T09. Sin correcciones de prompts.
+
+## P09 (2ª corrida, 2026-12-27, con nuevo `aprobado`)
+Mapeo de modos corregido en código (los prompts no se tocaron): candidato = la IA entrevista. Resultado: **verdict=pass, code checks ok, 0 violaciones**; sesión incompleta honestamente marcada (`complete: false`) porque el agente nunca llegó a hacer una pregunta en 14 turnos. Detalle en T11. Pendiente P11 del cerebro: afinar prompts (avance tras default de nivel, juez más estricto).
 
 ## Decisiones
 - Simulador por texto primero. Twilio queda para cuando den el cupo (Twilio dijo que es una medida interna por estar en Ecuador).
