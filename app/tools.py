@@ -126,7 +126,13 @@ class Tools:
 
     # get_questions -------------------------------------------------------
     def get_questions(self, category: str | None = None, level: str | None = None,
-                      count: int = 5, seed: int | None = None) -> list[dict]:
+                      count: int = 5, seed: int | None = None):
+        if category:
+            cat = category.strip().lower().replace(" ", "_").replace("-", "_")
+            if cat not in self.data_store.categories():
+                return {"ok": False,
+                        "error": f"unknown category '{category}'",
+                        "available_categories": self.data_store.categories()}
         chosen = self.data_store.select_questions(
             category=category, level=level, count=count, seed=seed,
             session_id=self.session_id)

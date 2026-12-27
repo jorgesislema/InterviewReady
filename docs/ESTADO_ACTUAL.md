@@ -16,16 +16,19 @@
 - P08: `app/judge.py` + `run_sim.py`; suite dry 9/9 pass, 0 violaciones.
 - P10 (autoverificación del mismo agente): 32/32 tests, sin claves en repo ni logs, archivos privados fuera de git. Falta el verificador independiente.
 - P13: README final en inglés con resultados reales y límites honestos.
-- Trazabilidad T01–T08, T10, T13 en `docs/trazabilidad/` (privado).
+- Trazabilidad T01–T08, T09–T13 en `docs/trazabilidad/` (privado).
 
 ## Siguiente
-P11 (cerebro): definir la semántica única de los modos y alinear prompts con los límites del código (hallazgos en `docs/trazabilidad/T09_primera_corrida_real.md`). Después, otra corrida P09 con `approved` y P12 (adaptador Twilio, cuando den el cupo).
+P12 (adaptador Twilio, cuando den el cupo). Opcional: más corridas reales con `approved` para verificar otros modos/perfiles; la sesión actual toca el tope de 14 turnos antes del cierre del agente.
 
 ## P09 — primera corrida real (2026-12-27, con `aprobado` del usuario)
 Corrida candidate/weak/system_design/intermediate ejecutada contra SenseNova; el flujo falló (ambos roles actuaron como candidatos, bucle de repeticiones, 4 violaciones word_limit, juez sin JSON válido). Detalle y citas en T09. Sin correcciones de prompts.
 
 ## P09 (2ª corrida, 2026-12-27, con nuevo `aprobado`)
-Mapeo de modos corregido en código (los prompts no se tocaron): candidato = la IA entrevista. Resultado: **verdict=pass, code checks ok, 0 violaciones**; sesión incompleta honestamente marcada (`complete: false`) porque el agente nunca llegó a hacer una pregunta en 14 turnos. Detalle en T11. Pendiente P11 del cerebro: afinar prompts (avance tras default de nivel, juez más estricto).
+Mapeo de modos corregido en código (los prompts no se tocaron): candidato = la IA entrevista. Resultado: **verdict=pass, code checks ok, 0 violaciones**; sesión incompleta honestamente marcada (`complete: false`) porque el agente nunca llegó a hacer una pregunta en 14 turnos. Detalle en T11.
+
+## P11 + P09 (3ª verificación, 2026-12-27, con nuevo `aprobado`)
+Prompts afinados quirúrgicamente (setup una sola vez, defaults del escenario, juez estricto sin preguntas) y cableado del historial del usuario simulado corregido (causa raíz de los bucles). La conversación real quedó completa de punta a punta: 3 preguntas respondidas con feedback honesto (scores 4/5/6), 1 violación menor de palabras (27>25), juez en pass tras recortar su payload. La sesión toca el tope de 14 turnos (`complete: false`). Detalle en T12. Pendiente: P12 (Twilio, esperando cupo).
 
 ## Decisiones
 - Simulador por texto primero. Twilio queda para cuando den el cupo (Twilio dijo que es una medida interna por estar en Ecuador).

@@ -148,15 +148,40 @@ def _dry_judge(call: dict, checks: dict) -> dict:
     return enforce_verdict(result, critical)
 
 
+def _safe_tool_result(result):
+    """Trim tool results for the judge payload.
+
+    get_questions results embed full ideal answers (thousands of tokens);
+    the judge needs the questions/keywords, not the answer text. Keeping
+    payloads small also prevents reasoning models from exhausting their
+    token budget before emitting JSON.
+    """
+    if isinstance(result, list):
+        out = []
+        for item in result:
+            if isinstance(item, dict):
+                out.append({k: v for k, v in item.items() if k != "ideal_answer"})
+            else:
+                out.append(str(item)[:300])
+        return out
+    if isinstance(result, dict):
+        return {k: (v[:300] if isinstance(v, str) else v) for k, v in result.items()}
+    return str(result)[:300]
+
+
 def judge_call(call: dict, checks: dict, client: LLMClient | None = None,
                run_id: str = "judge") -> dict:
     tool_calls = [{"tool": tc.get("tool") or tc.get("name"),
-                   "arguments": tc.get("arguments", {})}
+                   "arguments": tc.get("arguments", {}),
+                   "result": _safe_tool_result(tc.get("result"))}
                   for t in call.get("turns", []) for tc in t.get("tool_calls", [])]
+    safe_turns = [{"turn_no": t.get("turn_no"), "speaker": t.get("speaker"),
+                   "text": (t.get("text") or "")[:500]}
+                  for t in call.get("turns", [])]
     scenario = {"mode": call.get("mode"), "profile": call.get("profile"),
                 "category": call.get("category"), "level": call.get("level")}
     if client is not None and not client.dry:
-        payload_input = json.dumps({"scenario": scenario, "transcript": call.get("turns", []),
+        payload_input = json.dumps({"scenario": scenario, "transcript": safe_turns,
                                     "tool_calls": tool_calls, "code_checks": checks},
                                    ensure_ascii=False)
         last_error = None

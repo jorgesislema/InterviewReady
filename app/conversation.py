@@ -218,6 +218,12 @@ class Runner:
         agent_tpl = "interviewer_agent" if self.mode == "candidate" else "candidate_agent"
         agent_system = render(load_template(agent_tpl), {
             "persona": json.dumps(persona, ensure_ascii=False)})
+        # The scenario is fixed for this call (CLI/run config): tell the agent
+        # upfront so it does not invent categories or re-ask setup endlessly.
+        agent_system += (f"\n\n# SCENARIO FOR THIS PRACTICE CALL\n"
+                         f"Area: {self.category}. Level: {self.level}. "
+                         f"Start with these; only change them if the user "
+                         f"explicitly chooses another area or level.")
         user_system = render(load_template("user_simulator"), {
             "mode": self.mode, "profile": self.profile, "category": self.category,
             "level": self.level,
@@ -226,38 +232,54 @@ class Runner:
         user_msgs = [{"role": "system", "content": user_system}]
 
         while len(self.turns) < MAX_TURNS and not self.ended:
-            resp = self.client.chat("agent", agent_msgs, tools=TOOL_SCHEMAS,
-                                    run_id=self.run_id)
-            if not (resp.get("content") or "").strip() and not resp.get("tool_calls"):
-                # reasoning models may return empty content; nudge once
-                # instead of recording a blank agent turn.
-                retry = self.client.chat(
-                    "agent",
-                    agent_msgs + [{"role": "user", "content": "Please continue briefly."}],
-                    tools=TOOL_SCHEMAS, run_id=self.run_id)
-                if (retry.get("content") or "").strip() or retry.get("tool_calls"):
-                    resp = retry
-            tool_records = []
-            raw_tool_calls = []
-            for tc in resp.get("tool_calls", []):
-                name = tc["name"]
-                allowed = {"category", "level", "count", "question_id", "score",
-                           "note", "role", "seniority", "question_text"}
-                args = {k: v for k, v in (tc.get("arguments") or {}).items() if k in allowed}
-                raw_tool_calls.append({
-                    "id": tc.get("id") or f"call_{len(raw_tool_calls)}",
-                    "type": "function",
-                    "function": {"name": name, "arguments": json.dumps(args)}})
-                tool_records.append(self.call_tool(name, args))
-            self.add_turn("agent", resp.get("content", ""), tool_records)
-            assistant_msg = {"role": "assistant",
-                             "content": resp.get("content") or ""}
-            if raw_tool_calls:
-                assistant_msg["tool_calls"] = raw_tool_calls
-            agent_msgs.append(assistant_msg)
-            for rec, raw_tc in zip(tool_records, raw_tool_calls):
-                agent_msgs.append({"role": "tool", "tool_call_id": raw_tc["id"],
-                                   "content": json.dumps(rec["result"], ensure_ascii=False)})
+            # The agent may take tool-only steps (get_questions, save_answer)
+            # before speaking. Those steps must not consume a turn or reach
+            # the user as blank messages: keep looping until it speaks.
+            steps = 0
+            while True:
+                steps += 1
+                resp = self.client.chat("agent", agent_msgs, tools=TOOL_SCHEMAS,
+                                        run_id=self.run_id)
+                if not (resp.get("content") or "").strip() and not resp.get("tool_calls"):
+                    # reasoning models may return empty content; nudge once
+                    # instead of recording a blank agent turn.
+                    retry = self.client.chat(
+                        "agent",
+                        agent_msgs + [{"role": "user", "content": "Please continue briefly."}],
+                        tools=TOOL_SCHEMAS, run_id=self.run_id)
+                    if (retry.get("content") or "").strip() or retry.get("tool_calls"):
+                        resp = retry
+                tool_records = []
+                raw_tool_calls = []
+                for tc in resp.get("tool_calls", []):
+                    name = tc["name"]
+                    allowed = {"category", "level", "count", "question_id", "score",
+                               "note", "role", "seniority", "question_text"}
+                    args = {k: v for k, v in (tc.get("arguments") or {}).items() if k in allowed}
+                    raw_tool_calls.append({
+                        "id": tc.get("id") or f"call_{len(raw_tool_calls)}",
+                        "type": "function",
+                        "function": {"name": name, "arguments": json.dumps(args)}})
+                    tool_records.append(self.call_tool(name, args))
+                assistant_msg = {"role": "assistant",
+                                 "content": resp.get("content") or ""}
+                if raw_tool_calls:
+                    assistant_msg["tool_calls"] = raw_tool_calls
+                agent_msgs.append(assistant_msg)
+                for rec, raw_tc in zip(tool_records, raw_tool_calls):
+                    agent_msgs.append({"role": "tool", "tool_call_id": raw_tc["id"],
+                                       "content": json.dumps(rec["result"], ensure_ascii=False)})
+                spoken = (resp.get("content") or "").strip()
+                if spoken or not tool_records or steps >= 4:
+                    if spoken or not tool_records:
+                        self.add_turn("agent", resp.get("content", ""), tool_records)
+                        # the simulated user must actually SEE what the
+                        # agent said, or it answers blind and loops
+                        user_msgs.append({"role": "user",
+                                           "content": resp.get("content") or ""})
+                    break
+                if self.ended and steps >= 2:
+                    break
             if self.ended or len(self.turns) >= MAX_TURNS:
                 break
             uresp = self.client.chat("user_sim", user_msgs, run_id=self.run_id)

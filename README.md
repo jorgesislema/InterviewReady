@@ -69,6 +69,14 @@ question within 14 turns; the report honestly records
 (`docs/trazabilidad/T09_primera_corrida_real.md`, `T11_alineacion_modos.md`).
 Dry suite: 9/9 pass.
 
+After targeted prompt tuning (ask setup once, use scenario defaults,
+stricter judge) and fixing the simulated user's history wiring, a further
+approved live run completed a real Q&A flow — rate limiter, CDN and
+SQL/NoSQL questions answered with honest scoring (4/5/6), one minor
+25-word breach, judge **pass** after trimming its payload. The session
+still hits the 14-turn cap (`complete: false`). See
+`docs/trazabilidad/T12_afinar_prompts.md`.
+
 ## Data
 
 See `data/database/README.md`. Questions are plain JSON files — no database
