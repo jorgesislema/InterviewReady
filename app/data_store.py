@@ -136,8 +136,10 @@ class DataStore:
     def filter_questions(self, category: str | None = None,
                          level: str | None = None) -> list[Question]:
         lvl = normalize_level(level)
+        cat = category.strip().lower().replace(" ", "_").replace("-", "_") \
+            if category else None
         return [q for q in self.questions
-                if (category is None or q.category == category)
+                if (cat is None or q.category == cat)
                 and (lvl is None or q.level == lvl)]
 
     def select_questions(self, category: str | None = None,
