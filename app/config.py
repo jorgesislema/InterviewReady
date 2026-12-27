@@ -58,11 +58,25 @@ class Settings:
     twilio_auth_token: str = ""
     twilio_phone_number: str = ""
     twilio_relay_url: str = ""
+    twilio_api_key_sid: str = ""
+    twilio_api_key_secret: str = ""
+    twilio_twiml_app_sid: str = ""
+    enable_outbound: bool = False
+    max_outbound_per_day: int = 10
+    enable_browser_call: bool = False
+    max_browser_calls_per_day: int = 10
+    public_base_url: str = ""
 
     @property
     def twilio_configured(self) -> bool:
         return bool(self.twilio_account_sid and self.twilio_auth_token
                     and self.twilio_phone_number)
+
+    @property
+    def browser_call_ready(self) -> bool:
+        return bool(self.enable_browser_call and self.twilio_configured
+                    and self.twilio_api_key_sid and self.twilio_api_key_secret
+                    and self.twilio_twiml_app_sid)
 
     def model_for_role(self, role: str) -> str:
         return {
@@ -115,4 +129,12 @@ def load_settings(env_file: Path | None = None) -> Settings:
         twilio_auth_token=(get("TWILIO_AUTH_TOKEN") or "").strip(),
         twilio_phone_number=(get("TWILIO_PHONE_NUMBER") or "").strip(),
         twilio_relay_url=(get("TWILIO_RELAY_URL") or "").strip(),
+        twilio_api_key_sid=(get("TWILIO_API_KEY_SID") or "").strip(),
+        twilio_api_key_secret=(get("TWILIO_API_KEY_SECRET") or "").strip(),
+        twilio_twiml_app_sid=(get("TWILIO_TWIML_APP_SID") or "").strip(),
+        enable_outbound=_bool(get("ENABLE_OUTBOUND"), False),
+        max_outbound_per_day=_int(get("MAX_OUTBOUND_PER_DAY"), 10),
+        enable_browser_call=_bool(get("ENABLE_BROWSER_CALL"), False),
+        max_browser_calls_per_day=_int(get("MAX_BROWSER_CALLS_PER_DAY"), 10),
+        public_base_url=(get("PUBLIC_BASE_URL") or "").strip().rstrip("/"),
     )
