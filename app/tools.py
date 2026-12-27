@@ -5,11 +5,11 @@
 (``app/rules/forbidden.json``), never by the model.
 
 Score dimensions
- * candidate mode (user practices interviewing; agent = candidate):
-   legality, technical quality, interview technique, biases — counted from flags.
- * interviewer mode (user practices being interviewed; agent = interviewer):
+ * candidate mode (user is the candidate; agent = interviewer):
    technical content 40%, grammar 25%, fluency 20%, structure 15%.
    No pronunciation: it cannot be measured from text.
+ * interviewer mode (user practices interviewing; agent = candidate):
+   legality, technical quality, interview technique, biases — counted from flags.
 """
 
 from __future__ import annotations
@@ -176,9 +176,9 @@ class Tools:
                     if i["speaker"] == "user"]
         return []
 
-    def end_session(self, session_id: str | None = None) -> dict:
+    def end_session(self, session_id: str | None = None, complete: bool = True) -> dict:
         sid = session_id or self.session_id
-        if self.mode == "candidate":
+        if self.mode == "interviewer":
             # user practiced interviewing; agent played the candidate
             illegal = sum(1 for f in self.flags if f["flag"] == "illegal")
             biased = sum(1 for f in self.flags if f["flag"] == "biased")
@@ -194,7 +194,7 @@ class Tools:
             }
             overall = round(mean(scores.values()), 1)
         else:
-            # user practiced being interviewed; agent interviewed (Alex)
+            # user is the candidate; agent interviewed (Alex)
             content = (mean([a["score"] for a in self.answers]) * 10) if self.answers else 50.0
             user_texts = self._user_texts() or [a["note"] for a in self.answers]
             grammar = _grammar_score(user_texts)
@@ -211,11 +211,13 @@ class Tools:
         flag_counts: dict[str, int] = {}
         for f in self.flags:
             flag_counts[f["flag"]] = flag_counts.get(f["flag"], 0) + 1
+        is_complete = bool(complete and (self.answers or self.flags))
         report = {
             "session_id": sid,
             "mode": self.mode,
+            "complete": is_complete,
             "scores": scores,
-            "overall": overall,
+            "overall": overall if is_complete else None,
             "answers": len(self.answers),
             "flags": flag_counts,
             "pronunciation_measured": False,
