@@ -1,0 +1,242 @@
+[
+  {
+    "id": "devops-001",
+    "slug": "what-is-cicd",
+    "category": "devops_sre",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft", "Meta"],
+    "tags": ["CI/CD", "fundamentals", "automation"],
+    "en": {
+      "question": "What is CI/CD, and what is the difference between continuous delivery and continuous deployment?",
+      "answer": "Continuous Integration (CI) means every change is merged into a shared branch and automatically built and tested, so integration problems surface early. Continuous Delivery keeps every change that passes the pipeline releasable to production with a single manual approval; Continuous Deployment goes further and releases automatically without human approval. The difference is the deploy gate: delivery has one, deployment doesn't. Deployment without CI is risky; deployment with strong automated tests and progressive rollouts is safe. Interviewers want you to describe a pipeline you've used: build, test, scan, package, deploy, verify.",
+      "key_points": ["CI: merge + automatic build/test on every change", "Continuous delivery: manual gate to production", "Continuous deployment: no gate, fully automatic", "Be ready to describe a pipeline you've worked with"]
+    },
+    "es": {
+      "question": "¿Qué es CI/CD y cuál es la diferencia entre entrega continua (continuous delivery) y despliegue continuo (continuous deployment)?",
+      "answer": "La Integración Continua (CI) significa que cada cambio se fusiona en una rama compartida y se compila y prueba automáticamente, para que los problemas de integración aparezcan temprano. La Entrega Continua mantiene cada cambio que pasa el pipeline listo para lanzarse a producción con una sola aprobación manual; el Despliegue Continuo va más lejos y lanza automáticamente sin aprobación humana. La diferencia es la puerta de despliegue: la entrega tiene una, el despliegue no. Desplegar sin CI es arriesgado; desplegar con pruebas automatizadas fuertes y lanzamientos progresivos es seguro. Los entrevistadores quieren que describas un pipeline con el que hayas trabajado: build, test, scan, package, deploy, verify.",
+      "key_points": ["CI: fusión + build/test automático en cada cambio", "Entrega continua: puerta manual a producción", "Despliegue continuo: sin puerta, totalmente automático", "Prepárate para describir un pipeline con el que trabajaste"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-002",
+    "slug": "docker-image-vs-container",
+    "category": "devops_sre",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["Docker", "containers", "fundamentals"],
+    "en": {
+      "question": "What is the difference between a Docker image and a container?",
+      "answer": "An image is an immutable, layered template: the application plus its dependencies, filesystem and metadata, built once and stored in a registry. A container is a running instance of an image: it adds a writable layer, an isolated process space, and its own network interface. The relationship is like a class and an object in programming: one image can run as many containers, each isolated. Containers share the host kernel (unlike VMs), which makes them lightweight and fast to start. Follow-ups interviewers ask: how to keep images small (multi-stage builds, slim bases), and why containers are ephemeral (state must live outside them).",
+      "key_points": ["Image: immutable template, stored in a registry", "Container: running instance, adds writable layer + isolation", "Class vs object analogy; one image → many containers", "Containers share the host kernel; state must be external"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre una imagen de Docker y un contenedor?",
+      "answer": "Una imagen es una plantilla inmutable por capas: la aplicación más sus dependencias, sistema de archivos y metadatos, construida una vez y guardada en un registro. Un contenedor es una instancia en ejecución de una imagen: añade una capa escribible, un espacio de procesos aislado y su propia interfaz de red. La relación es como clase y objeto en programación: una imagen puede ejecutarse como muchos contenedores, cada uno aislado. Los contenedores comparten el kernel del host (a diferencia de las VM), lo que los hace ligeros y rápidos de arrancar. Los seguimientos que preguntan los entrevistadores: cómo mantener las imágenes pequeñas (multi-stage builds, bases slim) y por qué los contenedores son efímeros (el estado debe vivir fuera de ellos).",
+      "key_points": ["Imagen: plantilla inmutable, guardada en un registro", "Contenedor: instancia en ejecución, añade capa escribible + aislamiento", "Analogía clase vs objeto; una imagen → muchos contenedores", "Los contenedores comparten el kernel del host; el estado debe ser externo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-003",
+    "slug": "infrastructure-as-code",
+    "category": "devops_sre",
+    "level": "junior",
+    "companies": ["Amazon", "Microsoft", "Google"],
+    "tags": ["Terraform", "IaC", "automation"],
+    "en": {
+      "question": "What is Infrastructure as Code (IaC), and why is it better than clicking through consoles?",
+      "answer": "IaC declares infrastructure in versioned files (Terraform, CloudFormation, Bicep) that are reviewed, tested and applied by machines instead of humans clicking consoles. Benefits: reproducibility (same infrastructure everywhere), reviewability (changes go through code review), auditability (git history shows who changed what), and drift detection (plan commands reveal resources changed by hand). Terraform specifics interviewers probe: state maps code to real resources, must live in a remote backend with locking (two applies at once corrupt it), and secrets in state are a risk. The senior follow-up: what do you do when someone edits the console directly? Detect via plan, revert or codify, then tighten permissions.",
+      "key_points": ["IaC: versioned, reviewed, machine-applied infrastructure", "Benefits: reproducibility, review, audit, drift detection", "Terraform state: remote backend + locking required", "Console edits = drift; detect, codify, tighten permissions"]
+    },
+    "es": {
+      "question": "¿Qué es la Infraestructura como Código (IaC) y por qué es mejor que hacer clic en las consolas?",
+      "answer": "La IaC declara la infraestructura en archivos versionados (Terraform, CloudFormation, Bicep) que se revisan, prueban y aplican con máquinas en vez de humanos haciendo clic en consolas. Beneficios: reproducibilidad (la misma infraestructura en todas partes), revisabilidad (los cambios pasan por revisión de código), auditabilidad (el historial de git muestra quién cambió qué) y detección de deriva (los comandos plan revelan recursos cambiados a mano). Los detalles de Terraform que indagan los entrevistadores: el estado mapea el código a los recursos reales, debe vivir en un backend remoto con bloqueo (dos applies a la vez lo corruptan), y los secretos en el estado son un riesgo. El seguimiento senior: ¿qué haces cuando alguien edita directamente la consola? Detectar con plan, revertir o codificar, y después ajustar permisos.",
+      "key_points": ["IaC: infraestructura versionada, revisada y aplicada por máquinas", "Beneficios: reproducibilidad, revisión, auditoría, detección de deriva", "Estado de Terraform: backend remoto + bloqueo obligatorios", "Ediciones en consola = deriva; detectar, codificar, ajustar permisos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-004",
+    "slug": "deployment-strategies",
+    "category": "devops_sre",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta", "Netflix"],
+    "tags": ["deployments", "blue-green", "canary", "rolling"],
+    "en": {
+      "question": "Compare blue-green, canary and rolling deployments. When would you choose each?",
+      "answer": "Rolling replaces instances one by one; it's the default, cheap, but slow and it can serve two versions at once, so it needs backward compatibility. Blue-green runs two identical environments and switches traffic at once: instant rollback, but you pay for double infrastructure during the switch. Canary sends a small percentage of traffic to the new version, watches metrics, and expands gradually: lowest risk, but needs strong monitoring and automated rollback criteria. Choice depends on risk tolerance and infrastructure: canary for user-facing changes at scale, blue-green when you need instant rollback and can afford double capacity, rolling for low-risk internal services. The interview signal: mention rollback plan and health checks as prerequisites for any strategy.",
+      "key_points": ["Rolling: cheap default, needs backward compatibility", "Blue-green: instant rollback, double capacity cost", "Canary: gradual traffic, lowest risk, needs monitoring + auto-rollback", "Always state rollback plan and health checks"]
+    },
+    "es": {
+      "question": "Compara los despliegues blue-green, canary y rolling. ¿Cuándo elegirías cada uno?",
+      "answer": "Rolling reemplaza instancias una por una; es el default, barato, pero lento y puede servir dos versiones a la vez, así que necesita compatibilidad hacia atrás. Blue-green ejecuta dos entornos idénticos y cambia el tráfico de golpe: reversión instantánea, pero pagas el doble de infraestructura durante el cambio. Canary envía un pequeño porcentaje de tráfico a la versión nueva, observa métricas y expande gradualmente: riesgo mínimo, pero necesita monitorización fuerte y criterios automáticos de reversión. La elección depende de la tolerancia al riesgo y la infraestructura: canary para cambios públicos a escala, blue-green cuando necesitas reversión instantánea y puedes pagar doble capacidad, rolling para servicios internos de bajo riesgo. La señal en la entrevista: menciona el plan de reversión y los health checks como prerequisitos de cualquier estrategia.",
+      "key_points": ["Rolling: default barato, necesita compatibilidad hacia atrás", "Blue-green: reversión instantánea, costo de doble capacidad", "Canary: tráfico gradual, riesgo mínimo, necesita monitoreo + reversión automática", "Siempre declara el plan de reversión y los health checks"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-005",
+    "slug": "crashloopbackoff-debugging",
+    "category": "devops_sre",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["Kubernetes", "debugging", "troubleshooting"],
+    "en": {
+      "question": "A pod is stuck in CrashLoopBackOff. Walk me through how you debug it.",
+      "answer": "Systematic order: 1) kubectl describe pod — read Events and the exit code; 2) kubectl logs --previous — the logs of the crashed container, not the current one; 3) check the exit code meaning: 1 = app error, 137 = SIGKILL usually OOMKilled (memory limits too low), 0 = app exits cleanly (misconfigured command); 4) verify config: ConfigMaps, Secrets, environment variables, command/args; 5) check resource requests/limits and node pressure. Most CrashLoopBackOffs come from bad config, missing secrets, failing health probes or OOM. The interview grades the order of investigation, not memorized commands: evidence first, hypotheses second.",
+      "key_points": ["describe pod → Events + exit code first", "logs --previous shows the crashed container", "Exit codes: 1 app error, 137 OOMKilled, 0 clean exit", "Then config, secrets, probes, resource limits"]
+    },
+    "es": {
+      "question": "Un pod se queda atascado en CrashLoopBackOff. Cuéntame cómo lo depuras.",
+      "answer": "Orden sistemático: 1) kubectl describe pod — leer Events y el código de salida; 2) kubectl logs --previous — los logs del contenedor que crashó, no del actual; 3) comprobar el significado del código de salida: 1 = error de la app, 137 = SIGKILL usualmente OOMKilled (límites de memoria demasiado bajos), 0 = la app sale limpiamente (comando mal configurado); 4) verificar configuración: ConfigMaps, Secrets, variables de entorno, command/args; 5) revisar peticiones/límites de recursos y presión del nodo. La mayoría de los CrashLoopBackOff vienen de mala configuración, secretos faltantes, health probes que fallan o OOM. En la entrevista se califica el orden de la investigación, no los comandos memorizados: evidencia primero, hipótesis después.",
+      "key_points": ["describe pod → Events + código de salida primero", "logs --previous muestra el contenedor que crashó", "Códigos de salida: 1 error de app, 137 OOMKilled, 0 salida limpia", "Después: configuración, secretos, probes, límites de recursos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-006",
+    "slug": "four-golden-signals",
+    "category": "devops_sre",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["monitoring", "observability", "SRE"],
+    "en": {
+      "question": "What are the four golden signals, and why do they matter for monitoring?",
+      "answer": "The four golden signals from the Google SRE book are: latency (request duration, including failed requests), traffic (demand: requests per second), errors (rate of failed requests), and saturation (how 'full' the service is: memory, CPU, queue depth). They matter because they describe user experience directly, unlike infrastructure metrics (CPU percent) which describe machines. Alerts should be on symptoms users feel (SLO burn), not causes (high CPU), which wake people for problems users never notice. Follow-ups interviewers ask: what's the difference between symptoms and causes, and why alert on burn rate rather than raw thresholds.",
+      "key_points": ["Latency, traffic, errors, saturation", "User-facing symptoms, not machine causes", "Alert on SLO burn rate, not raw thresholds", "Symptoms wake people for real problems; causes cause alert fatigue"]
+    },
+    "es": {
+      "question": "¿Cuáles son los cuatro signals dorados (four golden signals) y por qué importan para la monitorización?",
+      "answer": "Los cuatro signals dorados del libro SRE de Google son: latencia (duración de las peticiones, incluyendo las fallidas), tráfico (demanda: peticiones por segundo), errores (tasa de peticiones fallidas) y saturación (qué tan 'lleno' está el servicio: memoria, CPU, profundidad de colas). Importan porque describen la experiencia del usuario directamente, a diferencia de las métricas de infraestructura (porcentaje de CPU) que describen las máquinas. Las alertas deben ir sobre síntomas que el usuario siente (consumo de SLO), no sobre causas (CPU alta), que despiertan a la gente por problemas que el usuario nunca nota. Los seguimientos que preguntan los entrevistadores: ¿qué diferencia hay entre síntomas y causas?, y por qué alertar sobre burn rate en vez de umbrales crudos.",
+      "key_points": ["Latencia, tráfico, errores, saturación", "Síntomas públicos, no causas de máquinas", "Alertar sobre consumo de SLO, no umbrales crudos", "Los síntomas despiertan por problemas reales; las causas generan fatiga de alertas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-007",
+    "slug": "sli-slo-sla-error-budget",
+    "category": "devops_sre",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon", "Microsoft"],
+    "tags": ["SLO", "error budget", "reliability"],
+    "en": {
+      "question": "Explain SLI, SLO and SLA, and what an error budget is used for.",
+      "answer": "An SLI (service level indicator) is a measurement of how the service behaves for users — the share of requests that succeed or are served under 300 ms. An SLO (service level objective) is the internal target for that SLI over a window, e.g., 99.9% of requests successful over 28 days. An SLA is the customer-facing contract with consequences when missed; it should be looser than the SLO. The error budget is the allowed amount of failure (0.1% in the example): it converts reliability into a quantity teams spend — when the budget is exhausted, feature work pauses to improve reliability; when it's healthy, teams can ship faster. Burn-rate alerts page on fast budget consumption and ticket on slow consumption. 99.9% monthly means about 43 minutes of downtime allowed.",
+      "key_points": ["SLI: measurement. SLO: internal target. SLA: customer contract", "Error budget = allowed failures; spend it deliberately", "Budget exhausted → reliability work; healthy → ship faster", "Burn-rate alerts: fast burn pages, slow burn tickets"]
+    },
+    "es": {
+      "question": "Explica SLI, SLO y SLA, y para qué sirve un presupuesto de errores (error budget).",
+      "answer": "Un SLI (indicador de nivel de servicio) es una medición de cómo se comporta el servicio para los usuarios: la proporción de peticiones que tienen éxito o se sirven en menos de 300 ms. Un SLO (objetivo de nivel de servicio) es la meta interna para ese SLI sobre una ventana, por ejemplo, 99,9% de peticiones exitosas en 28 días. Un SLA es el contrato con el cliente con consecuencias cuando se incumple; debe ser más laxo que el SLO. El presupuesto de errores es la cantidad de fallo permitida (0,1% en el ejemplo): convierte la fiabilidad en una cantidad que los equipos gastan — cuando el presupuesto se agota, el trabajo de funciones se pausa para mejorar fiabilidad; cuando está sano, los equipos pueden lanzar más rápido. Las alertas por burn rate despiertan gente con consumo rápido y abren tickets con consumo lento. 99,9% mensual significa unos 43 minutos de caída permitidos.",
+      "key_points": ["SLI: medición. SLO: meta interna. SLA: contrato con clientes", "Presupuesto de errores = fallos permitidos; se gasta deliberadamente", "Presupuesto agotado → trabajo de fiabilidad; sano → lanzar más rápido", "Alertas por burn rate: consumo rápido despierta, consumo lento abre tickets"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-008",
+    "slug": "incident-response-3am",
+    "category": "devops_sre",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["incidents", "on-call", "incident command"],
+    "en": {
+      "question": "You get paged at 3 a.m. for a production incident. Walk me through what you do.",
+      "answer": "Order of operations: 1) Acknowledge and assess impact — what's broken for users, how many, since when; 2) Declare the incident and assign roles — an incident commander who coordinates, investigators, and a communicator for stakeholders; 3) Mitigate first — roll back the latest change, fail over, scale up, or disable the feature: restoring service comes before finding the root cause; 4) Communicate on a fixed schedule, even with no news; 5) After resolution, run a blameless postmortem with action items. The check before rolling back: did the release include a migration the old version can't handle? If yes, fix forward instead. Seniors are graded on mitigation-first thinking and calm communication.",
+      "key_points": ["Assess impact → declare → assign roles", "Mitigate first (rollback/failover), root cause later", "Check migrations before rolling back", "Blameless postmortem with action items"]
+    },
+    "es": {
+      "question": "Te despiertan a las 3 a.m. con una alerta de incidente en producción. Cuéntame qué haces.",
+      "answer": "Orden de operaciones: 1) Acknowledge y evaluar impacto: qué está roto para los usuarios, cuántos, desde cuándo; 2) Declarar el incidente y asignar roles: un incident commander que coordina, investigadores y un comunicador para stakeholders; 3) Mitigar primero: reversión del último cambio, failover, escalar o desactivar la función: restaurar el servicio viene antes de encontrar la causa raíz; 4) Comunicar en un horario fijo, incluso sin noticias; 5) Tras la resolución, hacer una postmortem sin culpables con acciones. La comprobación antes de reversar: ¿incluyó el release una migración que la versión anterior no puede manejar? Si sí, arreglar hacia adelante en vez de reversar. A los seniors se les califica el pensar-mitigar-primero y la comunicación calma.",
+      "key_points": ["Evaluar impacto → declarar → asignar roles", "Mitigar primero (reversión/failover), causa raíz después", "Comprobar migraciones antes de reversar", "Postmortem sin culpables con acciones"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-009",
+    "slug": "secrets-management",
+    "category": "devops_sre",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["secrets", "security", "DevOps"],
+    "en": {
+      "question": "How do you manage secrets (API keys, passwords, certificates) in a CI/CD and Kubernetes environment?",
+      "answer": "Principles: never in git (encrypted at rest is not enough — use a secrets manager), least privilege per service, automatic rotation, and encryption in transit and at rest. Tools: Vault, AWS Secrets Manager, or Kubernetes Secrets (base64 is encoding, not encryption — it needs encryption at rest enabled and RBAC). CI/CD: secrets injected as masked variables from the secrets manager, never committed. Risks interviewers probe: secrets in Terraform state (remote backend + encryption), secrets in logs, and a leaked key — the answer is rotation plus audit of what that key could access. The senior signal: secrets lifecycle (create, rotate, revoke) is a process, not a one-time setup.",
+      "key_points": ["Never in git; use a secrets manager", "Least privilege + automatic rotation", "K8s Secrets = base64 encoding, needs encryption at rest + RBAC", "Leaked key → rotate + audit access; state files are a risk"]
+    },
+    "es": {
+      "question": "¿Cómo gestionas secretos (claves de API, contraseñas, certificados) en un entorno CI/CD y Kubernetes?",
+      "answer": "Principios: nunca en git (cifrado en reposo no basta: usa un gestor de secretos), mínimo privilegio por servicio, rotación automática, y cifrado en tránsito y en reposo. Herramientas: Vault, AWS Secrets Manager, o Kubernetes Secrets (base64 es codificación, no cifrado: necesita cifrado en reposo activado y RBAC). CI/CD: secretos inyectados como variables enmascaradas desde el gestor de secretos, nunca commiteados. Riesgos que indagan los entrevistadores: secretos en el estado de Terraform (backend remoto + cifrado), secretos en logs, y una clave filtrada: la respuesta es rotación más auditoría de a qué podía acceder esa clave. La señal senior: el ciclo de vida de los secretos (crear, rotar, revocar) es un proceso, no una configuración única.",
+      "key_points": ["Nunca en git; usar un gestor de secretos", "Mínimo privilegio + rotación automática", "Secrets de K8s = codificación base64, necesita cifrado en reposo + RBAC", "Clave filtrada → rotar + auditar accesos; los archivos de estado son un riesgo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-010",
+    "slug": "kubectl-deployment-flow",
+    "category": "devops_sre",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["Kubernetes", "architecture", "fundamentals"],
+    "en": {
+      "question": "What happens when you run kubectl apply on a Kubernetes Deployment?",
+      "answer": "The API server validates the manifest and stores it in etcd (the only component that talks to etcd). The deployment controller sees the new desired state and creates a ReplicaSet; the ReplicaSet controller creates Pods; the scheduler assigns Pods to nodes based on resources, taints and affinity; the kubelet on each node pulls the image and starts the containers. During updates, the deployment controller rolls out new ReplicaSets gradually per the strategy (rolling/blue-green/canary), keeping old ReplicaSets for rollback. Follow-ups interviewers ask: why not create Pods directly (Deployments replace them on failure), and what's the difference between liveness and readiness probes (restart vs remove from traffic).",
+      "key_points": ["API server → etcd; controllers reconcile desired state", "Deployment → ReplicaSet → Pods → scheduler → kubelet", "Updates roll out gradually; old ReplicaSets enable rollback", "Liveness restarts; readiness removes from traffic"]
+    },
+    "es": {
+      "question": "¿Qué pasa cuando ejecutas kubectl apply sobre un Deployment de Kubernetes?",
+      "answer": "El API server valida el manifiesto y lo guarda en etcd (el único componente que habla con etcd). El controlador de deployments ve el nuevo estado deseado y crea un ReplicaSet; el controlador de ReplicaSets crea Pods; el scheduler asigna Pods a nodos según recursos, taints y afinidad; el kubelet de cada nodo descarga la imagen e inicia los contenedores. Durante las actualizaciones, el controlador del deployment despliega nuevos ReplicaSets gradualmente según la estrategia (rolling/blue-green/canary), manteniendo ReplicaSets viejos para reversión. Los seguimientos que preguntan los entrevistadores: ¿por qué no crear Pods directamente (los Deployments los reemplazan si fallan)?, y ¿cuál es la diferencia entre liveness y readiness probes (reiniciar vs quitar del tráfico)?",
+      "key_points": ["API server → etcd; los controladores reconcilian el estado deseado", "Deployment → ReplicaSet → Pods → scheduler → kubelet", "Las actualizaciones se despliegan gradualmente; los ReplicaSets viejos permiten reversión", "Liveness reinicia; readiness quita del tráfico"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-011",
+    "slug": "dora-metrics",
+    "category": "devops_sre",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["DORA", "metrics", "DevOps"],
+    "en": {
+      "question": "What are the DORA metrics and why do they matter?",
+      "answer": "The DORA (DevOps Research and Assessment) metrics measure delivery performance: deployment frequency (how often you ship), lead time for changes (commit to production), change failure rate (percentage of deploys that cause incidents), and time to restore (how fast you recover from incidents). Elite performers deploy on demand, with under an hour lead time, under 15% failure rate, and recovery under an hour. They matter because they balance speed and stability together — optimizing one alone (more deploys, ignoring failures) backfires. In interviews they signal whether you think about delivery as a measurable system, not just tools.",
+      "key_points": ["Four metrics: frequency, lead time, failure rate, restore time", "Balance speed AND stability together", "Elite: on-demand deploys, <1h lead time, <15% failure, <1h restore", "Signals systems thinking about delivery"]
+    },
+    "es": {
+      "question": "¿Cuáles son las métricas DORA y por qué importan?",
+      "answer": "Las métricas DORA (DevOps Research and Assessment) miden el rendimiento de entrega: frecuencia de despliegue (con qué frecuencia lanzas), tiempo de ciclo de cambios (del commit a producción), tasa de fallo de cambios (porcentaje de despliegues que causan incidentes) y tiempo de restauración (qué tan rápido te recuperas de incidentes). Los de élite despliegan a demanda, con menos de una hora de lead time, menos de 15% de tasa de fallo y recuperación bajo una hora. Importan porque equilibran velocidad y estabilidad juntas: optimizar una sola (más despliegues, ignorando fallos) sale mal. En entrevistas señalan si piensas la entrega como un sistema medible, no solo como herramientas.",
+      "key_points": ["Cuatro métricas: frecuencia, lead time, tasa de fallo, tiempo de restauración", "Equilibran velocidad Y estabilidad juntas", "Élite: despliegues a demanda, <1h lead time, <15% fallo, <1h restauración", "Señalan pensamiento sistémico sobre la entrega"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "devops-012",
+    "slug": "terraform-state-drift",
+    "category": "devops_sre",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Microsoft", "Google"],
+    "tags": ["Terraform", "drift", "IaC"],
+    "en": {
+      "question": "Someone edited a resource directly in the cloud console, bypassing Terraform. How do you detect and handle drift?",
+      "answer": "Detection: run terraform plan in CI on a schedule — it compares real infrastructure against state and reports differences (drift). Handling has three paths depending on intent: if the console change was a mistake, revert it (terraform apply restores the declared state); if the change was legitimate, codify it (import the resource and update the code so plan is clean again); if it was an emergency hotfix, codify it after the fact and add guardrails. Prevention: restrict console write permissions so changes must go through code, enable drift detection alerts, and keep state in a remote backend with locking. The interview signal: drift is inevitable at scale; the answer is process (detection + policy), not perfection.",
+      "key_points": ["CI-scheduled terraform plan detects drift", "Revert mistakes; codify legitimate changes; guardrail emergencies", "Restrict console permissions; alert on drift", "State: remote backend + locking; drift is inevitable, manage it"]
+    },
+    "es": {
+      "question": "Alguien editó un recurso directamente en la consola de la nube, saltándose Terraform. ¿Cómo detectas y manejas la deriva (drift)?",
+      "answer": "Detección: ejecutar terraform plan en CI periódicamente: compara la infraestructura real contra el estado y reporta diferencias (deriva). Manejo tiene tres rutas según la intención: si el cambio en consola fue un error, revertirlo (terraform apply restaura el estado declarado); si el cambio fue legítimo, codificarlo (importar el recurso y actualizar el código para que plan quede limpio); si fue un hotfix de emergencia, codificarlo después y añadir salvaguardas. Prevención: restringir los permisos de escritura en consola para que los cambios pasen por código, activar alertas de detección de deriva, y mantener el estado en un backend remoto con bloqueo. La señal en la entrevista: la deriva es inevitable a escala; la respuesta es proceso (detección + política), no perfección.",
+      "key_points": ["terraform plan en CI periódico detecta deriva", "Revertir errores; codificar cambios legítimos; salvaguardas para emergencias", "Restringir permisos de consola; alertar por deriva", "Estado: backend remoto + bloqueo; la deriva es inevitable, se gestiona"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

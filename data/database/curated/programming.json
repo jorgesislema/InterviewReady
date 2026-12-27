@@ -1,0 +1,242 @@
+[
+  {
+    "id": "prog-001",
+    "slug": "big-o-notation",
+    "category": "programming",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["complexity", "fundamentals", "algorithms"],
+    "en": {
+      "question": "What is Big O notation and why do interviewers ask about it?",
+      "answer": "Big O notation describes how the time or space cost of an algorithm grows as the input size increases, ignoring constant factors. Interviewers ask about it to verify that you can reason about scalability: an O(n log n) sort will not behave the same as an O(n²) sort on a million records. When analyzing code, count the dominant operation and express cost as a function of n.",
+      "key_points": ["Big O describes growth rate, not exact runtime", "Focus on the dominant term; drop constants", "Common classes: O(1), O(log n), O(n), O(n log n), O(n²)", "Always state time AND space complexity"]
+    },
+    "es": {
+      "question": "¿Qué es la notación Big O y por qué preguntan los entrevistadores sobre ella?",
+      "answer": "La notación Big O describe cómo crece el costo en tiempo o espacio de un algoritmo a medida que aumenta el tamaño de la entrada, ignorando los factores constantes. Los entrevistadores la preguntan para verificar que puedes razonar sobre escalabilidad: un ordenamiento O(n log n) no se comporta igual que uno O(n²) con un millón de registros. Al analizar código, cuenta la operación dominante y expresa el costo como función de n.",
+      "key_points": ["Big O describe la tasa de crecimiento, no el tiempo exacto de ejecución", "Se enfoca en el término dominante; se descartan las constantes", "Clases comunes: O(1), O(log n), O(n), O(n log n), O(n²)", "Siempre declara la complejidad de tiempo Y de espacio"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-002",
+    "slug": "array-vs-linked-list",
+    "category": "programming",
+    "level": "junior",
+    "companies": ["Amazon", "Meta", "Microsoft"],
+    "tags": ["data structures", "fundamentals"],
+    "en": {
+      "question": "What is the difference between an array and a linked list, and when would you use each?",
+      "answer": "An array stores elements in contiguous memory, giving O(1) access by index but O(n) insertion or deletion in the middle because elements must shift. A linked list stores nodes scattered in memory, each pointing to the next; insertion and deletion at a known position are O(1), but accessing an element requires O(n) traversal. Use arrays when you need fast random access and indexing; use linked lists when you frequently insert or delete at the ends or in the middle and don't need indexing.",
+      "key_points": ["Array: contiguous memory, O(1) access, O(n) mid-insertion", "Linked list: O(1) insert/delete at known node, O(n) access", "Arrays are cache-friendly; linked lists use extra memory for pointers", "Choose based on the dominant operation of your use case"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre un array y una lista enlazada, y cuándo usarías cada uno?",
+      "answer": "Un array almacena los elementos en memoria contigua, lo que da acceso O(1) por índice, pero la inserción o eliminación en el medio es O(n) porque los elementos deben desplazarse. Una lista enlazada almacena nodos dispersos en memoria, cada uno apuntando al siguiente; la inserción y eliminación en una posición conocida son O(1), pero acceder a un elemento requiere recorrer O(n). Usa arrays cuando necesitas acceso aleatorio rápido e indexación; usa listas enlazadas cuando insertas o eliminas con frecuencia al inicio, al final o en el medio y no necesitas indexación.",
+      "key_points": ["Array: memoria contigua, acceso O(1), inserción media O(n)", "Lista enlazada: inserción/eliminación O(1) en nodo conocido, acceso O(n)", "Los arrays aprovechan mejor la caché; las listas enlazadas gastan memoria extra en punteros", "Elige según la operación dominante de tu caso de uso"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-003",
+    "slug": "recursion-base-case",
+    "category": "programming",
+    "level": "junior",
+    "companies": ["Google", "Meta"],
+    "tags": ["recursion", "fundamentals", "algorithms"],
+    "en": {
+      "question": "What is recursion, and what are the two essential parts every recursive function needs?",
+      "answer": "Recursion is when a function calls itself to solve smaller instances of the same problem. Every recursive function needs two essential parts: a base case, which stops the recursion and returns a result directly, and a recursive case, which reduces the problem and calls the function again. Without a base case you get infinite recursion and a stack overflow; with a wrong base case you get incorrect results. Interviewers often check whether you can identify both parts and reason about the depth of recursion.",
+      "key_points": ["Two parts: base case (stop condition) and recursive case (problem reduction)", "Missing base case causes stack overflow", "Recursion depth matters: deep recursion can exhaust the call stack", "Classic examples: factorial, tree traversal, Fibonacci, divide and conquer"]
+    },
+    "es": {
+      "question": "¿Qué es la recursión y cuáles son las dos partes esenciales que necesita toda función recursiva?",
+      "answer": "La recursión es cuando una función se llama a sí misma para resolver instancias más pequeñas del mismo problema. Toda función recursiva necesita dos partes esenciales: un caso base, que detiene la recursión y devuelve un resultado directamente, y un caso recursivo, que reduce el problema y vuelve a llamar a la función. Sin caso base hay recursión infinita y desbordamiento de la pila de llamadas; con un caso base incorrecto se obtienen resultados erróneos. Los entrevistadores suelen comprobar si identificas ambas partes y si razonas sobre la profundidad de la recursión.",
+      "key_points": ["Dos partes: caso base (condición de parada) y caso recursivo (reducción del problema)", "Faltar el caso base provoca desbordamiento de pila (stack overflow)", "La profundidad de recursión importa: recursión muy profunda agota el call stack", "Ejemplos clásicos: factorial, recorrido de árboles, Fibonacci, divide y vencerás"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-004",
+    "slug": "hash-map-internals",
+    "category": "programming",
+    "level": "junior",
+    "companies": ["Amazon", "Microsoft", "Meta"],
+    "tags": ["hash maps", "data structures"],
+    "en": {
+      "question": "What is a hash map and how does it work internally? What happens with collisions?",
+      "answer": "A hash map stores key-value pairs and uses a hash function to compute an index into an internal array, giving average O(1) time for insert, lookup and delete. A collision happens when two different keys produce the same index; the common resolution is chaining (each bucket holds a linked list of entries) or open addressing (probe for the next free slot). A good hash function distributes keys evenly; if the map grows, it rehashes into a larger array. Worst case degrades to O(n) when all keys collide, which is why hash quality matters.",
+      "key_points": ["Hash function maps key → index; average O(1) operations", "Collisions resolved by chaining or open addressing", "Load factor triggers resizing (rehashing)", "Worst case O(n) with poor hashing or many collisions"]
+    },
+    "es": {
+      "question": "¿Qué es un mapa hash (hash map) y cómo funciona internamente? ¿Qué pasa con las colisiones?",
+      "answer": "Un mapa hash almacena pares clave-valor y usa una función hash para calcular un índice dentro de un array interno, lo que da tiempo O(1) promedio para insertar, buscar y eliminar. Una colisión ocurre cuando dos claves diferentes producen el mismo índice; la resolución común es encadenamiento (cada cubo contiene una lista enlazada de entradas) o direccionamiento abierto (se busca la siguiente ranura libre). Una buena función hash distribuye las claves uniformemente; si el mapa crece, se vuelve a calcular el hash sobre un array más grande. En el peor caso degrada a O(n) cuando todas las claves colisionan, por eso la calidad del hash importa.",
+      "key_points": ["La función hash mapea clave → índice; operaciones O(1) promedio", "Las colisiones se resuelven con encadenamiento o direccionamiento abierto", "El factor de carga dispara el redimensionado (rehashing)", "Peor caso O(n) con un hash deficiente o muchas colisiones"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-005",
+    "slug": "sorting-complexities",
+    "category": "programming",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["sorting", "algorithms", "complexity"],
+    "en": {
+      "question": "Compare merge sort and quick sort: complexities, stability, and when you would choose each.",
+      "answer": "Both are O(n log n) average time. Merge sort guarantees O(n log n) in the worst case, is stable (equal elements keep their relative order) and needs O(n) extra memory; it's the choice when worst-case guarantees and stability matter, and it works well for linked lists and external sorting. Quick sort has O(n log n) average but O(n²) worst case (bad pivots), is in-place (O(log n) stack) and is usually faster in practice due to cache locality. Modern languages often use hybrid algorithms: introsort switches to heap sort when quick sort degrades.",
+      "key_points": ["Merge sort: O(n log n) worst case, stable, O(n) extra memory", "Quick sort: O(n log n) average, O(n²) worst, in-place, cache-friendly", "Stability matters for sorting by multiple keys", "Introsort (C++ std::sort) combines both to avoid worst cases"]
+    },
+    "es": {
+      "question": "Compara merge sort y quick sort: complejidades, estabilidad y cuándo elegirías cada uno.",
+      "answer": "Ambos son O(n log n) en tiempo promedio. Merge sort garantiza O(n log n) en el peor caso, es estable (los elementos iguales mantienen su orden relativo) y necesita memoria extra O(n); es la opción cuando importan las garantías del peor caso y la estabilidad, y funciona bien con listas enlazadas y ordenamiento externo. Quick sort tiene O(n log n) promedio pero O(n²) en el peor caso (malos pivotes), es in-place (O(log n) de pila) y suele ser más rápido en la práctica por su localidad de caché. Los lenguajes modernos usan algoritmos híbridos: introsort cambia a heap sort cuando quick sort se degrada.",
+      "key_points": ["Merge sort: O(n log n) peor caso, estable, memoria extra O(n)", "Quick sort: O(n log n) promedio, O(n²) peor caso, in-place, amigable con la caché", "La estabilidad importa al ordenar por múltiples claves", "Introsort (std::sort de C++) combina ambos para evitar peores casos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-006",
+    "slug": "two-sum-approach",
+    "category": "programming",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Microsoft", "Google"],
+    "tags": ["algorithms", "hash maps", "two sum"],
+    "en": {
+      "question": "How would you solve the Two Sum problem (find two numbers that add up to a target), and what is its complexity?",
+      "answer": "The brute force solution checks every pair in O(n²). The optimal approach uses a hash map: iterate once, and for each number check whether its complement (target − current) is already in the map; if not, store the current number with its index. This is a single pass with O(n) time and O(n) space. In an interview, state the brute force first, explain why the hash map improves it, then implement — interviewers care about the reasoning process, not just the final code.",
+      "key_points": ["Brute force: O(n²) time, O(1) space", "Hash map: one pass, O(n) time, O(n) space", "Check complement before inserting to avoid using the same element twice", "Explain trade-offs out loud; edge cases: no solution, duplicates"]
+    },
+    "es": {
+      "question": "¿Cómo resolverías el problema Two Sum (encontrar dos números que sumen un objetivo) y cuál es su complejidad?",
+      "answer": "La solución fuerza bruta revisa cada par en O(n²). El enfoque óptimo usa un mapa hash: se itera una sola vez y, para cada número, se comprueba si su complemento (objetivo − actual) ya está en el mapa; si no, se guarda el número actual con su índice. Es una sola pasada con tiempo O(n) y espacio O(n). En una entrevista, explica primero la fuerza bruta, luego por qué el mapa hash la mejora, y después implementa: a los entrevistadores les importa el proceso de razonamiento, no solo el código final.",
+      "key_points": ["Fuerza bruta: tiempo O(n²), espacio O(1)", "Mapa hash: una pasada, tiempo O(n), espacio O(n)", "Comprobar el complemento antes de insertar evita usar el mismo elemento dos veces", "Explica los trade-offs en voz alta; casos límite: sin solución, duplicados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-007",
+    "slug": "lru-cache-implementation",
+    "category": "programming",
+    "level": "semi_senior",
+    "companies": ["Microsoft", "Amazon", "Google", "Meta"],
+    "tags": ["design", "hash maps", "doubly linked list", "caching"],
+    "en": {
+      "question": "Design an LRU (least recently used) cache with O(1) get and put operations.",
+      "answer": "Combine a hash map with a doubly linked list. The hash map gives O(1) lookup from key to node; the linked list keeps entries in usage order, with the most recently used at the front. On get: look up the key, move the node to the front, return the value. On put: if the key exists, update and move to front; if not, insert at the front and, when over capacity, evict the tail node and remove it from the hash map. Both operations stay O(1). This exact question has been asked at Microsoft, Amazon and Google for years.",
+      "key_points": ["Hash map + doubly linked list = O(1) get and put", "Linked list maintains recency order; hash map provides direct access", "Eviction always removes the least recently used (tail)", "Mention thread-safety as a follow-up consideration"]
+    },
+    "es": {
+      "question": "Diseña una caché LRU (menos usado recientemente) con operaciones get y put en O(1).",
+      "answer": "Se combina un mapa hash con una lista doubly linked (doblemente enlazada). El mapa hash da búsqueda O(1) de la clave hasta el nodo; la lista enlazada mantiene las entradas en orden de uso, con el más reciente al frente. En get: se busca la clave, se mueve el nodo al frente y se devuelve el valor. En put: si la clave existe, se actualiza y se mueve al frente; si no, se inserta al frente y, al superar la capacidad, se expulsa el nodo del final y se elimina del mapa hash. Ambas operaciones siguen siendo O(1). Esta pregunta exacta se ha hecho durante años en Microsoft, Amazon y Google.",
+      "key_points": ["Mapa hash + lista doblemente enlazada = get y put en O(1)", "La lista mantiene el orden de recencia; el mapa hash da acceso directo", "La expulsión siempre elimina el menos usado recientemente (el final)", "Menciona la seguridad para hilos (thread-safety) como consideración siguiente"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-008",
+    "slug": "binary-search-pitfalls",
+    "category": "programming",
+    "level": "semi_senior",
+    "companies": ["Microsoft", "Amazon"],
+    "tags": ["binary search", "algorithms"],
+    "en": {
+      "question": "How does binary search work, and what are the common bugs people introduce when implementing it?",
+      "answer": "Binary search repeatedly halves a sorted array by comparing the target with the middle element, running in O(log n). The classic bugs are: integer overflow in mid = (left + right) / 2 (use left + (right − left) / 2), off-by-one errors in the loop condition or boundaries, and infinite loops when the update steps don't shrink the range. It also only works on sorted (or monotonic predicate) data. A strong candidate states the invariant — what the search space looks like before and after each step — which prevents most errors.",
+      "key_points": ["Requires sorted data or a monotonic condition", "O(log n) time; bugs come from boundaries, not the concept", "Overflow-safe midpoint: left + (right − left) / 2", "State the loop invariant to prove correctness"]
+    },
+    "es": {
+      "question": "¿Cómo funciona la búsqueda binaria y cuáles son los errores comunes al implementarla?",
+      "answer": "La búsqueda binaria divide repetidamente a la mitad un array ordenado comparando el objetivo con el elemento central, con un tiempo de O(log n). Los errores clásicos son: desbordamiento entero en mid = (left + right) / 2 (usa left + (right − left) / 2), errores de uno fuera (off-by-one) en la condición del bucle o en los límites, y bucles infinitos cuando los pasos de actualización no reducen el rango. También solo funciona con datos ordenados (o condiciones monótonas). Un buen candidato enuncia el invariante —cómo se ve el espacio de búsqueda antes y después de cada paso—, lo que previene la mayoría de los errores.",
+      "key_points": ["Requiere datos ordenados o una condición monótona", "Tiempo O(log n); los errores vienen de los límites, no del concepto", "Punto medio sin desbordamiento: left + (right − left) / 2", "Enuncia el invariante del bucle para demostrar corrección"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-009",
+    "slug": "amortized-vs-worst-case",
+    "category": "programming",
+    "level": "senior",
+    "companies": ["Google", "Meta"],
+    "tags": ["complexity", "amortized analysis", "fundamentals"],
+    "en": {
+      "question": "Explain the difference between amortized and worst-case complexity, with a concrete example.",
+      "answer": "Worst-case complexity is the cost of a single unlucky operation; amortized complexity is the average cost per operation over a sequence of operations. The classic example is a dynamic array (like Python's list or Java's ArrayList): appending is O(1) amortized but O(n) worst case, because occasionally the array doubles its capacity and copies all elements. Over n appends the total is O(n), so the average per append is O(1). Seniors are expected to distinguish these because real systems are judged by throughput over time, not by a single worst request.",
+      "key_points": ["Worst case: single operation. Amortized: average over a sequence", "Dynamic array append: O(1) amortized, O(n) worst case (capacity doubling)", "Amortized analysis justifies design decisions like doubling strategies", "Tail latency matters for user-facing systems; amortized averages hide it"]
+    },
+    "es": {
+      "question": "Explica la diferencia entre complejidad amortizada y peor caso, con un ejemplo concreto.",
+      "answer": "La complejidad de peor caso es el costo de una única operación desafortunada; la complejidad amortizada es el costo promedio por operación a lo largo de una secuencia de operaciones. El ejemplo clásico es un array dinámico (como la list de Python o el ArrayList de Java): añadir al final es O(1) amortizado pero O(n) en el peor caso, porque ocasionalmente el array duplica su capacidad y copia todos los elementos. Con n adiciones el total es O(n), así que el promedio por adición es O(1). Se espera que un perfil senior distinga ambas, porque los sistemas reales se juzgan por el rendimiento a lo largo del tiempo, no por una sola petición peor caso.",
+      "key_points": ["Peor caso: una operación. Amortizada: promedio sobre una secuencia", "Añadir a un array dinámico: O(1) amortizado, O(n) peor caso (duplicar capacidad)", "El análisis amortizado justifica decisiones de diseño como la estrategia de duplicación", "La latencia de cola (tail latency) importa en sistemas públicos; los promedios amortizados la ocultan"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-010",
+    "slug": "choosing-data-structures-at-scale",
+    "category": "programming",
+    "level": "senior",
+    "companies": ["Google", "Amazon"],
+    "tags": ["data structures", "trade-offs", "system thinking"],
+    "en": {
+      "question": "How do you choose a data structure for a system that must handle millions of operations per second?",
+      "answer": "You choose based on the dominant operations, the access pattern and the memory model — not on fashion. For example: a key-value lookup workload favors hash indexes (O(1) average) but range queries need B-trees or sorted structures; a queue with priorities needs a heap; counting frequent items needs a probabilistic structure like a count-min sketch when exact counts don't fit in memory. At scale you also weigh cache locality, concurrency (lock-free structures), and failure behavior. The interview signal is whether you ask about read/write ratios, size bounds and latency requirements before answering.",
+      "key_points": ["Start from the workload: read/write ratio, query types, size bounds", "Hash for point lookups; B-tree for ranges; heap for priorities", "Probabilistic structures (sketches, bloom filters) when exactness is unaffordable", "Consider cache locality, concurrency and failure modes at scale"]
+    },
+    "es": {
+      "question": "¿Cómo eliges una estructura de datos para un sistema que debe manejar millones de operaciones por segundo?",
+      "answer": "Se elige según las operaciones dominantes, el patrón de acceso y el modelo de memoria, no según la moda. Por ejemplo: una carga de trabajo de búsqueda clave-valor favorece índices hash (O(1) promedio), pero las consultas por rango requieren B-trees o estructuras ordenadas; una cola con prioridades necesita un heap; contar elementos frecuentes requiere una estructura probabilística como count-min sketch cuando los conteos exactos no caben en memoria. A escala también se sopesan la localidad de caché, la concurrencia (estructuras lock-free) y el comportamiento ante fallos. La señal en una entrevista es si preguntas por las razones lectura/escritura, los límites de tamaño y los requisitos de latencia antes de responder.",
+      "key_points": ["Empieza por la carga de trabajo: razón lectura/escritura, tipos de consulta, límites de tamaño", "Hash para búsquedas puntuales; B-tree para rangos; heap para prioridades", "Estructuras probabilísticas (sketches, bloom filters) cuando la exactitud no es asequible", "Considera localidad de caché, concurrencia y modos de fallo a escala"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-011",
+    "slug": "garbage-collection-latency",
+    "category": "programming",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["garbage collection", "performance", "latency"],
+    "en": {
+      "question": "What is garbage collection and how does it affect latency in a production service?",
+      "answer": "Garbage collection automatically frees memory that is no longer referenced, preventing leaks but introducing pauses or background work. In low-latency services, stop-the-world pauses (common in generational GCs) can cause tail-latency spikes; engineers mitigate them with tuned pause times, incremental collectors, or by moving allocation out of hot paths (object pooling, value types). The interview expects you to connect GC behavior to observable symptoms: periodic latency spikes, throughput loss under allocation pressure, and why languages without GC (C, Rust) trade safety for predictability.",
+      "key_points": ["GC prevents leaks but adds pauses or background cost", "Stop-the-world pauses cause tail-latency spikes", "Mitigations: tuned collectors, object pooling, reducing allocations", "Trade-off: GC-managed languages vs manual memory management"]
+    },
+    "es": {
+      "question": "¿Qué es la recolección de basura (garbage collection) y cómo afecta la latencia en un servicio de producción?",
+      "answer": "La recolección de basura libera automáticamente la memoria que ya no está referenciada, evitando fugas pero introduciendo pausas o trabajo en segundo plano. En servicios de baja latencia, las pausas stop-the-world (comunes en los GC generacionales) pueden provocar picos en la latencia de cola; los ingenieros las mitigan con tiempos de pausa ajustados, recolectores incrementales o moviendo las asignaciones fuera de las rutas calientes (pools de objetos, tipos valor). En la entrevista se espera que conectes el comportamiento del GC con síntomas observables: picos de latencia periódicos, pérdida de rendimiento bajo presión de asignación y por qué los lenguajes sin GC (C, Rust) intercambian seguridad por previsibilidad.",
+      "key_points": ["El GC evita fugas pero añade pausas o costo en segundo plano", "Las pausas stop-the-world causan picos de latencia de cola", "Mitigaciones: recolectores ajustados, pools de objetos, reducir asignaciones", "Compensación: lenguajes con GC frente a gestión manual de memoria"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "prog-012",
+    "slug": "debugging-performance-issue",
+    "category": "programming",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["performance", "debugging", "profiling"],
+    "en": {
+      "question": "A production endpoint became slow after a release. Walk me through how you would debug the performance regression.",
+      "answer": "First, quantify: confirm the regression with metrics (p50, p95, p99) and check whether it correlates with the release, traffic change or a dependency. Then, bisect: use profiling tools (CPU profiles, flame graphs) or A/B comparison between versions to isolate the hot path. Look for the usual suspects: an N+1 query, a missing index, an accidental O(n²) loop, lock contention, or a serialization bottleneck. Fix, verify with the same metrics, and add a regression test or budget so it can't silently return. Seniors are graded on a systematic method, not on guessing.",
+      "key_points": ["Quantify with metrics first (p95/p99), correlate with changes", "Bisect or profile to isolate the hot path", "Common causes: N+1 queries, missing indexes, O(n²) code, lock contention", "Verify the fix with the same metrics and add guardrails"]
+    },
+    "es": {
+      "question": "Un endpoint de producción se volvió lento después de un despliegue. Cuéntame cómo depurararias esta regresión de rendimiento.",
+      "answer": "Primero, cuantificar: confirmar la regresión con métricas (p50, p95, p99) y comprobar si se correlaciona con el despliegue, un cambio de tráfico o una dependencia. Después, bisecar: usar herramientas de perfilado (perfiles de CPU, flame graphs) o una comparación entre versiones para aislar la ruta crítica. Buscar los sospechosos habituales: una consulta N+1, un índice faltante, un bucle O(n²) accidental, contención de bloqueos o un cuello de botella de serialización. Se corrige, se verifica con las mismas métricas y se añade una prueba de regresión o un presupuesto para que no pueda volver silenciosamente. A los seniors se les evalúa por el método sistemático, no por adivinar.",
+      "key_points": ["Cuantificar primero con métricas (p95/p99) y correlacionar con cambios", "Bisecar o perfilar para aislar la ruta crítica", "Causas comunes: consultas N+1, índices faltantes, código O(n²), contención de bloqueos", "Verificar la corrección con las mismas métricas y añadir salvaguardas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

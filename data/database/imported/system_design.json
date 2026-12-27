@@ -1,0 +1,484 @@
+[
+  {
+    "id": "imp-sys-0001",
+    "slug": "system-design-machine-learning-challenge",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "Can you describe a system design challenge you addressed using machine learning?",
+      "answer": "I addressed a system design challenge by implementing a machine learning-based recommendation engine using collaborative filtering. This approach analyzed user behavior and preferences to personalize content delivery. The key trade-off was balancing accuracy with scalability, which I managed by optimizing data pipelines and model retraining schedules.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/system-design-machine-learning-challenge/"
+  },
+  {
+    "id": "imp-sys-0008",
+    "slug": "system-design-server-upgrades-downtime",
+    "category": "system_design",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "Our booking platform is experiencing higher than normal traffic during the day, which necessitates upgrades to some of our servers. This process may lead to 10 to 30 minutes of downtime. What strategies can be implemented to address this issue?",
+      "answer": "Use load balancing and server redundancy to distribute traffic and maintain availability during upgrades. Implement zero-downtime deployment methods like Blue/Green or Canary deployments to minimize user impact. Autoscaling and cloud solutions can help handle peak loads and further reduce the risk of downtime.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/system-design-server-upgrades-downtime/"
+  },
+  {
+    "id": "imp-sys-0009",
+    "slug": "user-onboarding-experience-app",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to create a comprehensive user onboarding experience for an app?",
+      "answer": "I would create a user onboarding experience by first identifying user personas, then designing a clear app introduction, streamlined registration, and contextual permission requests. I’d include interactive tutorials, personalization, feedback mechanisms, analytics for improvement, and robust error handling to ensure a seamless, scalable onboarding process.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/user-onboarding-experience-app/"
+  },
+  {
+    "id": "imp-sys-0010",
+    "slug": "pseudo-random-number-generator-approach",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Workday"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to create a Pseudo Random Number Generator (PRNG)?",
+      "answer": "I would design a PRNG by first defining requirements for randomness, period, and efficiency. I would consider using a linear congruential generator for simplicity or a Mersenne Twister for higher quality randomness. The design would include seed initialization, a deterministic algorithm, and thorough testing for uniformity and repeatability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/pseudo-random-number-generator-approach/"
+  },
+  {
+    "id": "imp-sys-0011",
+    "slug": "relational-schema-calendar-application",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Better.com"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to create a relational schema for a calendar application?",
+      "answer": "I would design tables for users, events, and reminders, linking them via foreign keys. Events would include fields for time, location, recurrence, and time zone. For recurring events, a separate recurrence table would capture rules. This schema supports efficient queries and maintains data integrity for a scalable calendar application.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/relational-schema-calendar-application/"
+  },
+  {
+    "id": "imp-sys-0015",
+    "slug": "compensation-framework-data-labeling",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Scale AI"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to establish the compensation framework for data labeling teams?",
+      "answer": "I would design a tiered compensation framework based on task complexity, required skills, and market rates. This ensures fairness, competitiveness, and motivation. I’d also include performance-based incentives and regularly review the structure for scalability and cost-effectiveness as project needs evolve.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/compensation-framework-data-labeling/"
+  },
+  {
+    "id": "imp-sys-0002",
+    "slug": "fake-news-detection-system-design",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "Design of a system for detecting fake news",
+      "answer": "I would design a scalable system using NLP for text preprocessing and feature extraction, then apply machine learning models like SVM or neural networks for classification. The system would include automated data ingestion, continuous model retraining with new data, and human review for edge cases to ensure accuracy and adaptability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/fake-news-detection-system-design/"
+  },
+  {
+    "id": "imp-sys-0006",
+    "slug": "gmail-username-conflict-resolution",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "How do you manage GMAIL accounts when two users from different countries attempt to create the SAME USERNAME simultaneously? Addressing consistency and conflict resolution.",
+      "answer": "Gmail uses atomic operations and distributed locking to ensure username uniqueness during simultaneous registration attempts. Only the first successful request secures the username, while others receive a conflict response. This approach guarantees consistency and prevents duplicate accounts across distributed systems, even when users are in different countries.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/gmail-username-conflict-resolution/"
+  },
+  {
+    "id": "imp-sys-0017",
+    "slug": "virtual-machine-region-communication-steps",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "ADT"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What are the steps a virtual machine in one region must take to communicate with a virtual machine in a different region?",
+      "answer": "To allow VMs in different regions to communicate, set up secure network connectivity like VPC peering or VPN, configure firewall rules, and ensure routable IPs. Data will traverse several network hops, including regional routers and inter-region backbones, depending on the cloud provider's network design.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/virtual-machine-region-communication-steps/"
+  },
+  {
+    "id": "imp-sys-0019",
+    "slug": "signal-transmission-duration-computers",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Coinbase",
+      "Intuit"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What is the duration required to transmit a signal from one computer to all other computers?",
+      "answer": "The duration to transmit a signal from one computer to all others depends on network topology, bandwidth, data size, and latency. In an ideal peer-to-peer network, the time is roughly data size divided by bandwidth. In a star topology, add propagation delay. Always clarify assumptions and network setup.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/signal-transmission-duration-computers/"
+  },
+  {
+    "id": "imp-sys-0021",
+    "slug": "api-migration-process-development",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Amazon"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What is the process for conducting an API migration that requires customers to perform some development work?",
+      "answer": "To run an API migration that requires customer development, start with clear, early communication about timelines and required changes. Provide detailed migration guides, code samples, and support channels. Offer a transition period with backward compatibility, and gather feedback to address issues quickly, ensuring minimal disruption to customer operations.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/api-migration-process-development/"
+  },
+  {
+    "id": "imp-sys-0013",
+    "slug": "ai-data-product-design-approach",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to design an AI data product?",
+      "answer": "To design an AI data product, I would clarify objectives, source and preprocess data, select and train suitable models, and evaluate with relevant metrics. I would plan for scalable deployment, continuous monitoring, and regular updates to ensure the product remains accurate and aligned with business needs.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ai-data-product-design-approach/"
+  },
+  {
+    "id": "imp-sys-0007",
+    "slug": "alexa-voice-command-handling",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Amazon"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "In what way does Alexa handle voice commands?",
+      "answer": "The speaker listens for its wake word on the device itself. Once it hears the word, it streams what follows to Amazon's cloud. There, speech becomes text, software works out what you want, a service does it, and the answer comes back as speech. In Alexa+, large language models do the understanding.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/alexa-voice-command-handling/"
+  },
+  {
+    "id": "imp-sys-0022",
+    "slug": "video-performance-assessment-methods",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What method would you use to enable a client to assess the performance of a video featured in one of their social media advertisements?",
+      "answer": "I would use social media platform APIs to collect key video ad metrics like views, watch time, engagement, and click-through rates. This data would be processed and displayed on a client-facing dashboard with clear visualizations, enabling easy assessment of ad performance and actionable insights.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/video-performance-assessment-methods/"
+  },
+  {
+    "id": "imp-sys-0005",
+    "slug": "system-design-google-play-store",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Walmart Labs"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "How do you create a Google Play Store? Discuss the selection of the database, its architecture, and the reasoning behind it.",
+      "answer": "To build a Google Play Store, I’d use a relational database like PostgreSQL for structured data such as users, apps, and transactions, ensuring consistency and integrity. For reviews and ratings, I’d use a NoSQL database like MongoDB for scalability and flexible schema. This hybrid approach optimizes performance and scalability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/system-design-google-play-store/"
+  },
+  {
+    "id": "imp-sys-0004",
+    "slug": "mobile-alarm-clock-architecture",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Accenture"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "Explain the technical architecture necessary for developing a mobile alarm clock application.",
+      "answer": "A solid technical architecture for a mobile alarm clock app includes a user-friendly UI, alarm scheduling and management, persistent storage with SQLite, and a reliable notification system. The design must ensure alarms work in all app states and support customizable features like snooze, tones, and recurring alarms.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/mobile-alarm-clock-architecture/"
+  },
+  {
+    "id": "imp-sys-0012",
+    "slug": "system-design-tinyurl-approach",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Google",
+      "Plaid"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to create TinyURL?",
+      "answer": "To create TinyURL, I would use base62 encoding to generate a unique short key for each long URL and store the mapping in a scalable key-value database. For scalability and performance, I would implement caching for frequent lookups and use load balancers to distribute incoming requests efficiently.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/system-design-tinyurl-approach/"
+  },
+  {
+    "id": "imp-sys-0014",
+    "slug": "system-design-chess-website",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)",
+      "Panorama Education"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What approach would you take to design chess.com?",
+      "answer": "I would design chess.com using a scalable microservices architecture with real-time communication via WebSockets, robust matchmaking algorithms, and secure user authentication. The system would leverage cloud infrastructure for scalability, use both relational and NoSQL databases, and include anti-cheat measures to ensure fair play.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/system-design-chess-website/"
+  },
+  {
+    "id": "imp-sys-0016",
+    "slug": "benefits-of-message-queue",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Apple"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What are the benefits of using a message queue?",
+      "answer": "A message queue lets one service hand work to another without waiting for it. That brings three benefits. Users get a quick answer while slow work runs later. A burst of requests waits in the queue instead of overloading a service. And if the receiver is down, messages are kept until it returns. The price is delay and duplicates.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/benefits-of-message-queue/"
+  },
+  {
+    "id": "imp-sys-0018",
+    "slug": "unilever-api-enhancements-system-design",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Unilever"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What changes would you make to enhance Unilever's API?",
+      "answer": "I would enhance Unilever's API by improving its documentation with interactive tools like Swagger and introducing robust versioning to ensure backward compatibility. Additionally, implementing stricter security protocols such as OAuth 2.0 and rate limiting would protect sensitive data while maintaining performance and scalability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/unilever-api-enhancements-system-design/"
+  },
+  {
+    "id": "imp-sys-0023",
+    "slug": "bitly-url-background-process",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What occurs in the background when you access a Bitly URL in your web browser?",
+      "answer": "The browser looks up the address of bit.ly, opens an encrypted connection and asks for the short code. Bitly finds the long URL behind that code, records the click and answers with a 301 redirect. The browser then starts over with the long URL: new lookup, new connection, new request. You only see the last page.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/bitly-url-background-process/"
+  },
+  {
+    "id": "imp-sys-0003",
+    "slug": "accessing-google-web-browser-process",
+    "category": "system_design",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "Explain the process that occurs when you access https://google.com in your web browser.",
+      "answer": "The browser finds the IP address of google.com through DNS, opens an encrypted connection and requests the page. Google answers with a redirect to www.google.com, so the browser asks again there. Then it reads the HTML, loads styles, scripts and images, builds the page and runs the scripts. Most of the waiting time is network round trips.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/accessing-google-web-browser-process/"
+  },
+  {
+    "id": "imp-sys-0020",
+    "slug": "mtbf-meaning-importance-system-design",
+    "category": "system_design",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "system design"
+    ],
+    "en": {
+      "question": "What is the meaning of MTBF, and why is it important?",
+      "answer": "MTBF stands for Mean Time Between Failures and measures the average time a system operates before failing. It is important in system design because it helps engineers assess reliability, schedule maintenance, and minimize downtime, ensuring systems are dependable and cost-effective to operate.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/mtbf-meaning-importance-system-design/"
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "imp-ml-0001",
+    "slug": "forecasting-model-actual-outcomes",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Can you describe a forecasting model you created that did not align with actual outcomes?",
+      "answer": "I once developed a sales forecasting model that failed to predict actual outcomes due to missing external market factors. After identifying this gap, I added relevant features and switched to a more flexible model, which greatly improved accuracy. This taught me the importance of feature selection and continuous model evaluation.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/forecasting-model-actual-outcomes/"
+  },
+  {
+    "id": "imp-ml-0014",
+    "slug": "machine-learning-project-results",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [
+      "Amazon"
+    ],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Share details about a machine learning project you were involved in. What were the results?",
+      "answer": "I worked on a machine learning project to improve product recommendations using collaborative filtering. My role involved data preprocessing, feature engineering, and model selection. By optimizing the algorithm, we increased recommendation relevance and achieved a 22 percent boost in sales, directly impacting business growth.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/machine-learning-project-results/"
+  },
+  {
+    "id": "imp-ml-0011",
+    "slug": "machine-learning-research-topics",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [
+      "Microsoft"
+    ],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Share a machine learning research topic that you find intriguing.",
+      "answer": "I find generative adversarial networks, or GANs, particularly intriguing. GANs use two neural networks competing against each other to generate realistic data, such as images or audio. Their ability to create convincing synthetic data has huge implications for creativity, data augmentation, and privacy. The original GAN paper by Ian Goodfellow inspired my interest in this field.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/machine-learning-research-topics/"
+  },
+  {
+    "id": "imp-ml-0012",
+    "slug": "machine-learning-model-production-integration",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Share an experience when you implemented a machine-learning model in a production setting. How did your offline model integrate with the production environment? What tools did you utilize?",
+      "answer": "I deployed a customer churn prediction model by first validating it offline using cross-validation and performance metrics. For production, I containerized the model with Docker and served it using Flask, integrating it into our API infrastructure. This ensured smooth deployment and scalability while maintaining consistency across environments.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/machine-learning-model-production-integration/"
+  },
+  {
+    "id": "imp-ml-0016",
+    "slug": "linear-regression-assumptions-implications",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What are the assumptions underlying linear regression? What occurs if any of these assumptions are not met?",
+      "answer": "Linear regression assumes linearity, independence of errors, homoscedasticity, normality of residuals, and no multicollinearity among predictors. If these assumptions are violated, the model may produce biased or inefficient estimates, unreliable predictions, invalid hypothesis tests, and misleading interpretations, which can negatively impact decision-making and analysis.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/linear-regression-assumptions-implications/"
+  },
+  {
+    "id": "imp-ml-0017",
+    "slug": "batch-vs-real-time-predictions",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What distinguishes batch predictions from real-time predictions?",
+      "answer": "Batch prediction scores many records on a schedule and stores the results, so the app only looks them up. Real-time prediction scores one record when the request arrives and answers in milliseconds. Use batch when an answer may be hours old. Use real time when it depends on what the user did a moment ago.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/batch-vs-real-time-predictions/"
+  },
+  {
+    "id": "imp-ml-0009",
+    "slug": "boosting-vs-random-forests",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "In what ways do the tree combinations generated by boosting methods differ from those utilized in random forests?",
+      "answer": "Boosting methods create trees sequentially, where each tree learns from the errors of the previous ones, making the trees dependent on each other. In random forests, trees are built independently and in parallel, with each tree trained on a random subset of data, resulting in uncorrelated trees.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/boosting-vs-random-forests/"
+  },
+  {
+    "id": "imp-ml-0004",
+    "slug": "linear-regression-explained-technical",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Describe linear regression to a technical stakeholder.",
+      "answer": "Linear regression is a statistical method that models the relationship between one or more independent variables and a dependent variable using a straight line. It works by finding the best-fit line that minimizes the difference between predicted and actual values. It is widely used for forecasting and understanding variable impacts in technical and business contexts.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/linear-regression-explained-technical/"
+  },
+  {
+    "id": "imp-ml-0005",
+    "slug": "gradient-descent-concept-machine-learning",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Describe the concept of gradient descent.",
+      "answer": "Gradient descent is an optimization algorithm used in machine learning to minimize a loss function by iteratively updating parameters in the direction of the negative gradient. Variants include batch, stochastic, and mini-batch gradient descent. It is fundamental for efficiently training and tuning machine learning models.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/gradient-descent-concept-machine-learning/"
+  },
+  {
+    "id": "imp-ml-0006",
+    "slug": "decision-tree-split-explanation",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Explain how a decision tree splits.",
+      "answer": "A decision tree splits by evaluating all features at a node and selecting the feature and threshold that best separates the data based on a criterion like Gini impurity or information gain. The goal is to maximize purity or minimize impurity in each resulting subset. This process repeats recursively until stopping conditions are met.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/decision-tree-split-explanation/"
+  },
+  {
+    "id": "imp-ml-0003",
+    "slug": "linear-regression-explained-simply",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Describe linear regression in a way that is easy for a non-technical stakeholder to understand.",
+      "answer": "Linear regression is like drawing the best straight line through a set of data points to show the relationship between two things, such as advertising spend and sales. This line helps us predict future outcomes based on past trends. It’s a simple yet powerful way to make informed business decisions from data.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/linear-regression-explained-simply/"
+  },
+  {
+    "id": "imp-ml-0007",
+    "slug": "random-forests-ensemble-method-explained",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Explain the functioning of random forests. What does the term \"ensemble method\" refer to?",
+      "answer": "Random forests work by building multiple decision trees on random subsets of data and features, then combining their predictions by majority vote or averaging. This reduces overfitting and improves accuracy. An ensemble method refers to combining several models to produce a stronger overall model, as in random forests which ensemble decision trees.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/random-forests-ensemble-method-explained/"
+  },
+  {
+    "id": "imp-ml-0022",
+    "slug": "maintaining-current-machine-learning-models",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What steps do you take to ensure that a deployed model remains current?",
+      "answer": "I keep a deployed model up to date by continuously monitoring its performance metrics and setting alerts for drops or data drift. I schedule regular retraining using fresh data and validate new models against the current one before deployment. Automated pipelines help streamline this process for efficiency.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/maintaining-current-machine-learning-models/"
+  },
+  {
+    "id": "imp-ml-0021",
+    "slug": "latest-machine-learning-developments",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What methods do you use to keep informed about the latest developments in machine learning?",
+      "answer": "I regularly read leading machine learning journals and blogs, attend webinars, and participate in online communities like Kaggle and StackOverflow. I also subscribe to newsletters and take part in workshops to stay updated on the latest trends and research in the field.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/latest-machine-learning-developments/"
+  },
+  {
+    "id": "imp-ml-0010",
+    "slug": "mean-squared-error-logistic-regression",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Is the Mean Squared Error (MSE) an appropriate cost function for a logistic regression model?",
+      "answer": "No, not for training. With a sigmoid output, squared error is not convex in the weights, and its gradient almost disappears when the model is confident and wrong. Log loss is convex and keeps a strong gradient in that case. Squared error is still useful afterwards, as the Brier score, to judge predicted probabilities.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/mean-squared-error-logistic-regression/"
+  },
+  {
+    "id": "imp-ml-0008",
+    "slug": "knn-k-value-bias-variance",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "In K-Nearest Neighbors (KNN), does choosing k=1 result in increased variance or increased bias?",
+      "answer": "Choosing k = 1 increases variance and lowers bias. The prediction copies a single training point, so it follows every bit of noise and changes when the training set changes. A larger k averages more neighbors: variance falls, roughly as the noise divided by k, while bias grows because distant neighbors are less similar.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/knn-k-value-bias-variance/"
+  },
+  {
+    "id": "imp-ml-0015",
+    "slug": "overfitting-underfitting-machine-learning",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What are overfitting and underfitting? Which models are more prone to these issues, and what are the reasons behind that?",
+      "answer": "Overfitting occurs when a model is too complex, capturing noise instead of just the underlying pattern, leading to poor generalization. Underfitting happens when a model is too simple to capture the data's complexity. Deep neural networks and complex trees are prone to overfitting, while simple linear models often underfit.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/overfitting-underfitting-machine-learning/"
+  },
+  {
+    "id": "imp-ml-0002",
+    "slug": "machine-learning-project-experience",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [
+      "Capital One",
+      "Google",
+      "Netflix",
+      "Pinterest"
+    ],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Can you share details about a machine learning project you have been involved in?",
+      "answer": "I developed a machine learning model to predict customer churn, using Random Forests and addressing class imbalance with SMOTE. I handled data cleaning, feature engineering, and model evaluation, achieving an AUC-ROC of 0.85. This project improved my skills in both technical modeling and practical problem-solving.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/machine-learning-project-experience/"
+  },
+  {
+    "id": "imp-ml-0018",
+    "slug": "auc-equal-to-0-5-meaning",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What does it mean when the area under the curve (AUC) is equal to 0.5?",
+      "answer": "An AUC of 0.5 means the model ranks a random positive example above a random negative one only half of the time, which is no better than a coin flip. A perfect model has an AUC of 1.0. A value below 0.5 means that the ranking is reversed.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/auc-equal-to-0-5-meaning/"
+  },
+  {
+    "id": "imp-ml-0020",
+    "slug": "entropy-in-machine-learning",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What is entropy, and how is it applied in machine learning?",
+      "answer": "Entropy is a measure of uncertainty or randomness in a dataset, originating from information theory. In machine learning, it is commonly used in decision tree algorithms to evaluate the quality of splits by calculating information gain, which is the reduction in entropy after a split, leading to more informative models.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/entropy-in-machine-learning/"
+  },
+  {
+    "id": "imp-ml-0023",
+    "slug": "overfitting-model-training-data-nodes",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Which option is more likely to lead to overfitting a model? Increasing the amount of training data, reducing the number of nodes in the hidden layers of a neural network, removing sparse or infrequent features, or changing from a linear kernel to a Gaussian or RBF kernel in SVM?",
+      "answer": "Switching from a linear kernel to a Gaussian or RBF kernel in an SVM is most likely to cause overfitting, as it increases the model's flexibility and complexity. This makes the model more prone to fitting noise in the training data, while the other options generally help reduce overfitting.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/overfitting-model-training-data-nodes/"
+  },
+  {
+    "id": "imp-ml-0019",
+    "slug": "model-performance-evaluation-indicators",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "What indicators would you take into account to evaluate the performance of your model?",
+      "answer": "To evaluate a model's performance, I use metrics like accuracy, precision, recall, and F1 score for classification tasks. For regression models, I consider mean squared error, mean absolute error, and R-squared. The choice of metric depends on the problem context and the importance of different error types.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/model-performance-evaluation-indicators/"
+  },
+  {
+    "id": "imp-ml-0013",
+    "slug": "collaborating-with-challenging-team-member",
+    "category": "ai_ml",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "machine learning"
+    ],
+    "en": {
+      "question": "Share an experience where you had to collaborate with a challenging team member in a research environment.",
+      "answer": "During a machine learning research project, I collaborated with a teammate who was frequently unresponsive and missed deadlines. I initiated a candid conversation to understand his challenges and suggested breaking tasks into smaller steps. This improved his engagement and helped our team meet project goals more efficiently.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/collaborating-with-challenging-team-member/"
+  }
+]

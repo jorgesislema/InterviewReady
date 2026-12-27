@@ -1,0 +1,86 @@
+[
+  {
+    "id": "programming",
+    "name_en": "Programming & Algorithms",
+    "name_es": "Programación y Algoritmia",
+    "description_en": "Data structures, algorithms, complexity analysis and core computer science fundamentals asked in coding rounds at Google, Amazon, Meta and Microsoft.",
+    "description_es": "Estructuras de datos, algoritmos, análisis de complejidad y fundamentos de ciencias de la computación que se preguntan en las rondas de código de Google, Amazon, Meta y Microsoft."
+  },
+  {
+    "id": "statistics",
+    "name_en": "Statistics & Probability",
+    "name_es": "Estadística y Probabilidad",
+    "description_en": "Probability, distributions, hypothesis testing, A/B testing and inference — core material for ML, data science and analytics interviews.",
+    "description_es": "Probabilidad, distribuciones, contraste de hipótesis, pruebas A/B e inferencia: material esencial para entrevistas de ML, ciencia de datos y analítica."
+  },
+  {
+    "id": "data_analysis",
+    "name_en": "Data Analysis",
+    "name_es": "Análisis de Datos",
+    "description_en": "SQL, data cleaning, metrics, dashboards and analytical case questions asked of data analysts at tech companies.",
+    "description_es": "SQL, limpieza de datos, métricas, dashboards y casos analíticos que se preguntan a analistas de datos en empresas tecnológicas."
+  },
+  {
+    "id": "ai_ml",
+    "name_en": "AI / ML Engineering",
+    "name_es": "Ingeniería de IA / ML",
+    "description_en": "Machine learning fundamentals, model evaluation, deep learning, MLOps and production ML systems.",
+    "description_es": "Fundamentos de machine learning, evaluación de modelos, deep learning, MLOps y sistemas de ML en producción."
+  },
+  {
+    "id": "devops_sre",
+    "name_en": "DevOps / SRE",
+    "name_es": "DevOps / SRE",
+    "description_en": "CI/CD, Kubernetes, observability, SLOs, incident response and infrastructure automation.",
+    "description_es": "CI/CD, Kubernetes, observabilidad, SLOs, respuesta a incidentes y automatización de infraestructura."
+  },
+  {
+    "id": "cloud",
+    "name_en": "Cloud Computing (AWS / Azure / GCP)",
+    "name_es": "Computación en la Nube (AWS / Azure / GCP)",
+    "description_en": "Cloud fundamentals, architecture, high availability, cost optimization and multi-cloud trade-offs.",
+    "description_es": "Fundamentos de la nube, arquitectura, alta disponibilidad, optimización de costos y compensaciones (trade-offs) multi-nube."
+  },
+  {
+    "id": "product_management",
+    "name_en": "Product Management",
+    "name_es": "Gestión de Producto",
+    "description_en": "Prioritization, metrics, roadmapping, launches and the product sense questions asked at Google, Amazon and Meta.",
+    "description_es": "Priorización, métricas, roadmap, lanzamientos y las preguntas de product sense que hacen Google, Amazon y Meta."
+  },
+  {
+    "id": "system_design",
+    "name_en": "System Design",
+    "name_es": "Diseño de Sistemas",
+    "description_en": "Scalability, caching, distributed systems and the canonical design questions (URL shortener, rate limiter, news feed) asked everywhere.",
+    "description_es": "Escalabilidad, caché, sistemas distribuidos y las preguntas clásicas de diseño (URL shortener, rate limiter, news feed) que se hacen en todas partes."
+  },
+  {
+    "id": "cybersecurity",
+    "name_en": "Cybersecurity",
+    "name_es": "Ciberseguridad",
+    "description_en": "Application security, cryptography, authentication, OWASP and security incident response.",
+    "description_es": "Seguridad de aplicaciones, criptografía, autenticación, OWASP y respuesta a incidentes de seguridad."
+  },
+  {
+    "id": "ai_security",
+    "name_en": "AI / LLM Security",
+    "name_es": "Seguridad de IA / LLM",
+    "description_en": "Security of AI systems: prompt injection, data/model poisoning, adversarial ML, securing RAG and agents, jailbreaking, model theft, and AI governance (OWASP Top 10 for LLM Applications).",
+    "description_es": "Seguridad de los sistemas de IA: inyección de prompts, veneno de datos/modelo, ML adversarial, seguridad de RAG y agentes, jailbreaking, robo de modelos, y gobernanza de IA (OWASP Top 10 para LLM Applications)."
+  },
+  {
+    "id": "frontend",
+    "name_en": "Frontend Development",
+    "name_es": "Desarrollo Frontend",
+    "description_en": "JavaScript, React, browsers, performance, accessibility and modern frontend architecture.",
+    "description_es": "JavaScript, React, navegadores, rendimiento, accesibilidad y arquitectura frontend moderna."
+  },
+  {
+    "id": "behavioral",
+    "name_en": "Behavioral",
+    "name_es": "Entrevista Conductual",
+    "description_en": "The universal behavioral questions asked in every interview, including Amazon leadership principles and Microsoft growth mindset.",
+    "description_es": "Las preguntas conductuales universales que se hacen en toda entrevista, incluyendo los leadership principles de Amazon y la growth mindset de Microsoft."
+  }
+]

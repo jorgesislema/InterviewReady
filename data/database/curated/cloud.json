@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cloud-001",
+    "slug": "iaas-paas-saas",
+    "category": "cloud",
+    "level": "junior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["cloud fundamentals", "service models"],
+    "en": {
+      "question": "What is the difference between IaaS, PaaS and SaaS? Give an example of each.",
+      "answer": "IaaS (Infrastructure as a Service) rents raw computing resources — virtual machines, storage, networks — and you manage the OS, runtime and applications (examples: AWS EC2, Azure VMs, GCP Compute Engine). PaaS gives you a platform to build and run applications without managing servers — the provider handles OS, runtime and scaling (examples: AWS Elastic Beanstalk, Azure App Service, Heroku). SaaS delivers finished software over the internet, managed entirely by the provider (examples: Gmail, Salesforce, Netflix's consumers use it, not operate it). The shared responsibility model shifts: with IaaS you secure the guest OS and up; with SaaS the provider secures nearly everything. Interviews use this to check whether you understand what you actually operate.",
+      "key_points": ["IaaS: raw compute; you manage OS and up", "PaaS: platform; provider manages OS/runtime", "SaaS: finished software; provider manages everything", "Shared responsibility model shifts with each layer"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre IaaS, PaaS y SaaS? Pon un ejemplo de cada uno.",
+      "answer": "IaaS (Infraestructura como Servicio) alquila recursos computacionales crudos: máquinas virtuales, almacenamiento, redes: tú gestionas el sistema operativo, el runtime y las aplicaciones (ejemplos: AWS EC2, Azure VMs, GCP Compute Engine). PaaS da una plataforma para construir y ejecutar aplicaciones sin gestionar servidores: el proveedor maneja SO, runtime y escalado (ejemplos: AWS Elastic Beanstalk, Azure App Service, Heroku). SaaS entrega software terminado por internet, gestionado enteramente por el proveedor (ejemplos: Gmail, Salesforce; los usuarios de Netflix lo usan, no lo operan). El modelo de responsabilidad compartida cambia: con IaaS tú aseguras el SO invitado y todo lo de arriba; con SaaS el proveedor asegura casi todo. Las entrevistas lo usan para comprobar si entiendes qué operas realmente.",
+      "key_points": ["IaaS: cómputo crudo; tú gestionas el SO y lo de arriba", "PaaS: plataforma; el proveedor gestiona SO/runtime", "SaaS: software terminado; el proveedor gestiona todo", "El modelo de responsabilidad compartida cambia con cada capa"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-002",
+    "slug": "object-vs-block-storage",
+    "category": "cloud",
+    "level": "junior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["storage", "cloud fundamentals"],
+    "en": {
+      "question": "What is the difference between object storage and block storage? When would you use each?",
+      "answer": "Block storage splits data into blocks addressed by location, attached to a single server like a raw disk: low latency, used for databases and OS disks (EBS, Azure Disk). Object storage manages data as objects with metadata in a flat namespace accessed by API (S3, Azure Blob, GCS): virtually unlimited scale, durability designed for 11 nines, but higher latency and no random writes. File storage sits between them with a hierarchy and permissions (EFS, Azure Files). Choice rule: databases and boot disks → block; backups, media, data lakes, static assets → object; shared POSIX filesystems → file. Interviews probe whether you know S3 is not a filesystem: no mounting, no in-place edits.",
+      "key_points": ["Block: raw disks, low latency, databases (EBS)", "Object: flat namespace, API access, unlimited scale (S3)", "File: hierarchy + permissions, shared access (EFS)", "S3 is not a filesystem: no mount, no in-place edits"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre almacenamiento de objetos y almacenamiento de bloques? ¿Cuándo usarías cada uno?",
+      "answer": "El almacenamiento de bloques divide los datos en bloques direccionados por ubicación, adjuntos a un único servidor como un disco crudo: baja latencia, usado para bases de datos y discos de sistema operativo (EBS, Azure Disk). El almacenamiento de objetos gestiona los datos como objetos con metadatos en un espacio plano accedido por API (S3, Azure Blob, GCS): escala prácticamente ilimitada, durabilidad diseñada para once nueves, pero mayor latencia y sin escrituras aleatorias. El almacenamiento de archivos se sitúa entre ambos con jerarquía y permisos (EFS, Azure Files). Regla de elección: bases de datos y discos de arranque → bloques; copias de seguridad, multimedia, data lakes, assets estáticos → objetos; sistemas de archivos POSIX compartidos → archivos. Las entrevistas indagan si sabes que S3 no es un sistema de archivos: no se monta, sin ediciones in situ.",
+      "key_points": ["Bloques: discos crudos, baja latencia, bases de datos (EBS)", "Objetos: espacio plano, acceso por API, escala ilimitada (S3)", "Archivos: jerarquía + permisos, acceso compartido (EFS)", "S3 no es un sistema de archivos: sin montaje, sin ediciones in situ"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-003",
+    "slug": "shared-responsibility-model",
+    "category": "cloud",
+    "level": "semi_senior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["security", "governance", "cloud fundamentals"],
+    "en": {
+      "question": "Explain the cloud shared responsibility model. Where does your responsibility end?",
+      "answer": "The provider is responsible for the security 'of' the cloud: physical data centers, hardware, networking fabric, managed services' infrastructure. You are responsible for security 'in' the cloud: your data, IAM users and roles, network configuration (security groups, VPC), encryption settings, OS patches on VMs you manage, and application code. The boundary shifts by service: EC2 (you patch the OS) vs RDS (provider patches the engine, you manage credentials and configuration) vs Lambda (provider runs everything, you secure code and permissions). The classic failure: teams assume the provider secures their buckets and leave them public. Interview signal: name a concrete example where the boundary bites — e.g., an S3 bucket policy is yours, the bucket's durability is theirs.",
+      "key_points": ["Provider: security OF the cloud (hardware, fabric)", "Customer: security IN the cloud (data, IAM, config, code)", "Boundary shifts: EC2 vs RDS vs Lambda", "Classic failure: assuming provider secures your buckets"]
+    },
+    "es": {
+      "question": "Explica el modelo de responsabilidad compartida en la nube. ¿Dónde termina tu responsabilidad?",
+      "answer": "El proveedor es responsable de la seguridad 'de' la nube: centros de datos físicos, hardware, telco de red, infraestructura de los servicios gestionados. Tú eres responsable de la seguridad 'en' la nube: tus datos, usuarios y roles IAM, configuración de red (grupos de seguridad, VPC), ajustes de cifrado, parches del SO en las VM que gestionas, y el código de tu aplicación. La frontera cambia por servicio: EC2 (tú parcheas el SO) vs RDS (el proveedor parchea el motor, tú gestionas credenciales y configuración) vs Lambda (el proveedor ejecuta todo, tú aseguras el código y los permisos). El fallo clásico: los equipos suponen que el proveedor asegura sus buckets y los dejan públicos. Señal en entrevista: nombra un ejemplo concreto donde la frontera muerde: la política de un bucket S3 es tuya, su durabilidad es del proveedor.",
+      "key_points": ["Proveedor: seguridad DE la nube (hardware, telco)", "Cliente: seguridad EN la nube (datos, IAM, config, código)", "La frontera cambia: EC2 vs RDS vs Lambda", "Fallo clásico: suponer que el proveedor asegura tus buckets"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-004",
+    "slug": "high-availability-design",
+    "category": "cloud",
+    "level": "semi_senior",
+    "companies": ["AWS", "Google", "Microsoft", "Meta"],
+    "tags": ["high availability", "architecture", "failover"],
+    "en": {
+      "question": "How do you design a highly available architecture on a cloud provider?",
+      "answer": "Layer by layer: compute — no single instance; spread across availability zones (AZs) with auto-scaling groups or managed instance groups behind a load balancer. Data — replicated across AZs (multi-AZ RDS), with automated backups and tested restoration; for stricter RPO/RTO, cross-region replication. Network — redundant connectivity, DNS failover with health checks. Application — stateless services so any instance can serve any request; graceful degradation when a dependency fails. The interview signal: HA is measured in nines and tested, not assumed — mention chaos testing or game days, and the difference between AZ failure (rare, handle with multi-AZ) and region failure (design for it or accept the downtime).",
+      "key_points": ["Multi-AZ compute behind load balancers + auto-scaling", "Multi-AZ data replication + tested backups", "Stateless apps; DNS health-check failover", "AZ vs region failure: different strategies; HA is tested, not assumed"]
+    },
+    "es": {
+      "question": "¿Cómo diseñarías una arquitectura de alta disponibilidad en un proveedor de nube?",
+      "answer": "Capa por capa: cómputo: sin instancias únicas; distribuido entre zonas de disponibilidad (AZ) con grupos de auto-scaling o grupos de instancias gestionadas detrás de un balanceador de carga. Datos: replicado entre AZ (RDS multi-AZ), con copias de seguridad automáticas y restauración probada; para RPO/RTO más estrictos, replicación entre regiones. Red: conectividad redundante, failover de DNS con health checks. Aplicación: servicios sin estado para que cualquier instancia pueda servir cualquier petición; degradación elegante cuando falla una dependencia. La señal en entrevista: la HA se mide en nueves y se prueba, no se asume: menciona chaos testing o game days, y la diferencia entre fallo de AZ (raro, se maneja con multi-AZ) y fallo de región (diseñarlo o aceptar la caída).",
+      "key_points": ["Cómputo multi-AZ detrás de balanceadores + auto-scaling", "Replicación de datos multi-AZ + copias probadas", "Apps sin estado; failover de DNS con health checks", "Fallo de AZ vs región: estrategias distintas; la HA se prueba, no se asume"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-005",
+    "slug": "vertical-vs-horizontal-scaling",
+    "category": "cloud",
+    "level": "semi_senior",
+    "companies": ["AWS", "Google", "Microsoft"],
+    "tags": ["scaling", "architecture", "cloud fundamentals"],
+    "en": {
+      "question": "What is the difference between vertical and horizontal scaling, and when does each apply?",
+      "answer": "Vertical scaling (scale up) adds power to an existing machine: bigger CPU, more RAM. Simple, no application changes, but has a hardware ceiling, is a single point of failure, and usually requires a restart. Horizontal scaling (scale out) adds more machines: no ceiling, better fault tolerance, but requires stateless applications and load balancing, and introduces distributed-systems complexity. Databases are the hard case: horizontal scaling means sharding or read replicas, which applications must handle. The practical answer: scale up first for simplicity up to the ceiling, then scale out; modern cloud practice prefers horizontal for elasticity and cost, with managed services absorbing the complexity.",
+      "key_points": ["Scale up: more power, ceiling, single point of failure", "Scale out: more machines, no ceiling, needs statelessness", "Databases: sharding/read replicas for scale out", "Cloud practice prefers horizontal elasticity"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre escalado vertical y horizontal, y cuándo aplica cada uno?",
+      "answer": "El escalado vertical (scale up) añade potencia a una máquina existente: más CPU, más RAM. Simple, sin cambios de aplicación, pero tiene un techo de hardware, es un punto único de fallo y usualmente requiere reinicio. El escalado horizontal (scale out) añade más máquinas: sin techo, mejor tolerancia a fallos, pero requiere aplicaciones sin estado y balanceo de carga, e introduce complejidad de sistemas distribuidos. Las bases de datos son el caso difícil: el escalado horizontal significa sharding o réplicas de lectura, que las aplicaciones deben manejar. La respuesta práctica: escalar vertical primero por simplicidad hasta el techo, después horizontal; la práctica moderna de nube prefiere horizontal por elasticidad y costo, con servicios gestionados absorbiendo la complejidad.",
+      "key_points": ["Scale up: más potencia, techo, punto único de fallo", "Scale out: más máquinas, sin techo, necesita ausencia de estado", "Bases de datos: sharding/réplicas para escalar horizontal", "La práctica de nube prefiere la elasticidad horizontal"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-006",
+    "slug": "vpc-network-segmentation",
+    "category": "cloud",
+    "level": "semi_senior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["VPC", "networking", "security"],
+    "en": {
+      "question": "What is a VPC, and why is network segmentation important?",
+      "answer": "A VPC (Virtual Private Cloud) is your logically isolated network in the cloud: you choose the IP range, create subnets, route tables, gateways and security rules. Segmentation matters because it limits blast radius: public subnets for load balancers, private subnets for application servers, isolated subnets for databases, connected by controlled routing and security groups (stateful, instance-level) and NACLs (stateless, subnet-level). Best practice interviewers expect: default-deny between tiers, private subnets with no internet gateway for data, VPC endpoints for AWS services instead of traversing the internet, and peering/transit gateways for multi-VPC architectures. The signal: can you explain why databases should never live in public subnets?",
+      "key_points": ["VPC: isolated virtual network you control", "Segmentation limits blast radius (public/private/isolated tiers)", "Security groups (stateful) vs NACLs (stateless)", "Data tiers private; endpoints for service access; default-deny between tiers"]
+    },
+    "es": {
+      "question": "¿Qué es una VPC y por qué importa la segmentación de red?",
+      "answer": "Una VPC (Nube Privada Virtual) es tu red aislada lógicamente en la nube: eliges el rango de IPs, creas subredes, tablas de ruteo, pasarelas y reglas de seguridad. La segmentación importa porque limita el radio de explosión: subredes públicas para balanceadores, subredes privadas para servidores de aplicación, subredes aisladas para bases de datos, conectadas por ruteo controlado y grupos de seguridad (stateful, a nivel de instancia) y NACL (stateless, a nivel de subred). Las mejores prácticas que esperan los entrevistadores: denegar por defecto entre niveles, subredes privadas sin pasarela de internet para datos, endpoints de VPC para servicios de AWS en vez de atravesar internet, y peering/transit gateways para arquitecturas multi-VPC. La señal: ¿puedes explicar por qué las bases de datos nunca deben vivir en subredes públicas?",
+      "key_points": ["VPC: red virtual aislada que tú controlas", "La segmentación limita el radio de explosión (niveles públicos/privados/aislados)", "Grupos de seguridad (stateful) vs NACL (stateless)", "Niveles de datos privados; endpoints para servicios; denegar por defecto entre niveles"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-007",
+    "slug": "disaster-recovery-rpo-rto",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Microsoft", "Google", "Meta"],
+    "tags": ["disaster recovery", "RPO", "RTO", "backup"],
+    "en": {
+      "question": "Explain disaster recovery strategies. What do RPO and RTO mean, and how do they drive your choice?",
+      "answer": "RPO (recovery point objective) is how much data you can afford to lose — it drives backup/replication frequency. RTO (recovery time objective) is how long restoration may take — it drives automation and infrastructure readiness. The AWS strategies form a ladder from cheap to expensive: backup and restore (RPO hours, RTO hours), pilot light (core infrastructure ready, scale on failover), warm standby (running minimal version, RPO minutes), multi-site active-active (RPO seconds, RTO seconds, highest cost). The senior signal: RPO/RTO are business decisions, not technical defaults — you ask the business what data loss and downtime cost them, then pick the cheapest strategy that meets it, and you test restoration regularly (untested backups are not backups).",
+      "key_points": ["RPO: acceptable data loss → replication frequency", "RTO: acceptable downtime → automation level", "Strategy ladder: backup/restore → pilot light → warm standby → active-active", "Business decides RPO/RTO; test backups regularly"]
+    },
+    "es": {
+      "question": "Explica las estrategias de recuperación ante desastres. ¿Qué significan RPO y RTO y cómo guían tu elección?",
+      "answer": "El RPO (objetivo del punto de recuperación) es cuánta datos puedes permitirte perder: guía la frecuencia de copias/replicación. El RTO (objetivo de tiempo de recuperación) es cuánto puede durar la restauración: guía la automatización y la preparación de infraestructura. Las estrategias de AWS forman una escalera de lo barato a lo caro: backup y restauración (RPO horas, RTO horas), pilot light (infraestructura core lista, escalar al failover), standby caliente (versión mínima corriendo, RPO minutos), multi-sitio activo-activo (RPO segundos, RTO segundos, costo máximo). La señal senior: RPO/RTO son decisiones de negocio, no defaults técnicos: preguntas al negocio cuánto les cuesta perder datos y caída, y eliges la estrategia más barata que lo cumpla, y pruebas la restauración regularmente (las copias sin probar no son copias).",
+      "key_points": ["RPO: pérdida de datos aceptable → frecuencia de replicación", "RTO: caída aceptable → nivel de automatización", "Escalera de estrategias: backup/restauración → pilot light → standby caliente → activo-activo", "El negocio decide RPO/RTO; probar copias regularmente"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-008",
+    "slug": "cloud-cost-optimization",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Microsoft", "Google", "Meta"],
+    "tags": ["FinOps", "cost", "cloud fundamentals"],
+    "en": {
+      "question": "Cloud costs have doubled in six months. How do you investigate and optimize?",
+      "answer": "First, attribute: break the bill down by service, account, team and tag — untagged spend is the first problem to fix. Then categorize the growth: legitimate (traffic grew, new products) vs waste (idle resources, over-provisioned instances, orphaned volumes, data transfer, non-production environments running 24/7). Optimization levers in order of effort: rightsizing (downsize underutilized instances), commitments (reserved instances, savings plans for steady workloads), spot/preemptible for fault-tolerant workloads, storage lifecycle policies (move cold data to cheaper tiers), and shutting down non-production outside business hours. The senior signal: cost optimization is continuous FinOps practice with ownership per team, not a one-time cleanup; and you never optimize at the cost of reliability without stating the trade-off.",
+      "key_points": ["Attribute spend by tag/team/service first", "Separate growth from waste (idle, over-provisioned, orphaned)", "Levers: rightsizing, commitments, spot, lifecycle policies", "FinOps is continuous with ownership; state reliability trade-offs"]
+    },
+    "es": {
+      "question": "Los costos de la nube se han duplicado en seis meses. ¿Cómo investigas y optimizas?",
+      "answer": "Primero, atribuir: desglosar la factura por servicio, cuenta, equipo y etiqueta: el gasto sin etiquetar es el primer problema a corregir. Después, categorizar el crecimiento: legítimo (creció el tráfico, productos nuevos) vs desperdicio (recursos ociosos, instances sobredimensionadas, volúmenes huérfanos, transferencia de datos, entornos no productivos corriendo 24/7). Las palancas de optimización en orden de esfuerzo: rightsizing (reducir instances subutilizadas), compromisos (reserved instances, savings plans para cargas estables), spot/preemptible para cargas tolerantes a fallos, políticas de ciclo de vida de almacenamiento (mover datos fríos a capas más baratas), y apagar no producción fuera de horario laboral. La señal senior: la optimización de costos es práctica FinOps continua con responsabilidad por equipo, no una limpieza única; y nunca optimizas a costa de la fiabilidad sin declarar la compensación.",
+      "key_points": ["Atribuir gasto por etiqueta/equipo/servicio primero", "Separar crecimiento de desperdicio (ocioso, sobredimensionado, huérfano)", "Palancas: rightsizing, compromisos, spot, políticas de ciclo de vida", "FinOps es continuo con responsabilidad; declarar compensaciones de fiabilidad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-009",
+    "slug": "serverless-tradeoffs",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["serverless", "Lambda", "architecture"],
+    "en": {
+      "question": "When is serverless (Lambda, Cloud Functions) the right choice, and when is it the wrong one?",
+      "answer": "Serverless is right for: event-driven and sporadic workloads (you pay per execution, scale to zero), rapid prototyping, glue code and integrations, and teams that don't want to operate servers. It's wrong for: constant high-throughput workloads (per-invocation cost exceeds containers at steady state), latency-sensitive paths where cold starts hurt (mitigated with provisioned concurrency but at cost), long-running stateful processes, and vendor lock-in concerns (IAM, event sources and limits are provider-specific). Limits matter too: execution time caps, payload sizes, concurrency quotas. The interview signal: you weigh cold starts, cost curves and lock-in explicitly instead of saying 'serverless is always cheaper'.",
+      "key_points": ["Right for: event-driven, sporadic, scale-to-zero, prototyping", "Wrong for: constant high throughput, cold-start-sensitive latency", "Limits: timeout, payload, concurrency caps", "Lock-in: IAM/event sources are provider-specific; weigh cost curves"]
+    },
+    "es": {
+      "question": "¿Cuándo es serverless (Lambda, Cloud Functions) la elección correcta y cuándo es la incorrecta?",
+      "answer": "Serverless es correcto para: cargas dirigidas por eventos y esporádicas (pagas por ejecución, escalas a cero), prototipado rápido, código pegamento e integraciones, y equipos que no quieren operar servidores. Es incorrecto para: rendimiento constante alto (el costo por invocación supera a los contenedores en estado estable), rutas sensibles a la latencia donde los cold starts perjudican (mitigado con concurrencia provisionada pero a costo), procesos stateless de larga duración, y preocupación por lock-in de proveedor (IAM, fuentes de eventos y límites son específicos del proveedor). Los límites importan también: techos de tiempo de ejecución, tamaños de payload, cuotas de concurrencia. La señal en entrevista: sopesas cold starts, curvas de costo y lock-in explícitamente en vez de decir 'serverless siempre es más barato'.",
+      "key_points": ["Correcto para: dirigido por eventos, esporádico, scale-to-zero, prototipado", "Incorrecto para: rendimiento constante alto, latencia sensible a cold starts", "Límites: timeouts, payload, cuotas de concurrencia", "Lock-in: IAM/fuentes de eventos son específicos del proveedor; sopesar curvas de costo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-010",
+    "slug": "multi-region-tradeoffs",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Google", "Meta", "Microsoft"],
+    "tags": ["multi-region", "architecture", "latency"],
+    "en": {
+      "question": "What are the trade-offs of a multi-region architecture vs single-region?",
+      "answer": "Multi-region gives: lower latency for global users (serve from the nearest region), disaster recovery (a region outage doesn't take you down), and data sovereignty compliance. It costs: complexity (replication, conflict resolution, split brains), higher spend (double infrastructure), and operational burden (deployments, monitoring, failover must work everywhere). Data is the hard part: cross-region replication is asynchronous (RPO > 0), global databases trade consistency for availability, and 'active-active' writes need conflict resolution strategies (last-write-wins, CRDTs). The senior answer: multi-region is justified by latency requirements, regulatory needs or extreme availability targets — not by fashion — and you state which consistency model each region pair runs.",
+      "key_points": ["Benefits: latency, DR, sovereignty", "Costs: complexity, double spend, ops burden", "Data: async replication, consistency vs availability trade", "Justify by requirements, not fashion; state consistency model"]
+    },
+    "es": {
+      "question": "¿Cuáles son las compensaciones de una arquitectura multi-región frente a una de región única?",
+      "answer": "Multi-región da: menor latencia para usuarios globales (servir desde la región más cercana), recuperación ante desastres (una caída de región no te tumba), y cumplimiento de soberanía de datos. Cuesta: complejidad (replicación, resolución de conflictos, split brains), más gasto (infraestructura doble), y carga operativa (despliegues, monitoreo, failover deben funcionar en todas partes). Los datos son la parte difícil: la replicación entre regiones es asíncrona (RPO > 0), las bases de datos globales intercambian consistencia por disponibilidad, y las escrituras 'activo-activo' necesitan estrategias de resolución de conflictos (last-write-wins, CRDT). La respuesta senior: el multi-región se justifica por requisitos de latencia, necesidades regulatorias u objetivos extremos de disponibilidad: no por moda: y declaras qué modelo de consistencia corre cada par de regiones.",
+      "key_points": ["Beneficios: latencia, DR, soberanía", "Costos: complejidad, gasto doble, carga operativa", "Datos: replicación asíncrona, compensación consistencia vs disponibilidad", "Justificar por requisitos, no por moda; declarar modelo de consistencia"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-011",
+    "slug": "aws-azure-gcp-choice",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Microsoft", "Google"],
+    "tags": ["cloud providers", "strategy", "trade-offs"],
+    "en": {
+      "question": "How do you choose between AWS, Azure and GCP for a company? What actually differentiates them?",
+      "answer": "Feature parity is high — the real differentiators are: ecosystem gravity (Azure for Microsoft-centric enterprises with Entra ID/AD integration and SQL Server licensing; AWS for the broadest service catalog and market share; GCP for data/ML strengths, BigQuery and Kubernetes origins), pricing models and committed-use discounts, existing team expertise, and compliance requirements in your industry/region. Migration costs dominate: switching clouds later is expensive, so the choice is mostly about where your talent and integrations already live. The interview signal: there is no universally 'best' cloud — the answer is context (enterprise ties, team skills, workload type), and you mention lock-in mitigation (abstraction layers, portable formats like Kubernetes and Terraform).",
+      "key_points": ["Feature parity is high; differentiate by ecosystem, pricing, talent", "Azure: Microsoft enterprise gravity. AWS: breadth. GCP: data/ML", "Migration cost dominates; choice follows existing talent/integrations", "Mitigate lock-in: Kubernetes, Terraform, portable formats"]
+    },
+    "es": {
+      "question": "¿Cómo eliges entre AWS, Azure y GCP para una empresa? ¿Qué las diferencia realmente?",
+      "answer": "La paridad de funcionalidades es alta: los diferenciadores reales son: gravedad del ecosistema (Azure para empresas centradas en Microsoft con integración Entra ID/AD y licencias de SQL Server; AWS para el catálogo de servicios más amplio y cuota de mercado; GCP por sus fortalezas en datos/ML, BigQuery y sus orígenes en Kubernetes), modelos de precios y descuentos por compromiso de uso, experiencia del equipo existente, y requisitos de cumplimiento en tu industria/región. Los costos de migración dominan: cambiar de nube después es caro, así que la elección trata mostly sobre dónde vive ya tu talento y tus integraciones. La señal en entrevista: no hay una nube universalmente 'mejor': la respuesta es el contexto (lazos empresariales, habilidades del equipo, tipo de carga), y mencionas la mitigación de lock-in (capas de abstracción, formatos portables como Kubernetes y Terraform).",
+      "key_points": ["La paridad es alta; diferenciar por ecosistema, precios, talento", "Azure: gravedad empresarial Microsoft. AWS: amplitud. GCP: datos/ML", "El costo de migración domina; la elección sigue al talento/integraciones existentes", "Mitigar lock-in: Kubernetes, Terraform, formatos portables"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "cloud-012",
+    "slug": "cloud-security-posture",
+    "category": "cloud",
+    "level": "senior",
+    "companies": ["AWS", "Microsoft", "Google", "Stripe"],
+    "tags": ["security", "IAM", "cloud fundamentals"],
+    "en": {
+      "question": "A startup's cloud account was compromised through an over-permissive IAM role. How do you prevent and detect this?",
+      "answer": "Prevention: least-privilege IAM (role per service, no wildcard policies in production), permission boundaries and SCPs guardrails, MFA for human access, no long-lived access keys (use roles/instance profiles or workload identity), and infrastructure-as-code so every change is reviewed. Detection: cloud security posture monitoring (AWS Config, Security Hub, Azure Defender), alert on privilege escalation and unusual API calls (CloudTrail), and periodic access reviews. Response: rotate credentials immediately, scope the blast radius (what could that role access?), audit the logs for what was done, and fix the root cause in code, not just the console. The interview signal: IAM is the #1 cloud misconfiguration source — name specific mechanisms, not 'we should be careful'.",
+      "key_points": ["Least-privilege IAM; no wildcards; no long-lived keys", "Guardrails: permission boundaries, SCPs, MFA", "Detect: CSPM, CloudTrail alerts, access reviews", "Respond: rotate, scope blast radius, audit, fix in code"]
+    },
+    "es": {
+      "question": "La cuenta en la nube de una startup fue comprometida a través de un rol IAM con permisos excesivos. ¿Cómo previenes y detectas esto?",
+      "answer": "Prevención: IAM de mínimo privilegio (un rol por servicio, sin políticas wildcard en producción), permission boundaries y SCPs como guardarraíles, MFA para acceso humano, sin claves de acceso de larga duración (usar roles/perfiles de instancia o workload identity), e infraestructura como código para que cada cambio se revise. Detección: monitorización de la postura de seguridad de la nube (AWS Config, Security Hub, Azure Defender), alertas por escalada de privilegios y llamadas de API inusuales (CloudTrail), y revisiones periódicas de acceso. Respuesta: rotar credenciales inmediatamente, acotar el radio de explosión (¿a qué podía acceder ese rol?), auditar los logs para ver qué se hizo, y corregir la causa raíz en código, no solo en la consola. La señal en entrevista: IAM es la fuente #1 de mala configuración en la nube: nombra mecanismos específicos, no 'debamos tener cuidado'.",
+      "key_points": ["IAM de mínimo privilegio; sin wildcards; sin claves de larga duración", "Guardarraíles: permission boundaries, SCPs, MFA", "Detectar: CSPM, alertas de CloudTrail, revisiones de acceso", "Responder: rotar, acotar radio de explosión, auditar, corregir en código"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

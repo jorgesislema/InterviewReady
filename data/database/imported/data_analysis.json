@@ -1,0 +1,2585 @@
+[
+  {
+    "id": "imp-data-0020",
+    "slug": "go-no-go-decision-evaluation-framework",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Could someone propose a framework for evaluating a go-no go decision? For instance, imagine you're a project manager who has just joined the team and needs to determine whether to proceed with launching a feature developed by the previous project manager.",
+      "answer": "I would apply a framework that starts with verifying technical readiness and quality, then checks alignment with company goals. Next, I’d conduct a cost-benefit analysis and gather feedback from stakeholders and users. Finally, I’d weigh risks and benefits to make a data-driven go/no-go decision.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/go-no-go-decision-evaluation-framework/"
+  },
+  {
+    "id": "imp-data-0062",
+    "slug": "average-revenue-ab-test-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "TikTok",
+      "Valve"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Suppose you are tracking the average revenue per customer during an A/B test of a new feature across 20 countries. Out of the 19 countries, one is demonstrating a notable rise in revenue due to the new feature. As the data scientist on the team, how would you analyze this situation, and what recommendations would you make?",
+      "answer": "I would first verify the statistical significance of the revenue increase in that country and rule out data errors or anomalies. If the effect is real, I would analyze local factors driving the result and recommend tailoring the feature rollout based on country-specific insights. Further investigation could help replicate success in other markets.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/average-revenue-ab-test-analysis/"
+  },
+  {
+    "id": "imp-data-0123",
+    "slug": "ab-test-user-tied-vs-untied",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Microsoft",
+      "State Bank Of India"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "You are planning an A/B test on Bing. Under what circumstances would you opt for a user-tied flight instead of an un-tied flight? Please discuss the advantages and disadvantages of both options.",
+      "answer": "I would use a user-tied flight when the test feature impacts users over multiple sessions or requires a consistent experience, such as UI changes. User-tied flights provide reliable results for persistent changes but may introduce bias. Un-tied flights suit one-off interactions, offering simplicity but less consistency for returning users.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ab-test-user-tied-vs-untied/"
+  },
+  {
+    "id": "imp-data-0011",
+    "slug": "ceo-airbnb-expansion-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As the CEO of Airbnb, what criteria would you use to choose between expanding into football cities or the capitals of emerging countries?",
+      "answer": "I would compare football cities and emerging-market capitals based on market potential, regulatory environment, competition, and alignment with Airbnb’s strategic goals. Football cities may offer short-term gains during events, while emerging capitals could drive long-term growth. Data-driven analysis would guide the final decision.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ceo-airbnb-expansion-criteria/"
+  },
+  {
+    "id": "imp-data-0010",
+    "slug": "analytical-vaccine-allocation-strategy",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Walmart Labs"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As an analyst for the government’s health department, how would you allocate 5,000 vaccines among a population of 100,000 individuals?",
+      "answer": "I would allocate the 5,000 vaccines by prioritizing frontline healthcare workers, essential workers, and high-risk individuals like the elderly or those with chronic conditions. Distribution would be phased, tracked with a robust data system, and designed to ensure fairness and accessibility across all regions.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-vaccine-allocation-strategy/"
+  },
+  {
+    "id": "imp-data-0046",
+    "slug": "product-manager-404-error-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Booking.com"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Booking.com. A sales manager informs you that the app is displaying a 404 error. What steps would you take to look into this problem?",
+      "answer": "I would gather detailed information about the 404 error from the sales manager, try to reproduce the issue, and escalate it to the technical team with all relevant data. I’d coordinate with customer service and communications to keep users informed, and after resolution, work with tech to identify the root cause and prevent recurrence.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-404-error-analysis/"
+  },
+  {
+    "id": "imp-data-0047",
+    "slug": "product-manager-financial-evaluation-capital-one",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Capital One. How would you evaluate the financial profits or losses in the first year following the launch of a new product?",
+      "answer": "To evaluate first-year financial performance of a new Capital One product, I would track key metrics like revenue, net profit margin, and ROI. I’d monitor all costs, including development, marketing, and operational expenses, and compare them to revenue streams. This analysis helps identify profitability and areas for improvement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-financial-evaluation-capital-one/"
+  },
+  {
+    "id": "imp-data-0017",
+    "slug": "clickup-user-engagement-strategies",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Atlassian"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Clickup is a project management tool designed to assist both traditional and non-traditional users in managing their projects. It is particularly well-known for its do-it-yourself onboarding process. At present, Clickup operates in various countries and boasts over 300 paying customers. The team has observed that a significant number of new users do not engage with the product after their initial day. The daily average usage (DAU) among these new sign-ups is quite low. Upon reviewing the data, the team discovered that 68% of new sign-ups come from individuals who are already familiar with another project management tool. Further analysis revealed that these users are utilizing: - Monday.com - Asana - Atlassian Jira You have been appointed as a Product Manager to investigate this situation and identify the underlying cause. After determining the root cause, you are expected to propose a solution that will enhance the following metrics for Clickup: 1. User return rate 2. Average number of new user sign-ups 3. Daily average usage during the first 15 days post-sign-up **Q1. Identify the Metric** In light of the above scenario, please address the following questions: a) Which metric should be prioritized to enhance customer value creation, and why? b) Outline potential feature enhancements that could positively impact the identified metric, providing a rationale for each and an estimate of the expected improvement in the metric for each feature.",
+      "answer": "Prioritize user return rate, as it directly reflects customer value creation and retention. To improve it, enhance onboarding with guided tours tailored to users' previous tools, enable seamless project imports from competitors, and add contextual tips. These features could collectively boost return rates by 20-30%.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/clickup-user-engagement-strategies/"
+  },
+  {
+    "id": "imp-data-0018",
+    "slug": "coinbase-net-income-decrease-response",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Coinbase"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Coinbase's net income has decreased by 10% compared to last month. How would you respond?",
+      "answer": "First, I would analyze the main drivers behind the 10% net income drop, such as user activity, transaction volume, or operational costs. Then, I would recommend targeted actions like optimizing expenses, enhancing user engagement, or diversifying revenue streams to address the root causes and restore profitability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/coinbase-net-income-decrease-response/"
+  },
+  {
+    "id": "imp-data-0067",
+    "slug": "recommendation-system-online-retail",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Amazon",
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to create a recommendation system for an online retail store?",
+      "answer": "I would design a hybrid recommendation system combining collaborative filtering and content-based methods, using user and product data to generate personalized suggestions. I would measure effectiveness with metrics like precision, recall, and A/B testing. This approach balances relevance and discovery for the user while optimizing business goals.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/recommendation-system-online-retail/"
+  },
+  {
+    "id": "imp-data-0064",
+    "slug": "cowin-portal-key-features-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Microsoft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "The government of India has invited you to develop the Cowin portal. What are some key features you would incorporate for partner personas? What essential metrics would you use to measure the platform's success? Additionally, how would these metrics vary depending on the user personas? (It's important to focus on metrics specific to the platform in your response.)",
+      "answer": "For partner personas like healthcare providers and government officials, I would include features such as bulk appointment management, real-time data dashboards, and API access for integration. Key metrics would include appointment completion rates, data accuracy, and system uptime. Metrics vary: providers focus on operational efficiency, while government users prioritize coverage and data quality.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/cowin-portal-key-features-metrics/"
+  },
+  {
+    "id": "imp-data-0026",
+    "slug": "remote-work-productivity-impact",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google Cloud (GCP)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Has the shift to remote work due to COVID-19 affected workforce productivity? To what extent has productivity been influenced?",
+      "answer": "The shift to remote work during COVID-19 had mixed effects on productivity. Individual productivity often improved or stayed the same, while collaboration sometimes suffered. The overall impact depended on job roles, communication tools, and company adaptability. Organizations that quickly embraced remote-friendly policies generally saw better productivity outcomes.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/remote-work-productivity-impact/"
+  },
+  {
+    "id": "imp-data-0040",
+    "slug": "spotify-discover-weekly-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Pinterest"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If you were the Product Manager for Spotify's Discover Weekly, which metrics would you monitor?",
+      "answer": "I would monitor metrics like the number of unique users engaging with Discover Weekly, playlist completion rate, and the skip rate for recommended tracks. Additionally, I would track how many songs users save or add to their own playlists and weekly retention to gauge satisfaction and recommendation quality.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/spotify-discover-weekly-metrics/"
+  },
+  {
+    "id": "imp-data-0001",
+    "slug": "design-thinking-job-interview",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Mobile.de"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Are you interested in utilizing design thinking in your upcoming position?",
+      "answer": "Yes, I am eager to use design thinking in my next role. I believe it leads to innovative, user-centered solutions. I have successfully applied design thinking before to improve products by focusing on user needs, prototyping, and testing. I am committed to bringing this approach to your team.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/design-thinking-job-interview/"
+  },
+  {
+    "id": "imp-data-0054",
+    "slug": "project-manager-ecommerce-discount-strategy",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a project manager at an e-commerce platform. What percentage of discount should be offered to various customers during the onboarding process?",
+      "answer": "I would segment customers based on behavior and value, offering 20-30% discounts to first-time or hesitant shoppers, 10-15% to price-sensitive users, and 5-10% to high-value or loyal customers. These percentages balance acquisition costs, lifetime value, and profitability while aligning with business goals and budget constraints.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/project-manager-ecommerce-discount-strategy/"
+  },
+  {
+    "id": "imp-data-0087",
+    "slug": "global-cancellation-rate-booking-com",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Booking.com"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What do you believe the global cancellation rate for bookings is at Booking.com, and what are your reasons for that belief?",
+      "answer": "Based on industry trends, I estimate Booking.com's global cancellation rate is around 20-30%. This reflects the flexible cancellation policies for hotels, higher volatility in travel plans, and the impact of external factors like seasonality and global events. The actual rate can vary by region and booking type.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/global-cancellation-rate-booking-com/"
+  },
+  {
+    "id": "imp-data-0076",
+    "slug": "market-size-improved-debit-card",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What could be the potential market size for an improved debit card?",
+      "answer": "To estimate the market size for an improved debit card, first define the target region and demographic. For example, in the US, with about 174 million debit card users, even a 10% adoption rate for a better product means a potential market of 17 million users. Globally, this number could be much larger.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/market-size-improved-debit-card/"
+  },
+  {
+    "id": "imp-data-0050",
+    "slug": "product-manager-facebook-notification-evaluation",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Meta. How would you evaluate the effectiveness of Facebook's notification bell and its drop-down menu?",
+      "answer": "To evaluate the effectiveness of Facebook's notification bell and drop-down menu, I would analyze user engagement metrics like click-through and interaction rates, measure user satisfaction through surveys, and assess the impact on retention and ad revenue. I would also monitor notification relevance and investigate if notifications drive meaningful user actions.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-facebook-notification-evaluation/"
+  },
+  {
+    "id": "imp-data-0023",
+    "slug": "technical-issue-resolution-explained",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Explain a complicated technical issue you resolved in simple terms, assuming I have no knowledge of the technology involved.",
+      "answer": "Use one picture from daily life and no technical words. Say what people noticed, what was wrong, what you changed and why it will not return. For example, a slow website can be like a library without a catalog: all the books are there, but somebody walks along every shelf. I wrote the catalog.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/technical-issue-resolution-explained/"
+  },
+  {
+    "id": "imp-data-0009",
+    "slug": "project-manager-restaurant-hours-verification",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a project manager in charge of the restaurant segment on Google Maps, what approach would you take to gather and verify the operational hours of restaurants?",
+      "answer": "I would gather restaurant hours by partnering with business owners, leveraging user contributions, and integrating third-party data sources. To verify accuracy, I would use automated anomaly detection, cross-reference multiple sources, and enable user reporting of errors. This ensures reliable and up-to-date information for Google Maps users.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/project-manager-restaurant-hours-verification/"
+  },
+  {
+    "id": "imp-data-0119",
+    "slug": "product-manager-podcast-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which metrics would you prioritize as the Product Manager for Google Podcasts?",
+      "answer": "I would prioritize user retention, engagement metrics like session duration and episode completion, and user acquisition rates. Monitoring these helps identify how well we attract, engage, and retain listeners. Additionally, tracking user feedback and churn rates informs product improvements and strategic decisions.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-podcast-metrics/"
+  },
+  {
+    "id": "imp-data-0025",
+    "slug": "google-carpool-program-data-requirements",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Google has opted to substitute its shuttle services with a Carpool program. What data points will you require for its implementation?",
+      "answer": "To implement a carpool program replacing Google shuttles, I would need employee home locations, work schedules, and current shuttle usage data. Additional data points include car ownership, willingness to drive, preferred pick-up times, and historical traffic patterns. This ensures efficient route planning and high participation.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-carpool-program-data-requirements/"
+  },
+  {
+    "id": "imp-data-0066",
+    "slug": "negative-feedback-autoplay-video-ads",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to address negative feedback regarding auto-play in Chrome video ads?",
+      "answer": "I would analyze user feedback to identify specific pain points with auto-play, prioritize the most common concerns, and propose data-driven changes such as making auto-play opt-in or limiting sound. I would then collaborate with product and engineering teams to test solutions, monitor impact, and communicate updates transparently.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/negative-feedback-autoplay-video-ads/"
+  },
+  {
+    "id": "imp-data-0115",
+    "slug": "hangouts-product-manager-feedback-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "When Hangouts was launched in 2013, it received a 3-star rating on the Play Store, with more than 100,000 reviews. However, the feedback was highly polarized, with 40% of the reviews being 5-star and another 40% being 1-star. As the Product Manager for Hangouts, what steps would you take next?",
+      "answer": "I would analyze the 1-star and 5-star reviews to identify key pain points and appreciated features, segment users to understand differing needs, and prioritize improvements based on the most common and impactful issues. This data-driven approach ensures we address real user concerns and enhance overall satisfaction.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/hangouts-product-manager-feedback-analysis/"
+  },
+  {
+    "id": "imp-data-0004",
+    "slug": "pm-horizon-worlds-metrics-prioritization",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a PM for Horizon Worlds, which metrics do you prioritize initially?",
+      "answer": "I would prioritize metrics that measure user engagement and retention, such as Daily Active Users, Monthly Active Users, and retention rates. These metrics give early signals on product-market fit and user satisfaction, which are critical for Horizon Worlds' growth. Monitoring churn and user feedback would also be key to guide improvements.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/pm-horizon-worlds-metrics-prioritization/"
+  },
+  {
+    "id": "imp-data-0044",
+    "slug": "stripe-data-transaction-retry-timing",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Stripe"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "In what ways can Stripe utilize data to determine the optimal moment for retrying a transaction?",
+      "answer": "Stripe can analyze historical transaction data, including timestamps and user behavior patterns, to predict when a retry is most likely to succeed. Machine learning models can identify optimal retry windows by learning from past successes and failures. This approach increases transaction completion rates and reduces unnecessary retry attempts.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/stripe-data-transaction-retry-timing/"
+  },
+  {
+    "id": "imp-data-0057",
+    "slug": "evaluating-product-success",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Asana",
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Share how you evaluated the success of a product you were involved with.",
+      "answer": "To evaluate product success, I first defined clear goals and KPIs, such as user growth, engagement, and retention. I tracked progress using analytics tools and user feedback. Based on these metrics, I assessed whether targets were met and iterated on the product to address any gaps or opportunities.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluating-product-success/"
+  },
+  {
+    "id": "imp-data-0028",
+    "slug": "success-metrics-new-feature",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How do you establish success metrics when introducing a new feature?",
+      "answer": "I establish success metrics by aligning them with the feature's objectives and overall business goals. I identify key performance indicators such as user engagement, conversion rates, or retention, depending on the feature's purpose. After launch, I track these metrics, analyze the results, and iterate based on data-driven insights.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/success-metrics-new-feature/"
+  },
+  {
+    "id": "imp-data-0091",
+    "slug": "product-success-indicators-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Shopify"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What indicators will show you that a product is successful?",
+      "answer": "A product is successful if it meets or exceeds key performance indicators such as strong sales growth, high customer satisfaction, and positive user retention. Additionally, profitability and gaining market share over competitors are important indicators. Continuous positive feedback and repeat usage also signal product success.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-success-indicators-analysis/"
+  },
+  {
+    "id": "imp-data-0022",
+    "slug": "mousetrap-effectiveness-evaluation",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Evaluate the effectiveness of a mousetrap. What criteria would indicate that our mousetrap is better than the current market offerings?",
+      "answer": "To evaluate if our mousetrap is better, I would compare measurable criteria such as capture rate, durability, ease of use, safety, and cost. If our trap consistently outperforms competitors in these areas, especially with higher success rates and improved safety, it would clearly be superior.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/mousetrap-effectiveness-evaluation/"
+  },
+  {
+    "id": "imp-data-0077",
+    "slug": "redfin-hot-home-success-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Redfin"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria do you use to assess the success of the Hot Home feature on Redfin?",
+      "answer": "I would assess the success of Redfin's Hot Home feature by tracking metrics like user engagement (views, clicks, saves) and comparing the sales velocity of Hot Homes versus non-Hot Homes. Additionally, I would gather user feedback through surveys to understand perceived value and identify areas for improvement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/redfin-hot-home-success-criteria/"
+  },
+  {
+    "id": "imp-data-0090",
+    "slug": "product-launch-success-indicators",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Microsoft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What indicators do you utilize to assess the success of a product launch?",
+      "answer": "To assess the success of a product launch, I focus on key metrics such as sales revenue, customer satisfaction scores, and user adoption rates. I also track market share growth and gather qualitative feedback from customers. These indicators help ensure both quantitative performance and positive user reception.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-launch-success-indicators/"
+  },
+  {
+    "id": "imp-data-0099",
+    "slug": "advertiser-prioritization-methods",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "MasterClass"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What method do you use to prioritize and arrange advertisers?",
+      "answer": "I prioritize advertisers by evaluating their budget, campaign objectives, and alignment with our target audience. I also review urgency and previous performance metrics. For arranging, I consider ad relevance, optimal timing, and historical engagement to maximize impact and fairness across campaigns.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/advertiser-prioritization-methods/"
+  },
+  {
+    "id": "imp-data-0093",
+    "slug": "airbnb-pricing-model-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is the functioning of Airbnb's pricing model? Who does it advantage?",
+      "answer": "Airbnb uses a dynamic pricing model where hosts set base prices and can enable Smart Pricing, which adjusts rates based on demand, location, and other factors. This system benefits hosts by maximizing earnings, guests by offering competitive options, and Airbnb through commission on bookings.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/airbnb-pricing-model-analysis/"
+  },
+  {
+    "id": "imp-data-0094",
+    "slug": "elevator-requirements-100-floor-building",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is the number of elevators needed for a 100-floor building?",
+      "answer": "About 50 for a 100-floor office tower, and more for a very large one. Real towers of that height show the range: 875 North Michigan Avenue in Chicago has 50 elevators, the Empire State Building has 73, and Willis Tower has 104. The number follows from the busiest five minutes of the morning.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/elevator-requirements-100-floor-building/"
+  },
+  {
+    "id": "imp-data-0095",
+    "slug": "lane-divider-stripes-german-autobahn",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is the number of lane divider stripes on the German autobahn?",
+      "answer": "About 1.8 million. The network is 13,200 kilometers long and has about 59,000 kilometers of lanes. Each side of the road has one dashed line fewer than it has lanes, which leaves 32,600 kilometers of dashed line. One stripe and one gap together take 18 meters.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/lane-divider-stripes-german-autobahn/"
+  },
+  {
+    "id": "imp-data-0003",
+    "slug": "self-checkout-machines-factors",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a grocery store owner or manager, what factors do you consider to decide the number of self-checkout machines required?",
+      "answer": "To decide the number of self-checkout machines, I would analyze average customer traffic, peak shopping hours, transaction sizes, and customer preferences. I’d also consider the available floor space and weigh the cost and ROI of each machine to balance efficiency, customer satisfaction, and profitability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/self-checkout-machines-factors/"
+  },
+  {
+    "id": "imp-data-0097",
+    "slug": "traffic-intersection-time-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is the total amount of time an individual spends at a traffic intersection during the day over the course of their life?",
+      "answer": "Assuming a person drives from age 18 to 65 and spends about 10-30 minutes daily at traffic intersections, they could spend between 2,800 and 8,600 hours—roughly 120 to 360 days—at intersections during daylight over their lifetime. The estimate depends on daily driving habits and intersection frequency.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/traffic-intersection-time-analysis/"
+  },
+  {
+    "id": "imp-data-0088",
+    "slug": "google-default-search-engine-bid",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What elements should Google take into account when determining its bid to remain the default search engine on Firefox?",
+      "answer": "Google should evaluate the revenue generated from Firefox users, the risk of losing market share to competitors, and the cost of bidding. It must also consider user retention if not default, competitor strategies, and the impact on brand perception. A data-driven, strategic approach will maximize value while minimizing risk.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-default-search-engine-bid/"
+  },
+  {
+    "id": "imp-data-0065",
+    "slug": "wayfair-invest-reviews-boost-sales",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Wayfair"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What amount should Wayfair invest in reviews to boost sales?",
+      "answer": "Wayfair should invest in encouraging authentic customer reviews by improving post-purchase engagement and incentives, rather than paying for reviews, to avoid ethical and reputational risks. The budget should be based on the expected uplift in conversion rates from genuine reviews compared to the cost of customer incentives.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/wayfair-invest-reviews-boost-sales/"
+  },
+  {
+    "id": "imp-data-0096",
+    "slug": "ab-testing-product-emails",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is the process for A/B testing emails that announce products?",
+      "answer": "To A/B test product announcement emails, I create two versions that differ in a key element, like the subject line or call-to-action. I randomly split the recipient list and send each group a different version. I track open, click-through, and conversion rates, then use the results to optimize future emails.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ab-testing-product-emails/"
+  },
+  {
+    "id": "imp-data-0104",
+    "slug": "evaluate-personalized-news-feed-effectiveness",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What methods would you use to evaluate the effectiveness of a Personalized News Feed?",
+      "answer": "To evaluate a Personalized News Feed, I would track user engagement metrics like session duration, click-through rate, and return visits. I would also run A/B tests comparing personalized versus non-personalized feeds to measure improvements in relevance and satisfaction. Combining quantitative metrics with qualitative user feedback provides a holistic assessment.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluate-personalized-news-feed-effectiveness/"
+  },
+  {
+    "id": "imp-data-0101",
+    "slug": "assessing-social-sharing-effectiveness",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Amazon"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What methods do you use to assess the effectiveness of a social sharing feature?",
+      "answer": "I would assess a social sharing feature by tracking metrics such as share rate, click-throughs on shared content, and new user acquisition. I’d analyze user engagement before and after launch, segment by user type, and gather qualitative feedback to identify pain points and opportunities for improvement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-social-sharing-effectiveness/"
+  },
+  {
+    "id": "imp-data-0038",
+    "slug": "us-marijuana-legalization-consumption-impact",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Scale AI"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If the US government were to legalize marijuana, what would be the projected effect on consumption?",
+      "answer": "Legalizing marijuana in the US would likely lead to an initial increase in consumption due to greater accessibility and reduced stigma. Over time, usage may stabilize as people become more informed and regulations take effect. Trends in states with legalization support this pattern.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/us-marijuana-legalization-consumption-impact/"
+  },
+  {
+    "id": "imp-data-0112",
+    "slug": "boost-google-pay-monetization-strategies",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Mixpanel"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What strategies would you implement to boost Google Pay monetization by tenfold?",
+      "answer": "To 10x Google Pay monetization, I would expand into new financial services like loans and investments, earning referral or transaction fees, and introduce premium features for users and merchants. Additionally, leveraging user data for targeted advertising and strategic partnerships can drive higher engagement and revenue.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/boost-google-pay-monetization-strategies/"
+  },
+  {
+    "id": "imp-data-0081",
+    "slug": "routing-algorithms-selection-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to choose between two routing algorithms for Google Maps?",
+      "answer": "I would compare the algorithms based on efficiency, scalability, and ability to handle real-time traffic updates. I would evaluate their time and space complexity, accuracy in finding optimal routes, and adaptability to dynamic conditions. Testing with real-world map data and considering ease of maintenance would guide my final choice.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/routing-algorithms-selection-criteria/"
+  },
+  {
+    "id": "imp-data-0105",
+    "slug": "customer-data-gathering-methods",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Samsung"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What methods would you use to gather data from a customer who makes a purchase on Samsung.com?",
+      "answer": "I would use web analytics tools to track customer behavior during the purchase journey, ensuring all data collection complies with privacy regulations. Additionally, I would implement post-purchase surveys and voluntary feedback forms to gain deeper insights into customer satisfaction and preferences.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/customer-data-gathering-methods/"
+  },
+  {
+    "id": "imp-data-0089",
+    "slug": "ad-placement-factors-pinterest",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Pinterest"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What factors would you consider when determining ad placement on Pinterest?",
+      "answer": "To determine ad placement on Pinterest, I would analyze user demographics, interests, and engagement patterns. I’d align ad formats, such as promoted pins or shopping ads, with top-performing categories and user intent. Continuous monitoring of analytics would guide optimization, ensuring ads reach relevant audiences and drive campaign goals.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ad-placement-factors-pinterest/"
+  },
+  {
+    "id": "imp-data-0030",
+    "slug": "good-investor-characteristics-robinhood",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Robinhood"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How would you characterize and recognize a \"good investor\" on Robinhood?",
+      "answer": "A good investor on Robinhood demonstrates discipline, maintains a diversified portfolio, and makes decisions based on research and long-term goals rather than emotions. They use the platform's tools to stay informed and avoid impulsive trades, showing consistent, thoughtful investment behavior.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/good-investor-characteristics-robinhood/"
+  },
+  {
+    "id": "imp-data-0110",
+    "slug": "youtube-monetization-explicit-language",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Youtube"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What steps would you take to prohibit YouTube videos containing explicit language from being monetized?",
+      "answer": "I would enhance YouTube's automated detection systems using machine learning to flag videos with explicit language and prevent their monetization. Additionally, I would support a robust appeals process for creators and encourage community reporting to ensure accurate enforcement of the policy.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/youtube-monetization-explicit-language/"
+  },
+  {
+    "id": "imp-data-0063",
+    "slug": "analytical-approach-queue-management",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Microsoft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "The amusement park features a ride with a long queue, and this is becoming a significant issue. How do you plan to address it?",
+      "answer": "I would implement a virtual queuing system so guests can reserve a spot in line and enjoy other attractions while waiting. This reduces physical crowding and improves guest satisfaction. Additionally, I would analyze ride operations for efficiency and consider adding similar attractions if high demand persists.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-approach-queue-management/"
+  },
+  {
+    "id": "imp-data-0070",
+    "slug": "dynamic-pricing-ab-testing-approach",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to implement dynamic pricing? How would you conduct an A/B test for it?",
+      "answer": "I would analyze historical and real-time data to identify demand factors and build a dynamic pricing model. For A/B testing, I’d randomly assign customers to a control group with static pricing and a test group with dynamic pricing, then compare metrics like revenue and conversion rates to measure impact.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/dynamic-pricing-ab-testing-approach/"
+  },
+  {
+    "id": "imp-data-0109",
+    "slug": "peer-to-peer-payments-chat-app",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What steps would you take to introduce peer-to-peer payments in a chat application?",
+      "answer": "To launch P2P payments in a chat app, I would first assess user needs and compliance requirements, then select a secure payment provider. I’d design a seamless UI, integrate the payment system, run rigorous testing, and launch with a limited beta before a full rollout. Ongoing monitoring and user support would be essential.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/peer-to-peer-payments-chat-app/"
+  },
+  {
+    "id": "imp-data-0071",
+    "slug": "surge-pricing-strategy-lyft",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to introduce surge pricing for Lyft?",
+      "answer": "I would design a dynamic pricing algorithm that monitors real-time demand and driver supply, increasing prices when demand exceeds supply. Key inputs would include location, time, and local events. I’d set surge caps and prioritize transparency to keep both riders and drivers informed and engaged.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/surge-pricing-strategy-lyft/"
+  },
+  {
+    "id": "imp-data-0080",
+    "slug": "assessing-success-facebook-videos",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to assess the success of Facebook Videos?",
+      "answer": "I would assess Facebook Videos' success using metrics like total views, watch time, completion rate, and engagement indicators such as reactions, comments, and shares. Additionally, I’d analyze retention curves and conversion rates if applicable to campaign goals, ensuring alignment between video performance and business objectives.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-success-facebook-videos/"
+  },
+  {
+    "id": "imp-data-0084",
+    "slug": "instagram-search-success-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "TikTok"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to evaluate the success of Instagram search?",
+      "answer": "I would evaluate Instagram search success by tracking quantitative metrics like click-through rate, search-to-engagement conversion, and search abandonment rate, alongside qualitative feedback from user surveys on relevance and satisfaction. This combination ensures both effectiveness and user experience are measured comprehensively.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/instagram-search-success-criteria/"
+  },
+  {
+    "id": "imp-data-0085",
+    "slug": "evaluate-success-linkedin-events",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to evaluate the success of LinkedIn events?",
+      "answer": "To evaluate the success of LinkedIn events, I would focus on metrics like attendee count, engagement rate, new connections made, and participant feedback. Tracking post-event actions such as follow-up messages or profile views also helps measure impact. Combining quantitative data with qualitative insights gives a comprehensive view of event effectiveness.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluate-success-linkedin-events/"
+  },
+  {
+    "id": "imp-data-0082",
+    "slug": "evaluating-success-medium-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to evaluate success for Medium?",
+      "answer": "To evaluate success for Medium, I would focus on metrics such as user engagement (active users, time spent, shares, comments) and growth in paid subscriptions. Monitoring content quality, retention rates, and the platform's ability to attract both writers and readers would also be essential indicators of success.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluating-success-medium-criteria/"
+  },
+  {
+    "id": "imp-data-0086",
+    "slug": "evaluating-snap-map-success",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Snap"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to evaluate the success of Snap Map?",
+      "answer": "To evaluate Snap Map's success, I would track user engagement metrics such as daily active users and session duration, as well as the frequency of location shares and interactions. Additionally, I would monitor user retention and feedback to ensure the feature adds value and aligns with privacy expectations.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluating-snap-map-success/"
+  },
+  {
+    "id": "imp-data-0083",
+    "slug": "evaluate-success-vr-feature",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to evaluate the success of a new VR feature?",
+      "answer": "I would evaluate the success of a new VR feature by tracking user engagement metrics like active usage time and frequency, collecting user satisfaction feedback, and measuring impact on business goals such as retention and revenue. Continuous analysis and iteration based on these data points would ensure the feature meets both user and company objectives.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluate-success-vr-feature/"
+  },
+  {
+    "id": "imp-data-0032",
+    "slug": "evaluate-uber-marketplace-performance",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Uber"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How would you evaluate and characterize the performance of the Uber Marketplace (the matching platform) for UberX?",
+      "answer": "I would evaluate Uber Marketplace performance for UberX by analyzing key metrics like average wait time, matching efficiency, ride completion rate, and pricing accuracy. I’d also assess user satisfaction for both riders and drivers, and monitor market share compared to competitors to ensure a balanced and effective platform.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluate-uber-marketplace-performance/"
+  },
+  {
+    "id": "imp-data-0100",
+    "slug": "insurance-pricing-assessment-waymo",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What method would you use to assess insurance pricing for Waymo?",
+      "answer": "I would use a data-driven risk assessment model that leverages Waymo's autonomous vehicle driving data, claims history, and coverage needs to estimate risk and set premiums. Key factors would include vehicle usage patterns, operational geography, regulatory requirements, and evolving technology risks. Regular review and adjustment would ensure accuracy as more data becomes available.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/insurance-pricing-assessment-waymo/"
+  },
+  {
+    "id": "imp-data-0108",
+    "slug": "deceptive-videos-youtube-solutions",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google",
+      "Youtube"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What steps would you take to address the problem of deceptive videos on YouTube?",
+      "answer": "I would combine advanced AI to detect deceptive videos, strengthen community reporting tools, and collaborate with fact-checkers. Clearer policies and stricter enforcement against repeat offenders are also essential. Balancing moderation with free speech and minimizing algorithmic bias would be key challenges to address.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/deceptive-videos-youtube-solutions/"
+  },
+  {
+    "id": "imp-data-0037",
+    "slug": "boosting-comments-group-posts-strategies",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If the objective is to boost the number of posts that receive comments in a group, which metrics will you utilize? Additionally, what strategies will you implement to enhance the comment count on a post within the group?",
+      "answer": "Key metrics include comments per post, unique commenters, and engagement rate. To increase comments, share engaging content, ask open-ended questions, and encourage member participation through prompts or incentives. Fostering a welcoming group culture also helps drive more discussion and comments on posts.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/boosting-comments-group-posts-strategies/"
+  },
+  {
+    "id": "imp-data-0111",
+    "slug": "boost-farmville-monetization-strategies",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Zynga"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What strategies would you implement to boost Farmville's monetization by 10-15%?",
+      "answer": "To increase Farmville's monetization by 10-15%, I would introduce new in-app purchases and limited-time premium items to drive user spending. Additionally, I would optimize ad placements and experiment with a tiered subscription model for exclusive content. These strategies would be tested and refined using data-driven analysis to maximize revenue without harming user experience.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/boost-farmville-monetization-strategies/"
+  },
+  {
+    "id": "imp-data-0019",
+    "slug": "product-manager-instagram-reels-strategy",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Consider yourself a Product Manager for Instagram Reels. What motivates Meta to invest in this product? Should they allocate additional resources? If the answer is yes, what objectives and metrics would you monitor over the next year?",
+      "answer": "Meta invests in Instagram Reels to capture the fast-growing short-form video market and engage younger users. Additional resources should be allocated to accelerate user growth and monetization. Key objectives would include increasing daily active users, boosting time spent on Reels, and growing ad revenue from the format.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-instagram-reels-strategy/"
+  },
+  {
+    "id": "imp-data-0024",
+    "slug": "yelp-business-kpis-priority-ranking",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Yelp"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "For Yelp Businesses, identify and outline all the key performance indicators (KPIs) that you consider significant. How would you rank them in order of priority? What is the reasoning behind your ranking?",
+      "answer": "Key KPIs for Yelp Businesses include average review rating, number of reviews, response time to reviews, check-ins, and bookmark count. I prioritize average review rating first as it directly impacts reputation and customer trust, followed by number of reviews for engagement, then response time, check-ins, and bookmarks.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/yelp-business-kpis-priority-ranking/"
+  },
+  {
+    "id": "imp-data-0072",
+    "slug": "key-metrics-photo-sharing-facebook",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What are the key metrics for photo sharing functionalities on Facebook?",
+      "answer": "Key metrics for Facebook photo sharing include number of photos uploaded, shares, and engagement rates such as likes and comments. Additional important metrics are tagging frequency, user retention related to photo features, and time spent viewing photos. These metrics help assess user interest and feature effectiveness.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/key-metrics-photo-sharing-facebook/"
+  },
+  {
+    "id": "imp-data-0074",
+    "slug": "google-sheets-success-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What are the main metrics you would utilize to assess the success of Google Sheets?",
+      "answer": "Key metrics to assess Google Sheets' success include daily and monthly active users, user retention rates, and customer satisfaction scores. Additionally, tracking feature usage, such as collaboration tools, and measuring productivity improvements, like time saved, are important. These metrics reflect both user engagement and product value.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-sheets-success-metrics/"
+  },
+  {
+    "id": "imp-data-0048",
+    "slug": "product-manager-linkedin-live-video-success",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at LinkedIn in 2018, preparing to introduce LinkedIn Live Video. What criteria would you use to assess its success?",
+      "answer": "To assess the success of LinkedIn Live Video, I would track user engagement metrics such as average viewing duration, number of live videos created, and interactions like comments and shares. Additionally, I would measure the growth in professional content and monitor user feedback to ensure the feature aligns with LinkedIn's networking goals.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-linkedin-live-video-success/"
+  },
+  {
+    "id": "imp-data-0034",
+    "slug": "linkedin-messages-troubleshooting-steps",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If LinkedIn messages are not functioning, what steps would you take to determine the reason for this issue?",
+      "answer": "I would first check if the LinkedIn messaging issue is user-specific or widespread by testing across accounts and devices. Next, I would review server and application logs for errors, examine recent code deployments, and monitor system health dashboards. If needed, I would escalate to infrastructure or service providers for further investigation.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/linkedin-messages-troubleshooting-steps/"
+  },
+  {
+    "id": "imp-data-0039",
+    "slug": "lyft-product-manager-performance-dashboard",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google",
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If you were the Product Manager for Lyft, what dashboard would you create to monitor the app's performance?",
+      "answer": "I would design a dashboard that tracks key metrics like daily active users, trip completion and cancellation rates, average wait times, and user ratings. Monitoring these metrics helps identify pain points and optimize both user experience and operational efficiency. I’d also include crash reports and geographic ride distribution to spot technical and market opportunities.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/lyft-product-manager-performance-dashboard/"
+  },
+  {
+    "id": "imp-data-0008",
+    "slug": "analytical-pickup-dropoff-points",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a project manager at Lyft, you're planning to launch a ride-sharing service that utilizes a self-driving car in Palo Alto. How would you select approximately 10 pick-up and drop-off points? Assume that the routes are secure and pre-defined, and that rider safety is not an issue. There's no need to concentrate on customer experience or rider challenges.",
+      "answer": "I would analyze historical ride data to identify the most popular locations for pick-ups and drop-offs in Palo Alto, focusing on areas with high demand such as transit hubs, business districts, and shopping centers. I would also ensure these locations are accessible for self-driving vehicles and distributed to cover key neighborhoods efficiently.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-pickup-dropoff-points/"
+  },
+  {
+    "id": "imp-data-0035",
+    "slug": "lyft-opt-in-wait-times-lower-fares",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If Lyft were to introduce an opt-in option aimed at extending wait times while lowering fares, what approach would you take to evaluate and implement this feature?",
+      "answer": "I would evaluate the longer-wait, lower-fare option using A/B testing to measure user adoption, ride frequency, and impact on revenue. I’d start with a limited rollout to gather data, analyze feedback, and iterate on the feature before scaling. Ongoing monitoring would ensure we optimize for both user satisfaction and business goals.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/lyft-opt-in-wait-times-lower-fares/"
+  },
+  {
+    "id": "imp-data-0079",
+    "slug": "assessing-insights-enterprise-messaging",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria would you use to assess the effectiveness of the insights (charts and metrics) offered for an enterprise messaging application aimed at administrators?",
+      "answer": "To measure the effectiveness of admin insights in an enterprise messaging app, I would focus on user satisfaction, engagement with the insights, and improvements in decision-making efficiency. These criteria ensure the insights are relevant, actionable, and genuinely enhance administrative workflows.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-insights-enterprise-messaging/"
+  },
+  {
+    "id": "imp-data-0029",
+    "slug": "assessing-instagram-verified-users",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)",
+      "Instagram"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How would you assess the effectiveness of the blue check marks that signify Verified Users on Instagram?",
+      "answer": "I would define success as increased user trust and reduced impersonation. Key metrics include the number of impersonation reports, changes in user engagement with verified accounts, and user trust survey results. I would analyze these metrics before and after badge implementation to assess impact.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-instagram-verified-users/"
+  },
+  {
+    "id": "imp-data-0103",
+    "slug": "assessing-data-insights-b2b-clients",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Amazon"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What methods would you use to assess the effectiveness of data insights shared with a B2B client about the well-being of their organization?",
+      "answer": "I would assess the effectiveness of data insights by tracking whether clients act on the recommendations and by measuring improvements in relevant KPIs, such as operational efficiency or customer satisfaction. Additionally, I would gather client feedback to understand if the insights were clear, actionable, and valuable for their decision-making.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-data-insights-b2b-clients/"
+  },
+  {
+    "id": "imp-data-0036",
+    "slug": "assessing-feature-success-analytics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Age of Learning"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If several features are released simultaneously, how would you assess whether the one you are in charge of is successful?",
+      "answer": "To assess my feature's success when several launch at once, I would define clear KPIs specific to my feature, use A/B testing or cohort analysis to isolate its impact, and monitor user feedback. This ensures that I can attribute changes in key metrics directly to my feature and make data-driven improvements.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/assessing-feature-success-analytics/"
+  },
+  {
+    "id": "imp-data-0045",
+    "slug": "meta-transportation-options-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Meta's office complex in Menlo Park offers two transportation options: a bus route and a rideshare service similar to Uber. The company aims to remove one of these alternatives. What criteria would you consider when making this decision? Please address any potential trade-offs involved.",
+      "answer": "I would evaluate cost per user, usage frequency, employee satisfaction, and environmental impact for both options. Cutting the bus may save money but reduce efficiency and sustainability, while removing rideshare could hurt flexibility. I’d use data analysis and employee surveys to guide a balanced decision.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/meta-transportation-options-analysis/"
+  },
+  {
+    "id": "imp-data-0051",
+    "slug": "evaluate-report-ad-effectiveness",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Meta. How would you evaluate the effectiveness of the 'Report Ad' feature for advertisements? Take into account both false positives and false negatives in your assessment.",
+      "answer": "I would evaluate the 'Report Ad' feature by tracking metrics like report rate, action rate on reported ads, and user satisfaction. To address false positives, I’d analyze post-review outcomes and improve user guidance. For false negatives, I’d use sampling and machine learning to identify missed harmful ads and refine detection criteria.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluate-report-ad-effectiveness/"
+  },
+  {
+    "id": "imp-data-0005",
+    "slug": "product-manager-advertisement-objectives",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a Product Manager at Meta, your team is responsible for preventing inappropriate advertisements from appearing on any Meta platform. What objectives would you establish? How would you evaluate the effectiveness of your efforts?",
+      "answer": "I would set objectives to reduce the number of inappropriate ads shown by improving pre-screening systems and accelerating post-launch detection and removal. Effectiveness would be measured by tracking the decrease in policy-violating ads, response times to incidents, and user feedback on ad quality and safety.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-advertisement-objectives/"
+  },
+  {
+    "id": "imp-data-0053",
+    "slug": "product-manager-meta-workplace-chat-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager for Meta. What essential metrics would you monitor for Meta's Workplace Chat?",
+      "answer": "I would monitor metrics such as Daily and Monthly Active Users, retention rate, and message volume to track engagement and growth. Additionally, I’d track feature adoption, average response time, and user satisfaction scores to identify opportunities for improvement and ensure Workplace Chat meets user needs.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-meta-workplace-chat-metrics/"
+  },
+  {
+    "id": "imp-data-0075",
+    "slug": "meta-workplace-chat-investment-analysis",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What are your thoughts on Meta's investment in Workplace Chat? How would you establish objectives and assess the success of this product? Furthermore, consider a scenario where the user count for sending messages on Workplace Chat declines, yet the total volume of messages increases. What might explain this situation?",
+      "answer": "Meta invested in Workplace Chat to expand into enterprise collaboration and leverage its social platform expertise. Objectives should target user growth, engagement, and retention, tracked with metrics like active users and message volume. If user count drops but messages increase, remaining users are likely more engaged.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/meta-workplace-chat-investment-analysis/"
+  },
+  {
+    "id": "imp-data-0014",
+    "slug": "product-manager-metrics-success-music-platform",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As the Product Manager of a startup that has introduced a platform for connecting individuals to play music together (akin to Tinder), what metrics would you use to assess the success of this product?",
+      "answer": "To measure the success of a Tinder for Musicians platform, I would focus on user acquisition metrics like new registrations and downloads, as well as engagement indicators such as active users, matches made, and retention rates. I would also track user satisfaction through feedback and Net Promoter Score, and monitor revenue if applicable.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-metrics-success-music-platform/"
+  },
+  {
+    "id": "imp-data-0117",
+    "slug": "customer-satisfaction-metrics-robinhood",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Robinhood"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which metrics would you employ to gauge customer satisfaction with the Robinhood product?",
+      "answer": "I would use Net Promoter Score to measure how likely users are to recommend Robinhood and Customer Satisfaction Score to gauge satisfaction after key interactions. Additionally, tracking Customer Effort Score and churn rate helps identify pain points and retention issues, providing a comprehensive view of user satisfaction.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/customer-satisfaction-metrics-robinhood/"
+  },
+  {
+    "id": "imp-data-0073",
+    "slug": "adtech-platform-key-performance-indicators",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Walmart Labs"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What are the key performance indicators (KPIs) that matter most for an adtech platform, and what is the reason for their importance?",
+      "answer": "The most important KPIs for an adtech platform are click-through rate, conversion rate, cost per action, and return on advertising spend. These metrics directly measure ad effectiveness, user engagement, and campaign profitability, enabling data-driven optimization of both technical delivery and business outcomes.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/adtech-platform-key-performance-indicators/"
+  },
+  {
+    "id": "imp-data-0052",
+    "slug": "evaluating-netflix-podcasts-success",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Netflix. Your team introduced Netflix Podcasts six months ago. What methods would you use to evaluate its success?",
+      "answer": "I would measure the success of Netflix Podcasts by tracking user engagement metrics like active listeners, episode completion rates, and average listening time, as well as business outcomes such as new subscriptions, impact on user retention, and cross-engagement with other Netflix content.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/evaluating-netflix-podcasts-success/"
+  },
+  {
+    "id": "imp-data-0122",
+    "slug": "investigating-netflix-user-engagement",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "You and I are members of the Netflix PM team. We've observed that approximately 1 million users have not logged into the platform to view content, even though their subscriptions and payments remain active. What steps should we take to investigate this issue?",
+      "answer": "First, analyze user data to identify patterns among inactive subscribers, such as demographics, device types, or regions. Next, conduct user surveys or interviews to uncover reasons for inactivity. Based on findings, develop targeted strategies like personalized content recommendations or technical fixes to re-engage these users.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/investigating-netflix-user-engagement/"
+  },
+  {
+    "id": "imp-data-0027",
+    "slug": "attracting-merchants-facebook-vs-instagram",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Shopify"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How can you demonstrate the effectiveness of attracting new merchants on Facebook compared to Instagram?",
+      "answer": "To show which platform is more effective for attracting new merchants, run comparable campaigns on Facebook and Instagram, then analyze metrics like cost per acquisition, conversion rate, and merchant lifetime value. Compare user engagement and demographic fit to determine which platform delivers better quality and volume of new merchants.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/attracting-merchants-facebook-vs-instagram/"
+  },
+  {
+    "id": "imp-data-0114",
+    "slug": "north-star-metric-delivery-company",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What would be an effective North Star metric for the COO of a delivery company such as FedEx, UPS, or Delhivery to assess the current operational status?",
+      "answer": "An effective North Star metric for a delivery company's COO is the percentage of on-time deliveries. This metric directly reflects operational efficiency, route optimization, and reliability, which are crucial for customer satisfaction and business success. Monitoring this metric helps identify bottlenecks and areas for improvement in the delivery process.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/north-star-metric-delivery-company/"
+  },
+  {
+    "id": "imp-data-0012",
+    "slug": "pm-open-table-post-booking-challenges",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "DoorDash"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As the PM responsible for Open Table's post-booking experience, what approach would you take to prioritize and address their most significant challenge?",
+      "answer": "I would focus on simplifying the process for users to modify or cancel reservations, as this is a major post-booking challenge. I’d use data and user feedback to validate the impact, then work with design and engineering to deliver an intuitive solution that improves user experience and retention.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/pm-open-table-post-booking-challenges/"
+  },
+  {
+    "id": "imp-data-0031",
+    "slug": "estimate-delivery-times-dataset",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Capital One"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "How would you estimate delivery times using a dataset of previous deliveries?",
+      "answer": "To estimate delivery times from past delivery data, I would clean and preprocess the dataset, engineer relevant features, and select a suitable predictive model such as linear regression or a time series model. I would evaluate model performance using metrics like RMSE and refine the approach by addressing outliers and retraining with new data.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/estimate-delivery-times-dataset/"
+  },
+  {
+    "id": "imp-data-0042",
+    "slug": "analytical-project-resource-management",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google Cloud (GCP)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Imagine you become part of a project that is only 25% finished but has already consumed 85% of its resources. What actions would you take next?",
+      "answer": "I would immediately analyze why the project has used 85% of its resources at only 25% completion, identify inefficiencies, and consult with the team and stakeholders. Next, I’d revise the project plan, prioritize critical deliverables, and implement strict resource controls to maximize the chances of successful completion.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-project-resource-management/"
+  },
+  {
+    "id": "imp-data-0113",
+    "slug": "improve-serving-time-ice-cream-shop",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Microsoft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What strategies would you implement to improve serving time at an ice cream shop?",
+      "answer": "To reduce serving time at an ice cream shop, I would streamline the order-taking process, optimize staff roles, and use technology like self-service kiosks. Training employees for efficiency and preparing popular flavors in advance can further cut down wait times and improve customer satisfaction.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/improve-serving-time-ice-cream-shop/"
+  },
+  {
+    "id": "imp-data-0068",
+    "slug": "goal-setting-fb-reactions-assessment",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Coinbase",
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to establish a goal for FB reactions and assess it?",
+      "answer": "To set a goal for Facebook reactions, I’d analyze historical data to establish a realistic, measurable target, such as increasing reactions by 20% in three months. I’d use Facebook analytics to track progress, review key metrics, and adjust content strategy based on what drives the most engagement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/goal-setting-fb-reactions-assessment/"
+  },
+  {
+    "id": "imp-data-0058",
+    "slug": "statistics-background-interview",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Share your background in statistics.",
+      "answer": "I have a strong background in statistics from both academic and professional experiences. In my previous role, I used statistical analysis and modeling to interpret data and guide business decisions. I am proficient with statistical tools like R, Python, and Excel, and have applied them to solve real-world problems and present actionable insights.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/statistics-background-interview/"
+  },
+  {
+    "id": "imp-data-0059",
+    "slug": "airbnb-professional-photographs-hosts",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Lyft"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Should Airbnb mandate that all hosts utilize professional photographs for their listings?",
+      "answer": "Airbnb should not mandate professional photos for all listings, as it could create barriers for some hosts and reduce platform diversity. Instead, Airbnb could incentivize high-quality images and provide resources or tools to help hosts improve their photos, balancing user experience with host accessibility.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/airbnb-professional-photographs-hosts/"
+  },
+  {
+    "id": "imp-data-0033",
+    "slug": "analytical-prime-gift-wrapping-costs",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Amazon",
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "If gift wrapping an item typically costs Amazon $4 and is not part of Prime benefits, how would you decide whether to incorporate it into the Prime offerings?",
+      "answer": "I would analyze the cost of free gift wrapping versus the potential benefits, such as increased Prime subscriptions and customer satisfaction. I’d use data on current usage, customer interest, and seasonal trends to estimate impact. If the added value and retention outweigh costs, I’d recommend a pilot program before a full rollout.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-prime-gift-wrapping-costs/"
+  },
+  {
+    "id": "imp-data-0060",
+    "slug": "google-ad-quality-youtube-integration",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Should Google integrate \"Ad quality\" into YouTube videos?",
+      "answer": "Yes, Google should integrate Ad Quality into YouTube videos to improve user experience and engagement, which can increase retention and revenue. However, Google must ensure smaller advertisers are not disadvantaged by providing support or tools to help them meet quality standards, ensuring a fair and competitive ecosystem.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-ad-quality-youtube-integration/"
+  },
+  {
+    "id": "imp-data-0061",
+    "slug": "netflix-algorithms-vs-editorial-decisions",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Plaid",
+      "Twitter"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Should Netflix use algorithms or editorial decisions to promote its shows?",
+      "answer": "Netflix should combine algorithms and editorial decisions to promote its shows. Algorithms excel at scalable, personalized recommendations based on user data, boosting engagement and retention. Editorial curation introduces diversity, highlights hidden gems, and responds to cultural trends. A hybrid approach maximizes personalization and content discovery while minimizing bias and echo chambers.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/netflix-algorithms-vs-editorial-decisions/"
+  },
+  {
+    "id": "imp-data-0006",
+    "slug": "product-manager-song-recommendation-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a Product Manager at Spotify, what criteria would you consider to determine whether to launch a new song recommendation algorithm?",
+      "answer": "To determine whether to launch a new song recommendation algorithm at Spotify, I would analyze user engagement metrics like playtime, skips, and playlist adds, as well as user satisfaction from surveys. I’d also monitor retention and churn rates to ensure the algorithm improves both user experience and business outcomes.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-song-recommendation-criteria/"
+  },
+  {
+    "id": "imp-data-0120",
+    "slug": "product-manager-metrics-spotify",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google",
+      "Spotify"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which metrics would you prioritize as the Product Manager for Spotify?",
+      "answer": "I would prioritize metrics such as daily and monthly active users, user retention and churn rate, average revenue per user, and engagement indicators like session duration and playlist creation. Monitoring these helps drive growth, improve user experience, and optimize Spotify’s business performance.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-metrics-spotify/"
+  },
+  {
+    "id": "imp-data-0013",
+    "slug": "facebook-reels-ads-success-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As the Product Manager for Ads in Facebook Reels, what metrics would you use to evaluate success?",
+      "answer": "I would track key metrics such as impressions, click-through rate, conversion rate, revenue generated, and return on ad spend. Additionally, I’d monitor user engagement and ad relevance to ensure a positive user experience. Advertiser satisfaction, measured by retention and feedback, is also crucial for long-term success.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/facebook-reels-ads-success-metrics/"
+  },
+  {
+    "id": "imp-data-0069",
+    "slug": "promotional-strategy-in-store-revenue",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "DoorDash"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What approach would you take to implement a promotion aimed at boosting in-store revenue for Target? How would you determine which items to promote? What method would you use to conduct the experiment?",
+      "answer": "I would review historical sales and margin data to select popular, high-margin items for promotion. I’d use an A/B test, running the promotion in select stores while others serve as controls. Effectiveness would be measured by comparing revenue, foot traffic, and average basket size between groups.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/promotional-strategy-in-store-revenue/"
+  },
+  {
+    "id": "imp-data-0056",
+    "slug": "analytical-data-driven-problem-solving",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "ARM Holdings",
+      "Instacart"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Share an experience where you utilized data to identify and address an issue.",
+      "answer": "I once analyzed customer support ticket data to identify a spike in complaints about a specific feature. By segmenting the data, I traced the issue to a recent software update. I collaborated with engineering to resolve the bug, which reduced complaints by 30% and improved user satisfaction scores.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-data-driven-problem-solving/"
+  },
+  {
+    "id": "imp-data-0016",
+    "slug": "analytical-technical-issue-troubleshooting",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Can you share an example of the most complex technical issue or bug you have encountered? What was the problem, and what steps did you take to troubleshoot it?",
+      "answer": "While debugging a production outage, I traced a cascading failure to a subtle race condition in our distributed cache invalidation logic. I used log analysis and code reviews to isolate the issue, wrote a reproducible test case, and implemented a locking mechanism to resolve it, restoring system stability.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/analytical-technical-issue-troubleshooting/"
+  },
+  {
+    "id": "imp-data-0015",
+    "slug": "monitoring-user-engagement-products",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Can you name three software or hardware products that you have begun using in the past three months? I will choose one, and I'd like you to describe how you plan to monitor user engagement with that product. Additionally, what factors should the company take into account?",
+      "answer": "In the past three months, I started using Notion, Google Meet, and the Apple Watch. To monitor user engagement with Notion, I would track daily active users, feature adoption rates, and session duration. The company should consider usability, integration with other tools, and user feedback to improve engagement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/monitoring-user-engagement-products/"
+  },
+  {
+    "id": "imp-data-0055",
+    "slug": "project-manager-sales-strategy",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a project manager for Trader Joe's. Sales are dropping in locations where Instacart and Blue Apron are present. What actions would you take?",
+      "answer": "To address sales drops where Instacart and Blue Apron operate, I would analyze customer preferences and enhance Trader Joe's online presence, possibly by offering curated meal kits and convenient pickup or delivery options. Leveraging our unique products and improving convenience can help retain and attract customers.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/project-manager-sales-strategy/"
+  },
+  {
+    "id": "imp-data-0041",
+    "slug": "project-management-viability-assessment",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Uber"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Imagine you are the primary project manager for Uber Freight prior to its launch. What steps would you take to evaluate the concept and assess its viability within a six-month timeframe?",
+      "answer": "I would start by conducting market research and competitor analysis, then develop a minimum viable product to test in a targeted region. Key metrics to track would include user acquisition, transaction volume, and user satisfaction. Iterative feedback from users would guide product improvements. After six months, I would assess scalability and long-term viability based on these results.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/project-management-viability-assessment/"
+  },
+  {
+    "id": "imp-data-0043",
+    "slug": "data-utilization-snap-engineering-camera-speed",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Snap"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "In what ways can data be utilized to assist Snap engineering in assessing, analyzing, and enhancing the speed of phone cameras?",
+      "answer": "Collect detailed metrics on camera launch, capture, and processing times from real users and controlled tests. Analyze this data to identify bottlenecks and variability across devices. Use these insights to prioritize engineering efforts, optimize code, and measure the impact of changes on Snap camera speed.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/data-utilization-snap-engineering-camera-speed/"
+  },
+  {
+    "id": "imp-data-0021",
+    "slug": "complex-financial-model-assumptions-validation",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Could you explain a complex financial model you recently developed? What were the main assumptions you made, and how did you go about validating them?",
+      "answer": "I built a discounted cash flow model to value a company, using projected cash flows, WACC, and terminal growth as main assumptions. I validated these by analyzing historical financials, referencing industry benchmarks, and conducting sensitivity analysis to test the model’s reliability. This ensured confidence in the investment recommendation.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/complex-financial-model-assumptions-validation/"
+  },
+  {
+    "id": "imp-data-0078",
+    "slug": "success-metrics-definition-criteria",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Match Group"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What criteria do you use to define success metrics?",
+      "answer": "I define success metrics by first clarifying the project's objectives, then identifying measurable KPIs that align with those goals. I ensure each metric is actionable and relevant to the desired outcomes. I regularly review and adjust these metrics based on data insights to ensure continuous improvement.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/success-metrics-definition-criteria/"
+  },
+  {
+    "id": "imp-data-0092",
+    "slug": "effective-method-sorting-numbers",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What is an effective method for sorting a list of numbers?",
+      "answer": "An efficient way to sort a list of numbers is to use Timsort, which is Python’s built-in sorting algorithm with O(n log n) time complexity. It is stable and works well for both small and large datasets. If no built-in sort exists, Quicksort is a good choice for its average-case efficiency.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/effective-method-sorting-numbers/"
+  },
+  {
+    "id": "imp-data-0098",
+    "slug": "key-metrics-doordash-analytics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What key metrics are essential for DoorDash?",
+      "answer": "The key metric for DoorDash is Total Orders, because an order happens only when a customer, a restaurant and a Dasher are all served. Support it with Marketplace GOV, Net Revenue Margin and orders per customer. Watch late deliveries, cancellations and Dasher earnings, so that growth does not hurt any side.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/key-metrics-doordash-analytics/"
+  },
+  {
+    "id": "imp-data-0102",
+    "slug": "generate-insights-analytical-methods",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "TikTok"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What methods do you use to generate insights?",
+      "answer": "I start by clearly defining the problem and gathering relevant, high-quality data. I use statistical analysis and data visualization to identify trends, patterns, and anomalies. From there, I synthesize findings into actionable insights and communicate them clearly to stakeholders, always tying recommendations to business goals.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/generate-insights-analytical-methods/"
+  },
+  {
+    "id": "imp-data-0106",
+    "slug": "primary-metrics-for-airbnb",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Airbnb",
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What should be the primary guiding metrics for Airbnb?",
+      "answer": "The main guiding metric for Airbnb should be the number of successful stays, as it captures both the quantity and quality of bookings. This reflects value to both hosts and guests, drives growth, and aligns with Airbnb’s core mission. Supporting metrics could include guest satisfaction and host retention rates.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/primary-metrics-for-airbnb/"
+  },
+  {
+    "id": "imp-data-0107",
+    "slug": "google-photos-primary-metric",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "What should be the primary metric guiding Google Photos?",
+      "answer": "The primary metric guiding Google Photos should be Weekly Active Users engaging with core features like viewing, sharing, and organizing photos. This captures both user retention and meaningful interaction, reflecting the platform's value as a photo management and sharing tool. It also helps identify opportunities to enhance user experience and drive growth.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-photos-primary-metric/"
+  },
+  {
+    "id": "imp-data-0116",
+    "slug": "whatsapp-kpis-evaluation-analytics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which key performance indicators (KPIs) would you establish and evaluate for WhatsApp?",
+      "answer": "I would put daily senders first: people whose message was delivered today. WhatsApp is a habit, so add messages per sender, retention after 30 days and the share of messages delivered within seconds. Conversations with businesses show the revenue. Spam reports, crashes and battery use are limits that must not get worse.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/whatsapp-kpis-evaluation-analytics/"
+  },
+  {
+    "id": "imp-data-0118",
+    "slug": "ecommerce-product-manager-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "TikTok"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which metrics would you prioritize as the Product Manager for an e-commerce store?",
+      "answer": "I would prioritize metrics such as conversion rate, average order value, and customer retention rate to measure sales effectiveness and loyalty. Additionally, tracking user acquisition channels, cart abandonment rate, and Net Promoter Score helps identify opportunities to improve the customer journey and overall satisfaction.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ecommerce-product-manager-metrics/"
+  },
+  {
+    "id": "imp-data-0002",
+    "slug": "google-ads-effectiveness-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a Google Ads Project Manager, which metrics would you utilize to assess the effectiveness of Google Ads?",
+      "answer": "To assess Google Ads effectiveness, I would focus on key metrics such as click-through rate (CTR), conversion rate, cost-per-click (CPC), and return on ad spend (ROAS). These metrics together reveal how well ads attract users, drive desired actions, and optimize budget for maximum ROI.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/google-ads-effectiveness-metrics/"
+  },
+  {
+    "id": "imp-data-0049",
+    "slug": "product-manager-video-conferencing-rooms",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Meta (Facebook)"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Picture yourself as a Product Manager at Meta. Describe the reasoning behind the development of Rooms, an internal video conferencing tool akin to Zoom. How would you establish objectives and evaluate the product's success?",
+      "answer": "Meta developed Rooms to strengthen user engagement and meet the demand for seamless video communication within its ecosystem. I would set objectives like boosting daily active users, increasing session length, and improving integration. Success would be measured by user growth, retention rates, engagement metrics, and user satisfaction.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/product-manager-video-conferencing-rooms/"
+  },
+  {
+    "id": "imp-data-0007",
+    "slug": "identify-fraudulent-reviews-methods",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "LinkedIn"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "As a Product Manager at Yelp, what methods would you employ to identify fraudulent reviews?",
+      "answer": "I would use machine learning algorithms to flag suspicious reviews based on patterns like review frequency, content similarity, and user behavior. Additionally, I’d implement verification methods such as linking reviews to confirmed transactions and enable user flagging to catch fraudulent activity.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/identify-fraudulent-reviews-methods/"
+  },
+  {
+    "id": "imp-data-0121",
+    "slug": "youtube-product-manager-metrics",
+    "category": "data_analysis",
+    "level": null,
+    "companies": [
+      "Google",
+      "Youtube"
+    ],
+    "tags": [
+      "analytical"
+    ],
+    "en": {
+      "question": "Which metrics would you prioritize as the Product Manager for YouTube?",
+      "answer": "I would focus on user engagement metrics like watch time, daily active users, and retention, alongside monetization metrics such as ad revenue per user and premium subscriptions. Additionally, tracking content uploads and creator growth is vital for maintaining a vibrant content ecosystem and supporting YouTube's long-term success.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/youtube-product-manager-metrics/"
+  }
+]

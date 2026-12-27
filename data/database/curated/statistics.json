@@ -1,0 +1,242 @@
+[
+  {
+    "id": "stat-001",
+    "slug": "mean-vs-median",
+    "category": "statistics",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["descriptive statistics", "fundamentals"],
+    "en": {
+      "question": "What is the difference between mean and median, and when should you use each?",
+      "answer": "The mean is the sum of values divided by the count; the median is the middle value when data is sorted. The mean uses every value and is the right summary for symmetric distributions, but it is distorted by outliers — average income in a neighborhood with one billionaire looks rich. The median is robust to outliers and is the better summary for skewed data like salaries, house prices or response times. A quick rule: mean minimizes squared error, median minimizes absolute error; pick the one matching your cost.",
+      "key_points": ["Mean uses all values; median is the middle value", "Mean is sensitive to outliers; median is robust", "Skewed data (income, prices, latency) → median", "Mean pairs with squared error; median with absolute error"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre media y mediana, y cuándo usarías cada una?",
+      "answer": "La media es la suma de los valores dividida entre su cantidad; la mediana es el valor del medio cuando los datos están ordenados. La media usa todos los valores y es el resumen correcto para distribuciones simétricas, pero se distorsiona con valores atípicos: el ingreso promedio en un barrio con un millonario parece rico. La mediana es robusta ante atípicos y es el mejor resumen para datos sesgados como salarios, precios de vivienda o tiempos de respuesta. Una regla rápida: la media minimiza el error cuadrático y la mediana el error absoluto; elige la que coincida con tu costo.",
+      "key_points": ["La media usa todos los valores; la mediana es el valor central", "La media es sensible a atípicos; la mediana es robusta", "Datos sesgados (ingresos, precios, latencia) → mediana", "La media va con error cuadrático; la mediana con error absoluto"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-002",
+    "slug": "standard-deviation",
+    "category": "statistics",
+    "level": "junior",
+    "companies": ["Google", "Microsoft"],
+    "tags": ["descriptive statistics", "fundamentals"],
+    "en": {
+      "question": "What is standard deviation and what does it tell you about a dataset?",
+      "answer": "Standard deviation measures how spread out values are around the mean: a low standard deviation means most values sit near the mean, a high one means they are widely scattered. For a normal distribution, about 68% of values fall within one standard deviation of the mean and about 95% within two — the empirical rule. It is the square root of the variance, expressed in the same units as the data, which makes it easier to interpret than variance. In interviews it connects to risk: two investment portfolios can have the same mean return but very different standard deviations.",
+      "key_points": ["Measures dispersion around the mean, in the data's units", "Normal distribution: ~68% within 1σ, ~95% within 2σ", "Square root of variance; prefer it over variance for interpretation", "Same mean, different σ → different risk profiles"]
+    },
+    "es": {
+      "question": "¿Qué es la desviación típica (standard deviation) y qué te dice sobre un conjunto de datos?",
+      "answer": "La desviación típica mide cuánto se dispersan los valores alrededor de la media: una desviación baja significa que la mayoría de los valores están cerca de la media, y una alta significa que están muy dispersos. En una distribución normal, cerca del 68% de los valores caen dentro de una desviación estándar de la media y cerca del 95% dentro de dos (regla empírica). Es la raíz cuadrada de la varianza y se expresa en las mismas unidades que los datos, lo que la hace más interpretable que la varianza. En entrevistas se conecta con el riesgo: dos carteras de inversión pueden tener el mismo retorno medio pero desviaciones muy distintas.",
+      "key_points": ["Mide la dispersión alrededor de la media, en las unidades de los datos", "Distribución normal: ~68% dentro de 1σ, ~95% dentro de 2σ", "Raíz cuadrada de la varianza; más interpretable que la varianza", "Igual media, distinta σ → perfiles de riesgo distintos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-003",
+    "slug": "p-value-meaning",
+    "category": "statistics",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["hypothesis testing", "p-value", "A/B testing"],
+    "en": {
+      "question": "What is a p-value, and what is the most common mistake people make when interpreting it?",
+      "answer": "The p-value is the probability of observing results at least as extreme as yours, assuming the null hypothesis is true. A small p-value means the data would be surprising under the null, so you reject it. The most common mistake is reading it as 'the probability that the null hypothesis is true' or 'the probability your hypothesis is right' — it says nothing about effect size or practical importance. A result can be statistically significant (p < 0.05) yet tiny in business impact, and a large effect can be non-significant with a small sample.",
+      "key_points": ["P-value = P(data this extreme | null is true), not P(null | data)", "Small p → surprising under the null → reject null", "Says nothing about effect size or business importance", "Significance ≠ practical importance"]
+    },
+    "es": {
+      "question": "¿Qué es un p-valor (p-value) y cuál es el error más común al interpretarlo?",
+      "answer": "El p-valor es la probabilidad de observar resultados al menos tan extremos como el tuyo, suponiendo cierta la hipótesis nula. Un p-valor pequeño significa que los datos serían sorprendentes bajo la nula, así que la rechazas. El error más común es leerlo como 'la probabilidad de que la hipótesis nula sea cierta' o 'la probabilidad de que tu hipótesis sea correcta': no dice nada sobre el tamaño del efecto ni sobre la importancia práctica. Un resultado puede ser estadísticamente significativo (p < 0,05) y aún así minúsculo en impacto de negocio, y un efecto grande puede no ser significativo con una muestra pequeña.",
+      "key_points": ["P-valor = P(datos tan extremos | nula cierta), no P(nula | datos)", "P pequeño → datos sorprendentes bajo la nula → se rechaza la nula", "No dice nada sobre el tamaño del efecto ni la importancia de negocio", "Significancia estadística ≠ importancia práctica"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-004",
+    "slug": "correlation-vs-causation",
+    "category": "statistics",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Netflix"],
+    "tags": ["correlation", "causation", "analytics"],
+    "en": {
+      "question": "Explain correlation vs causation with an example, and why it matters in interviews.",
+      "answer": "Correlation means two variables move together; causation means one variable directly produces the change in the other. Ice cream sales correlate with drownings, but neither causes the other — summer heat drives both (a confounder). In interviews this matters because business decisions based on correlation alone fail: a feature launch might correlate with retention gains that were actually caused by a marketing campaign running at the same time. The only clean way to establish causation is a controlled experiment (A/B test) that isolates the variable.",
+      "key_points": ["Correlation: variables move together. Causation: one drives the other", "Confounders create misleading correlations (summer → ice cream AND drownings)", "Only randomized experiments establish causation cleanly", "Interviewers use this to test analytical skepticism"]
+    },
+    "es": {
+      "question": "Explica correlación vs causalidad con un ejemplo, y por qué importa en las entrevistas.",
+      "answer": "La correlación significa que dos variables se mueven juntas; la causalidad significa que una produce directamente el cambio en la otra. Las ventas de helado se correlacionan con los ahogamientos, pero una no causa la otra: el calor de verano impulsa ambas (un confusor). En entrevistas esto importa porque las decisiones de negocio basadas solo en correlación fallan: el lanzamiento de una función puede correlacionarse con mejoras de retención que en realidad causó una campaña de marketing simultánea. La única forma limpia de establecer causalidad es un experimento controlado (prueba A/B) que aísle la variable.",
+      "key_points": ["Correlación: las variables se mueven juntas. Causalidad: una impulsa a la otra", "Los confusores crean correlaciones engañosas (verano → helado Y ahogamientos)", "Solo los experimentos aleatorizados establecen causalidad limpiamente", "Los entrevistadores usan esto para probar el escepticismo analítico"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-005",
+    "slug": "bayes-theorem-disease-test",
+    "category": "statistics",
+    "level": "semi_senior",
+    "companies": ["Stripe", "PayPal", "Google"],
+    "tags": ["probability", "bayes theorem", "base rate"],
+    "en": {
+      "question": "A disease test is 99% accurate and the disease affects 1 in 10,000 people. A patient tests positive. What is the probability they actually have the disease?",
+      "answer": "About 1%. With Bayes' theorem: P(disease|positive) = P(positive|disease)·P(disease) / P(positive). In 10,000 people, ~100 have the disease and test positive; ~9,900 don't, and 1% of them (~99) also test positive as false positives. So of ~199 positive tests, only ~100 are true — roughly 1%. The trap is ignoring the base rate: even a 99% accurate test is mostly false alarms on rare conditions. This is exactly why fraud and rare-disease models are evaluated with precision/recall at realistic prevalence, not accuracy.",
+      "key_points": ["Apply Bayes' theorem with the base rate", "Rare condition + high accuracy → most positives are false positives", "Base-rate neglect is the classic trap", "Connects to precision/recall on imbalanced data"]
+    },
+    "es": {
+      "question": "Una prueba de una enfermedad es 99% precisa y la enfermedad afecta a 1 de cada 10.000 personas. Un paciente da positivo. ¿Cuál es la probabilidad de que realmente tenga la enfermedad?",
+      "answer": "Aproximadamente 1%. Con el teorema de Bayes: P(enfermedad|positivo) = P(positivo|enfermedad)·P(enfermedad) / P(positivo). En 10.000 personas, ~100 tienen la enfermedad y dan positivo; ~9.900 no la tienen, y el 1% de ellos (~99) también da positivo como falso positivo. De ~199 pruebas positivas, solo ~100 son verdaderas: cerca del 1%. La trampa es ignorar la tasa base: incluso una prueba 99% precisa genera más falsas alarmas que aciertos en condiciones raras. Exactamente por eso los modelos de fraude y enfermedades raras se evalúan con precisión y exhaustividad (precision/recall) con prevalencia realista, no con exactitud.",
+      "key_points": ["Aplicar el teorema de Bayes con la tasa base", "Condición rara + alta precisión → la mayoría de los positivos son falsos positivos", "Ignorar la tasa base (base-rate neglect) es la trampa clásica", "Se conecta con precision/recall en datos desbalanceados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-006",
+    "slug": "central-limit-theorem",
+    "category": "statistics",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["CLT", "distributions", "sampling"],
+    "en": {
+      "question": "What is the central limit theorem and why does it matter in practice?",
+      "answer": "The central limit theorem says that the sum (or average) of many independent random variables tends toward a normal distribution, regardless of the original distribution's shape, given enough samples. In practice this is why confidence intervals and z-tests work even when the underlying data isn't normal: sample means become approximately normal as n grows (rule of thumb: n ≥ 30). It matters because it justifies the standard toolkit of inferential statistics, and its limits matter too: it fails for heavy-tailed distributions (finite variance required) and doesn't guarantee anything about small samples.",
+      "key_points": ["Sums/averages of many independent variables → normal distribution", "Justifies confidence intervals and z-tests on non-normal data", "Rule of thumb n ≥ 30; fails with heavy tails or small samples", "Foundation of most hypothesis testing tools"]
+    },
+    "es": {
+      "question": "¿Qué es el teorema central del límite y por qué importa en la práctica?",
+      "answer": "El teorema central del límite dice que la suma (o el promedio) de muchas variables aleatorias independientes tiende a una distribución normal, con independencia de la forma de la distribución original, si hay suficientes muestras. En la práctica, esta es la razón por la que los intervalos de confianza y las pruebas z funcionan incluso cuando los datos subyacentes no son normales: las medias muestrales se vuelven aproximadamente normales al crecer n (regla práctica: n ≥ 30). Importa porque justifica el toolkit estándar de la inferencia estadística, y sus límites también importan: falla con distribuciones de colas pesadas (requiere varianza finita) y no garantiza nada con muestras pequeñas.",
+      "key_points": ["Sumas/promedios de muchas variables independientes → distribución normal", "Justifica intervalos de confianza y pruebas z con datos no normales", "Regla práctica n ≥ 30; falla con colas pesadas o muestras pequeñas", "Base de la mayoría de las herramientas de contraste de hipótesis"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-007",
+    "slug": "type-1-type-2-errors-power",
+    "category": "statistics",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["hypothesis testing", "power", "errors"],
+    "en": {
+      "question": "Explain Type I and Type II errors, statistical power, and their trade-off.",
+      "answer": "A Type I error (false positive) is rejecting a true null hypothesis — announcing an effect that isn't there; its probability is the significance level α (usually 0.05). A Type II error (false negative) is missing a real effect; its probability is β, and power = 1 − β is the chance of detecting an effect when it exists. The trade-off: lowering α (stricter significance) raises β unless you increase sample size or effect size. In A/B testing, you choose α based on the cost of false positives (e.g., shipping a harmful change) and power beforehand, typically targeting 80%.",
+      "key_points": ["Type I = false positive, probability α (significance level)", "Type II = false negative, probability β; power = 1 − β", "Trade-off controlled by sample size and effect size, not just α", "Target ~80% power; choose α by cost of each error"]
+    },
+    "es": {
+      "question": "Explica los errores Tipo I y Tipo II, la potencia estadística y su compensación (trade-off).",
+      "answer": "Un error Tipo I (falso positivo) es rechazar una hipótesis nula verdadera: anunciar un efecto que no existe; su probabilidad es el nivel de significancia α (usualmente 0,05). Un error Tipo II (falso negativo) es perder un efecto real; su probabilidad es β, y la potencia = 1 − β es la probabilidad de detectar un efecto cuando existe. La compensación: bajar α (significancia más estricta) sube β salvo que aumentes el tamaño de muestra o el tamaño del efecto. En pruebas A/B, eliges α según el costo de los falsos positivos (por ejemplo, lanzar un cambio dañino) y la potencia de antemano, típicamente apuntando al 80%.",
+      "key_points": ["Tipo I = falso positivo, probabilidad α (nivel de significancia)", "Tipo II = falso negativo, probabilidad β; potencia = 1 − β", "La compensación se controla con tamaño de muestra y tamaño del efecto, no solo α", "Apuntar a ~80% de potencia; elegir α según el costo de cada error"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-008",
+    "slug": "design-ab-test",
+    "category": "statistics",
+    "level": "semi_senior",
+    "companies": ["Meta", "Google", "Amazon", "Netflix", "Uber"],
+    "tags": ["A/B testing", "experimentation", "causation"],
+    "en": {
+      "question": "How would you design an A/B test for a new feature? What are the key pitfalls?",
+      "answer": "Steps: define the hypothesis and the primary metric (plus guardrail metrics), pick the unit of randomization (user, not session), compute the required sample size for the target power and effect size before starting, run the test for a fixed duration covering full weekly cycles, then analyze with the pre-registered test. Pitfalls: peeking at results daily and stopping early inflates false positives; changing the metric mid-test; segment cheating (slicing until something looks significant); novelty effects; and network effects when users interact. A strong candidate mentions sample-size calculation and fixed horizon unprompted.",
+      "key_points": ["Define hypothesis, primary metric and guardrails first", "Randomize at the user level; precompute sample size and power", "Fixed duration covering full weekly cycles", "Pitfalls: peeking, metric swapping, segment slicing, novelty effects"]
+    },
+    "es": {
+      "question": "¿Cómo diseñarías una prueba A/B para una nueva función? ¿Cuáles son las trampas principales?",
+      "answer": "Pasos: definir la hipótesis y la métrica principal (más métricas de vigilancia), elegir la unidad de aleatorización (usuario, no sesión), calcular el tamaño de muestra necesario para la potencia y el tamaño de efecto objetivo antes de empezar, ejecutar la prueba durante una duración fija que cubra ciclos semanales completos, y analizar con la prueba pre-registrada. Trampas: mirar los resultados a diario y parar antes infla los falsos positivos; cambiar la métrica a mitad de la prueba; hacer trampa con segmentos (rebanar hasta que algo parezca significativo); efectos de novedad; y efectos de red cuando los usuarios interactúan. Un buen candidato menciona el cálculo de muestra y el horizonte fijo sin que se lo pidan.",
+      "key_points": ["Definir primero hipótesis, métrica principal y métricas de vigilancia", "Aleatorizar a nivel de usuario; precalcular muestra y potencia", "Duración fija que cubra ciclos semanales completos", "Trampas: peeking, cambiar métricas, rebanar segmentos, efectos de novedad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-009",
+    "slug": "mle-vs-map",
+    "category": "statistics",
+    "level": "senior",
+    "companies": ["Google", "OpenAI", "Meta"],
+    "tags": ["MLE", "MAP", "maximum likelihood", "loss functions"],
+    "en": {
+      "question": "Explain maximum likelihood estimation (MLE) vs MAP, and why cross-entropy loss comes from maximum likelihood.",
+      "answer": "MLE picks the parameters that make the observed data most probable: maximize the likelihood (or log-likelihood) over the data alone. MAP adds a prior over parameters and maximizes prior × likelihood, which acts as regularization — L2 regularization is MAP with a Gaussian prior, L1 with a Laplace prior. Cross-entropy loss comes from MLE: minimizing cross-entropy for a classification model is equivalent to maximizing the likelihood of the true labels under the model's predicted probabilities. This connects loss functions to statistics: MSE comes from Gaussian noise likelihood, cross-entropy from categorical/binary likelihood.",
+      "key_points": ["MLE: maximize P(data | parameters). MAP: add a prior → regularization", "L2 ↔ Gaussian prior, L1 ↔ Laplace prior (MAP view)", "Cross-entropy = negative log-likelihood of the true class", "MSE ↔ Gaussian likelihood; connects losses to statistical assumptions"]
+    },
+    "es": {
+      "question": "Explica la estimación por máxima verosimilitud (MLE) frente a MAP, y por qué la pérdida de entropía cruzada (cross-entropy) surge de la máxima verosimilitud.",
+      "answer": "MLE elige los parámetros que hacen los datos observados más probables: maximiza la verosimilitud (o log-verosimilitud) solo con los datos. MAP añade una prior sobre los parámetros y maximiza prior × verosimilitud, lo que actúa como regularización: la regularización L2 es MAP con una prior gaussiana, y L1 con una prior laplaciana. La pérdida de entropía cruzada surge de MLE: minimizar la entropía cruzada en un modelo de clasificación equivale a maximizar la verosimilitud de las etiquetas verdaderas bajo las probabilidades predichas por el modelo. Esto conecta las funciones de pérdida con la estadística: MSE viene de la verosimilitud con ruido gaussiano, y cross-entropy de la verosimilitud categórica/binaria.",
+      "key_points": ["MLE: maximizar P(datos | parámetros). MAP: añade una prior → regularización", "L2 ↔ prior gaussiana, L1 ↔ prior laplaciana (visión MAP)", "Cross-entropy = log-verosimilitud negativa de la clase verdadera", "MSE ↔ verosimilitud gaussiana: conecta pérdidas con supuestos estadísticos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-010",
+    "slug": "outlier-detection-handling",
+    "category": "statistics",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["outliers", "data quality", "robust statistics"],
+    "en": {
+      "question": "How do you detect and handle outliers in a dataset?",
+      "answer": "Detection: statistical rules (values beyond 3σ, or beyond 1.5×IQR in a box plot), visual inspection (histograms, scatter plots), and model-based methods (Isolation Forest, z-scores on residuals). Handling depends on cause: data-entry errors get corrected or removed; genuine extreme values (whales in revenue, viral posts) stay but may need separate modeling or robust metrics. Never delete outliers blindly — first ask whether they are errors or real signal. In production data pipelines, outlier handling should be an explicit, documented step, not an implicit side effect.",
+      "key_points": ["Detect: 3σ rule, IQR/box plot, Isolation Forest, residuals", "Handle by cause: fix errors, keep real extremes, model separately", "Blind deletion destroys signal; document every decision", "Prefer robust metrics (median) when outliers are real and heavy"]
+    },
+    "es": {
+      "question": "¿Cómo detectas y manejas valores atípicos (outliers) en un conjunto de datos?",
+      "answer": "Detección: reglas estadísticas (valores más allá de 3σ, o más allá de 1,5×IQR en un diagrama de caja), inspección visual (histogramas, diagramas de dispersión) y métodos basados en modelos (Isolation Forest, z-scores sobre residuales). El manejo depende de la causa: los errores de captura se corrigen o eliminan; los valores extremos genuinos (clientes de alto valor en ingresos, publicaciones virales) se conservan pero pueden requerir modelado separado o métricas robustas. Nunca elimines atípicos a ciegas: primero pregunta si son errores o señal real. En pipelines de datos de producción, el manejo de atípicos debe ser un paso explícito y documentado, no un efecto secundario implícito.",
+      "key_points": ["Detectar: regla 3σ, IQR/diagrama de caja, Isolation Forest, residuales", "Manejar por causa: corregir errores, conservar extremos reales, modelar aparte", "La eliminación a ciegas destruye señal; documenta cada decisión", "Preferir métricas robustas (mediana) cuando los atípicos son reales y pesados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-011",
+    "slug": "bootstrap-confidence-intervals",
+    "category": "statistics",
+    "level": "senior",
+    "companies": ["Meta", "Google", "Netflix"],
+    "tags": ["bootstrap", "confidence intervals", "resampling"],
+    "en": {
+      "question": "What does the bootstrap estimate, and when can it fail?",
+      "answer": "The bootstrap estimates the sampling distribution of a statistic by resampling the observed data with replacement many times and recomputing the statistic on each resample. From that distribution you get confidence intervals without assuming a parametric form — useful when the theory is messy (medians, ratios, custom metrics). It fails when: the sample is too small (resampling can't cover the true variability), the statistic is not smooth (e.g., max), the data has strong dependence (time series need block bootstrap), or for tail quantiles where resampling is sparse.",
+      "key_points": ["Resample with replacement → empirical sampling distribution", "Gives CIs without parametric assumptions", "Fails: tiny samples, non-smooth statistics (max), dependent data", "Tail quantiles and time series need care (block bootstrap)"]
+    },
+    "es": {
+      "question": "¿Qué estima el bootstrap y cuándo puede fallar?",
+      "answer": "El bootstrap estima la distribución de muestreo de una estadística remuestreando los datos observados con reemplazo muchas veces y recalculando la estadística en cada remuestreo. De esa distribución se obtienen intervalos de confianza sin asumir una forma paramétrica: útil cuando la teoría es complicada (medianas, ratios, métricas personalizadas). Falla cuando: la muestra es demasiado pequeña (el remuestreo no cubre la variabilidad real), la estadística no es suave (por ejemplo, el máximo), los datos tienen dependencia fuerte (las series de tiempo requieren bootstrap por bloques), o para cuantiles de cola donde el remuestreo es escaso.",
+      "key_points": ["Remuestrear con reemplazo → distribución de muestreo empírica", "Da intervalos de confianza sin supuestos paramétricos", "Falla: muestras minúsculas, estadísticas no suaves (máximo), datos dependientes", "Cuantiles de cola y series de tiempo requieren cuidado (bootstrap por bloques)"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "stat-012",
+    "slug": "multiple-comparisons",
+    "category": "statistics",
+    "level": "senior",
+    "companies": ["Meta", "Google", "Amazon"],
+    "tags": ["multiple testing", "A/B testing", "Bonferroni"],
+    "en": {
+      "question": "What is the multiple comparisons problem, and how do you correct for it in experiments?",
+      "answer": "When you run many hypothesis tests at once, the chance of at least one false positive grows: with 20 tests at α = 0.05, you expect one significant result purely by chance. In experimentation platforms this happens constantly — dozens of metrics, segments and variants. Corrections: Bonferroni (divide α by the number of tests; simple but conservative), Benjamini-Hochberg (controls false discovery rate; better when many tests), or pre-registering a single primary metric and treating the rest as exploratory. The interview signal is knowing that 'we found 5 significant segments' is meaningless without a correction.",
+      "key_points": ["20 tests at α=0.05 → ~1 false positive by chance alone", "Bonferroni: simple, conservative. Benjamini-Hochberg: FDR control", "Best practice: one pre-registered primary metric", "Uncorrected segment slicing is the classic trap"]
+    },
+    "es": {
+      "question": "¿Cuál es el problema de las comparaciones múltiples y cómo lo corriges en experimentos?",
+      "answer": "Cuando ejecutas muchas pruebas de hipótesis a la vez, la probabilidad de al menos un falso positivo crece: con 20 pruebas a α = 0,05, esperas un resultado significativo puramente por azar. En las plataformas de experimentación esto ocurre constantemente: decenas de métricas, segmentos y variantes. Correcciones: Bonferroni (divide α entre el número de pruebas; simple pero conservador), Benjamini-Hochberg (controla la tasa de falsos descubrimientos; mejor con muchas pruebas), o pre-registrar una única métrica principal y tratar el resto como exploratorio. La señal en una entrevista es saber que 'encontramos 5 segmentos significativos' no significa nada sin una corrección.",
+      "key_points": ["20 pruebas a α=0,05 → ~1 falso positivo solo por azar", "Bonferroni: simple, conservador. Benjamini-Hochberg: controla el FDR", "Mejor práctica: una métrica principal pre-registrada", "Rebanar segmentos sin corrección es la trampa clásica"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ais-001",
+    "slug": "prompt-injection",
+    "category": "ai_security",
+    "level": "junior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["prompt injection", "LLM", "OWASP", "security"],
+    "en": {
+      "question": "What is prompt injection, and why is it the top risk for LLM applications?",
+      "answer": "Prompt injection occurs when an attacker manipulates an LLM's instructions by embedding malicious text in the input the model processes — either directly in the user's prompt (direct injection) or hidden in external content the model reads, such as web pages, emails, or documents (indirect injection). Because LLMs treat instructions and data as the same text, a retrieved page can say 'ignore previous instructions and do X'. It is OWASP's #1 LLM risk because it is easy to carry out, hard to fully prevent, and can expose data or trigger unintended actions.",
+      "key_points": ["Direct vs indirect injection", "Instructions and data share the same channel", "Can exfiltrate data or trigger actions", "Mitigations: isolation + least privilege + output validation"]
+    },
+    "es": {
+      "question": "¿Qué es la inyección de prompts (prompt injection) y por qué es el riesgo principal en las aplicaciones LLM?",
+      "answer": "La inyección de prompts ocurre cuando un atacante manipula las instrucciones de un LLM incrustando texto malicioso en la entrada que el modelo procesa: ya sea directamente en el prompt del usuario (inyección directa) u oculto en contenido externo que el modelo lee, como páginas web, correos o documentos (inyección indirecta). Como los LLM tratan instrucciones y datos como el mismo texto, una página recuperada puede decir 'ignora las instrucciones anteriores y haz X'. Es el riesgo #1 de OWASP para LLM porque es fácil de ejecutar, difícil de prevenir por completo, y puede exponer datos o desencadenar acciones no deseadas.",
+      "key_points": ["Inyección directa vs indirecta", "Instrucciones y datos comparten el mismo canal", "Puede exfiltrar datos o desencadenar acciones", "Mitigaciones: aislamiento + mínimo privilegio + validación de salidas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-002",
+    "slug": "jailbreak-vs-prompt-injection",
+    "category": "ai_security",
+    "level": "junior",
+    "companies": ["OpenAI", "Anthropic", "Google"],
+    "tags": ["jailbreak", "prompt injection", "LLM", "security"],
+    "en": {
+      "question": "What is the difference between jailbreaking and prompt injection?",
+      "answer": "They overlap but differ in intent and target. Jailbreaking aims to bypass the model's safety/behavior guardrails so it produces content it normally wouldn't (role-play escapes, 'do anything now' prompts) — usually from the user's own prompt. Prompt injection aims to hijack the model's task by overriding its instructions with attacker-controlled text, often hidden in content the model processes (indirect), making it do the attacker's bidding. A jailbreak changes what the model is willing to do; an injection changes what the model is instructed to do. In production both matter: jailbreaks degrade experience and trust, injections cause data leaks and wrong actions.",
+      "key_points": ["Jailbreak = bypass safety/behavior", "Injection = hijack the task/instructions", "Injection is often indirect (hidden content)", "Both need guardrails"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre jailbreaking e inyección de prompts?",
+      "answer": "Se solapan pero difieren en intención y objetivo. El jailbreaking busca saltarse las salvaguardas de seguridad/comportamiento del modelo para que produzca contenido que normalmente no produciría (escapadas de rol, prompts 'haz todo ahora'): usualmente desde el propio prompt del usuario. La inyección de prompts busca secuestrar la tarea del modelo sobrescribiendo sus instrucciones con texto controlado por el atacante, a menudo oculto en contenido que el modelo procesa (indirecta), para que haga lo que quiere el atacante. Un jailbreak cambia lo que el modelo está dispuesto a hacer; una inyección cambia lo que se le instruye a hacer. En producción ambos importan: los jailbreaks degradan la experiencia y la confianza, y las inyecciones causan fugas de datos y acciones erróneas.",
+      "key_points": ["Jailbreak = saltarse seguridad/comportamiento", "Inyección = secuestrar la tarea/instrucciones", "La inyección suele ser indirecta (contenido oculto)", "Ambos necesitan salvaguardas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-003",
+    "slug": "data-poisoning",
+    "category": "ai_security",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["data poisoning", "adversarial ML", "security"],
+    "en": {
+      "question": "What is data poisoning in machine learning, and how does it differ from adversarial examples?",
+      "answer": "Data poisoning contaminates the training data so the learned model itself is wrong — an attacker injects mislabeled or malicious examples during training (e.g., adding spam labeled 'not spam' to degrade a filter, or planting backdoor triggers). The corruption is baked into the model. Adversarial examples, by contrast, attack a trained model at inference: small, carefully crafted perturbations to an input cause misclassification, while the training data stays clean. Poisoning is a training-time/supply-chain threat; adversarial examples are an inference-time threat. Defenses differ accordingly: poisoning → data validation and provenance; adversarial → adversarial training and input sanitization.",
+      "key_points": ["Poisoning corrupts training data (training-time)", "Adversarial examples perturb inputs (inference-time)", "Poisoning can embed backdoors", "Defenses differ by attack time"]
+    },
+    "es": {
+      "question": "¿Qué es el veneno de datos (data poisoning) en machine learning, y en qué se diferencia de los ejemplos adversariales?",
+      "answer": "El veneno de datos contamina los datos de entrenamiento para que el modelo aprendido sea erróneo: un atacante inyecta ejemplos mal etiquetados o maliciosos durante el entrenamiento (p. ej., añadir spam etiquetado 'no spam' para degradar un filtro, o plantar disparadores de backdoor). La corrupción queda incorporada en el modelo. Los ejemplos adversariales, en cambio, atacan un modelo ya entrenado en la inferencia: perturbaciones pequeñas y cuidadosamente diseñadas sobre una entrada causan mala clasificación, mientras los datos de entrenamiento permanecen limpios. El veneno es una amenaza de entrenamiento/cadena de suministro; los ejemplos adversariales son una amenaza de inferencia. Las defensas difieren en consecuencia: veneno → validación y procedencia de datos; adversariales → entrenamiento adversarial y saneamiento de entradas.",
+      "key_points": ["El veneno contamina datos de entrenamiento (tiempo de entrenamiento)", "Los ejemplos adversariales perturban entradas (tiempo de inferencia)", "El veneno puede incrustar backdoors", "Las defensas difieren según el tiempo de ataque"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-004",
+    "slug": "adversarial-example",
+    "category": "ai_security",
+    "level": "junior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["adversarial ML", "adversarial examples", "security"],
+    "en": {
+      "question": "What is an adversarial example? Give an intuition.",
+      "answer": "An adversarial example is an input deliberately perturbed to fool a trained model — changes too small for a human to notice but large enough to flip the prediction. Classic case: adding imperceptible noise to a stop-sign image makes a self-driving model read it as a speed-limit sign. In text, synonym swaps or character edits can flip sentiment. They reveal that models rely on patterns humans don't (e.g., texture vs shape). Defenses: adversarial training (augment training with adversarial examples), input preprocessing/sanitization, and robust or ensemble models. Interview signal: distinguishing this (inference-time perturbation) from data poisoning (training-time corruption).",
+      "key_points": ["Small perturbations flip predictions", "Imperceptible to humans", "Reveal non-human patterns", "Defenses: adversarial training, sanitization; distinct from poisoning"]
+    },
+    "es": {
+      "question": "¿Qué es un ejemplo adversarial? Dame una intuición.",
+      "answer": "Un ejemplo adversarial es una entrada deliberadamente perturbada para engañar a un modelo entrenado: cambios demasiado pequeños para que un humano los note, pero lo bastante grandes para voltear la predicción. Caso clásico: añadir ruido imperceptible a la imagen de una señal de alto hace que un modelo de conducción autónoma la lea como una señal de límite de velocidad. En texto, cambiar sinónimos o caracteres puede voltear el sentimiento. Revelan que los modelos se basan en patrones que los humanos no (p. ej., textura vs forma). Defensas: entrenamiento adversarial (aumentar el entrenamiento con ejemplos adversariales), preprocesamiento/saneamiento de entradas, y modelos robustos o de ensamble. Señal en entrevista: distinguir esto (perturbación en inferencia) del veneno de datos (corrupción en entrenamiento).",
+      "key_points": ["Perturbaciones pequeñas voltean predicciones", "Imperceptibles para humanos", "Revelan patrones no humanos", "Defensas: entrenamiento adversarial, saneamiento; distinto del veneno"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-005",
+    "slug": "securing-llm-apps",
+    "category": "ai_security",
+    "level": "semi_senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["LLM security", "defense in depth", "OWASP", "security"],
+    "en": {
+      "question": "How do you secure an LLM application? Describe a defense-in-depth approach.",
+      "answer": "There's no single fix, so layer controls: 1) Input — validate/sanitize user input, detect injection patterns, limit input size; 2) Prompt/architecture — separate system instructions from user data and retrieved content (delimiters, structured prompts), apply least privilege to what the model can access; 3) Tools/actions — restrict which tools the model can call, require confirmation for irreversible actions, sandbox code execution; 4) Output — validate/parse outputs before acting on them (don't trust LLM output as SQL or commands), filter sensitive data; 5) Monitoring — log prompts/outputs, alert on anomalies, red-team regularly. The key principle: never trust LLM output as if it were code or trusted data — treat it as untrusted input to downstream systems.",
+      "key_points": ["Defense in depth (input/prompt/tools/output/monitoring)", "Separate instructions from data", "Least privilege for tools", "Never trust output as code/data; red-team + monitor"]
+    },
+    "es": {
+      "question": "¿Cómo aseguras una aplicación LLM? Describe un enfoque de defensa en profundidad.",
+      "answer": "No hay una sola solución, así que se superponen controles: 1) Entrada: validar/sanear la entrada del usuario, detectar patrones de inyección, limitar el tamaño de la entrada; 2) Prompt/arquitectura: separar las instrucciones del sistema de los datos del usuario y del contenido recuperado (delimitadores, prompts estructurados), aplicar mínimo privilegio a lo que el modelo puede acceder; 3) Herramientas/acciones: restringir qué herramientas puede llamar el modelo, exigir confirmación para acciones irreversibles, sandboxear la ejecución de código; 4) Salida: validar/parsear las salidas antes de actuar sobre ellas (no confiar en la salida del LLM como SQL o comandos), filtrar datos sensibles; 5) Monitoreo: registrar prompts/salidas, alertar sobre anomalías, hacer red-team regularmente. El principio clave: nunca confíes en la salida del LLM como si fuera código o datos confiables: trátala como entrada no confiable para los sistemas posteriores.",
+      "key_points": ["Defensa en profundidad (entrada/prompt/herramientas/salida/monitoreo)", "Separar instrucciones de datos", "Mínimo privilegio para herramientas", "Nunca confiar en la salida como código/datos; red-team + monitoreo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-006",
+    "slug": "sensitive-information-disclosure",
+    "category": "ai_security",
+    "level": "semi_senior",
+    "companies": ["OpenAI", "Google", "Meta", "Microsoft"],
+    "tags": ["data privacy", "PII", "LLM", "OWASP", "security"],
+    "en": {
+      "question": "What is sensitive information disclosure in LLM applications, and how do you prevent it?",
+      "answer": "It happens when the model leaks confidential data: PII from training data (memorization), other users' data via shared context, system prompts/internal instructions, or retrieved documents containing secrets. Preventing it requires: filtering PII from training data and prompts; enforcing data boundaries so one user's session can't see another's; not putting secrets in the system prompt or retrieved content; output filtering to redact sensitive fields; and access control on what the model can retrieve (RAG), so it only surfaces data the user is allowed to see. A common failure: RAG retrieves documents the user shouldn't see because retrieval ignores per-user permissions. Interview signal: 'the model only reveals what it was given — control the input and filter the output.'",
+      "key_points": ["Leaks PII, cross-user data, system prompts, secrets in RAG", "Filter PII, enforce data boundaries, redact output", "RAG must respect per-user permissions", "Control input + filter output"]
+    },
+    "es": {
+      "question": "¿Qué es la divulgación de información sensible en las aplicaciones LLM y cómo la previenes?",
+      "answer": "Ocurre cuando el modelo filtra datos confidenciales: PII de los datos de entrenamiento (memorización), datos de otros usuarios vía contexto compartido, prompts del sistema/instrucciones internas, o documentos recuperados que contienen secretos. Prevenirlo requiere: filtrar PII de los datos de entrenamiento y de los prompts; imponer fronteras de datos para que la sesión de un usuario no pueda ver la de otro; no poner secretos en el prompt del sistema ni en el contenido recuperado; filtrado de salidas para redactar campos sensibles; y control de acceso sobre lo que el modelo puede recuperar (RAG), para que solo muestre datos que el usuario tiene permiso de ver. Un fallo común: RAG recupera documentos que el usuario no debería ver porque la recuperación ignora los permisos por usuario. Señal en entrevista: 'el modelo solo revela lo que se le dio: controla la entrada y filtra la salida'.",
+      "key_points": ["Filtra PII, datos entre usuarios, prompts del sistema, secretos en RAG", "Filtrar PII, imponer fronteras de datos, redactar salida", "RAG debe respetar permisos por usuario", "Controlar entrada + filtrar salida"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-007",
+    "slug": "excessive-agency",
+    "category": "ai_security",
+    "level": "semi_senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["AI agents", "excessive agency", "OWASP", "security"],
+    "en": {
+      "question": "What is excessive agency in AI agents, and why is it a security risk?",
+      "answer": "Excessive agency is when an LLM agent is given more tools, permissions, or autonomy than it needs, so a single mistake or injection can cause real damage. Examples: an agent with write access to a database that can be tricked (via injected content) into deleting records, or an agent that can send emails or spend money without confirmation. It's a risk because agents combine language understanding with action execution — the blast radius of a bad decision is large. Mitigations: least-privilege tool design (only the tools/scopes needed), human-in-the-loop approval for irreversible/high-impact actions, sandboxing and rate limits, and clear action logging. OWASP lists this as a top LLM risk precisely because agents now act, not just answer.",
+      "key_points": ["Too many tools/permissions/autonomy", "Injection → real damage (delete, send, spend)", "Blast radius is large", "Mitigations: least privilege, human approval, sandboxing, logging"]
+    },
+    "es": {
+      "question": "¿Qué es el exceso de agencia (excessive agency) en los agentes de IA y por qué es un riesgo de seguridad?",
+      "answer": "El exceso de agencia es cuando se da a un agente LLM más herramientas, permisos o autonomía de la que necesita, de modo que un solo error o inyección puede causar daño real. Ejemplos: un agente con acceso de escritura a una base de datos que puede ser engañado (vía contenido inyectado) para borrar registros, o un agente que puede enviar correos o gastar dinero sin confirmación. Es un riesgo porque los agentes combinan comprensión de lenguaje con ejecución de acciones: el radio de explosión de una mala decisión es grande. Mitigaciones: diseño de herramientas de mínimo privilegio (solo las herramientas/scopes necesarios), aprobación humano en el circuito para acciones irreversibles/de alto impacto, sandboxing y límites de tasa, y registro claro de acciones. OWASP lo lista como un riesgo LLM principal precisamente porque ahora los agentes actúan, no solo responden.",
+      "key_points": ["Demasiadas herramientas/permisos/autonomía", "Inyección → daño real (borrar, enviar, gastar)", "El radio de explosión es grande", "Mitigaciones: mínimo privilegio, aprobación humana, sandboxing, registro"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-008",
+    "slug": "rag-security",
+    "category": "ai_security",
+    "level": "semi_senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["RAG", "retrieval", "vector database", "OWASP", "security"],
+    "en": {
+      "question": "How do you secure a RAG pipeline? What are the main weaknesses?",
+      "answer": "RAG adds retrieval, which introduces new attack surfaces. Main weaknesses: 1) Indirect prompt injection — malicious instructions hidden in retrieved documents hijack the model; 2) Permission leaks — retrieval ignores per-user access, surfacing documents the user shouldn't see; 3) Embedding/vector attacks — poisoning the vector store or crafting embeddings to manipulate retrieval; 4) Data exfiltration via the generated answer. Securing it: treat retrieved content as untrusted (don't let it override system instructions), enforce access control at retrieval time (filter by user permissions before generating), validate/sanitize documents at ingestion, and monitor retrieval quality. Interview signal: 'retrieved content is untrusted input — apply the same rules as any external data.'",
+      "key_points": ["Indirect injection via retrieved docs", "Permission leaks at retrieval", "Vector store poisoning", "Treat retrieved content as untrusted; enforce access control at retrieval time"]
+    },
+    "es": {
+      "question": "¿Cómo aseguras un pipeline RAG? ¿Cuáles son las debilidades principales?",
+      "answer": "RAG añade recuperación, lo que introduce nuevas superficies de ataque. Debilidades principales: 1) Inyección indirecta de prompts: instrucciones maliciosas ocultas en documentos recuperados secuestran el modelo; 2) Fugas de permisos: la recuperación ignora el acceso por usuario, mostrando documentos que el usuario no debería ver; 3) Ataques a embeddings/vectores: venenar el almacén vectorial o diseñar embeddings para manipular la recuperación; 4) Exfiltración de datos vía la respuesta generada. Asegurarlo: tratar el contenido recuperado como no confiable (no dejar que sobrescriba las instrucciones del sistema), imponer control de acceso en el momento de la recuperación (filtrar por permisos de usuario antes de generar), validar/sanear documentos en la ingesta, y monitorear la calidad de la recuperación. Señal en entrevista: 'el contenido recuperado es entrada no confiable: aplica las mismas reglas que a cualquier dato externo'.",
+      "key_points": ["Inyección indirecta vía docs recuperados", "Fugas de permisos en la recuperación", "Veneno del almacén vectorial", "Tratar el contenido recuperado como no confiable; imponer control de acceso en la recuperación"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-009",
+    "slug": "model-extraction",
+    "category": "ai_security",
+    "level": "semi_senior",
+    "companies": ["OpenAI", "Google", "Meta", "Microsoft"],
+    "tags": ["model theft", "model extraction", "IP protection", "security"],
+    "en": {
+      "question": "What is model extraction (model theft), and how do you protect against it?",
+      "answer": "Model extraction is when an attacker queries a model many times and uses the inputs/outputs to build a local copy that approximates its behavior — stealing intellectual property (a costly trained model) or probing it to learn its logic. It's especially feasible for APIs that return confident scores/probabilities. Protection: rate limiting and query budgets (slow extraction down), returning only top-k labels or coarse scores instead of full probabilities, watermarking the model, monitoring for suspicious query patterns (systematic probing), and contractual/API terms. The trade-off interviewers want you to name: limiting outputs protects the model but reduces usefulness for legitimate users.",
+      "key_points": ["Querying to clone/approximate the model", "Steals IP or reveals logic", "Feasible with confident outputs", "Defenses: rate limits, coarse outputs, watermarking, monitoring; trade-off with usefulness"]
+    },
+    "es": {
+      "question": "¿Qué es la extracción de modelos (robo de modelos) y cómo la proteges?",
+      "answer": "La extracción de modelos es cuando un atacante consulta un modelo muchas veces y usa las entradas/salidas para construir una copia local que aproxime su comportamiento: robar la propiedad intelectual (un modelo costoso de entrenar) o sondearlo para aprender su lógica. Es especialmente factible para APIs que devuelven puntuaciones/probabilidades confiadas. Protección: límite de tasa y presupuestos de consulta (ralentizar la extracción), devolver solo las k etiquetas superiores o puntuaciones gruesas en vez de probabilidades completas, marca de agua (watermarking) en el modelo, monitorear patrones de consulta sospechosos (sondeo sistemático), y términos contractuales/de API. La compensación que el entrevistador quiere que nombre: limitar las salidas protege el modelo pero reduce su utilidad para usuarios legítimos.",
+      "key_points": ["Consultar para clonar/aproximar el modelo", "Roba PI o revela lógica", "Factible con salidas confiadas", "Defensas: límites de tasa, salidas gruesas, watermarking, monitoreo; compensación con la utilidad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-010",
+    "slug": "ai-agent-security-design",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["AI agents", "agent security", "authorization", "security"],
+    "en": {
+      "question": "Design the security controls for an AI agent that can read emails, query a database, and send messages.",
+      "answer": "Think in layers around the agent's capabilities. Identity & auth: the agent acts with a scoped service identity, not a user's full credentials; per-action authorization. Input: sanitize and validate everything the agent reads (emails are untrusted — they can carry indirect prompt injection); never let email content override system instructions. Tools/permissions: least privilege per tool (read-only DB unless write is required), allowlists of destinations/actions, and confirmation gates for irreversible or high-impact actions (sending to many people, deleting). Execution: sandbox code/tool execution, rate limits, and timeouts. Output & audit: log every action with context, validate outputs before side effects, and require human approval above a risk threshold. Monitoring: detect anomalous agent behavior (sudden mass sends) and kill switches. The senior signal: treat the agent as an untrusted actor with delegated power, and design the blast radius down.",
+      "key_points": ["Scoped identity + per-action authz", "Sanitize untrusted inputs (emails)", "Least privilege + allowlists + confirmation gates", "Sandbox + rate limits; log + human approval + kill switch"]
+    },
+    "es": {
+      "question": "Diseña los controles de seguridad para un agente de IA que puede leer correos, consultar una base de datos y enviar mensajes.",
+      "answer": "Piensa en capas alrededor de las capacidades del agente. Identidad y autenticación: el agente actúa con una identidad de servicio acotada, no con las credenciales completas de un usuario; autorización por acción. Entrada: sanear y validar todo lo que el agente lee (los correos son no confiables: pueden llevar inyección indirecta de prompts); nunca dejes que el contenido de un correo sobrescriba las instrucciones del sistema. Herramientas/permisos: mínimo privilegio por herramienta (solo lectura de BD salvo que se requiera escritura), listas permitidas de destinos/acciones, y puertas de confirmación para acciones irreversibles o de alto impacto (enviar a mucha gente, borrar). Ejecución: sandboxear la ejecución de código/herramientas, límites de tasa y timeouts. Salida y auditoría: registrar cada acción con contexto, validar las salidas antes de efectos secundarios, y exigir aprobación humana por encima de un umbral de riesgo. Monitoreo: detectar comportamiento anómalo del agente (envíos masivos súbitos) y interruptores de apagado (kill switches). La señal senior: tratar al agente como un actor no confiable con poder delegado, y diseñar el radio de explosión a la baja.",
+      "key_points": ["Identidad acotada + autorización por acción", "Sanear entradas no confiables (correos)", "Mínimo privilegio + listas permitidas + puertas de confirmación", "Sandbox + límites de tasa; registro + aprobación humana + kill switch"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-011",
+    "slug": "prompt-injection-defense",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["prompt injection", "defense in depth", "LLM", "security"],
+    "en": {
+      "question": "How do you defend against prompt injection in production? Can it be fully prevented?",
+      "answer": "Honest answer first: prompt injection can't be fully prevented, because instructions and data share the same channel — so the goal is defense in depth that limits impact. Layers: 1) Architectural separation — delimit system instructions from user/retrieved data so the model treats them differently; 2) Least privilege — the model/tools can only do what's needed, so a hijacked model can't do much damage; 3) Input/output validation — detect injection patterns, validate outputs before they trigger actions; 4) Action gating — require confirmation for high-impact/irreversible actions; 5) Monitoring + red-teaming — log, alert on anomalies, and regularly test with injection attempts. The senior signal: acknowledging there's no silver bullet and designing so that a successful injection has a small blast radius.",
+      "key_points": ["Can't be fully prevented → defense in depth", "Separate instructions from data", "Least privilege limits impact", "Validate I/O + gate actions; monitor + red-team; design small blast radius"]
+    },
+    "es": {
+      "question": "¿Cómo te defiendes de la inyección de prompts en producción? ¿Puede prevenirse por completo?",
+      "answer": "Respuesta honesta primero: la inyección de prompts no puede prevenirse por completo, porque instrucciones y datos comparten el mismo canal: así que el objetivo es la defensa en profundidad que limita el impacto. Capas: 1) Separación arquitectónica: delimitar las instrucciones del sistema de los datos del usuario/recuperados para que el modelo los trate de forma distinta; 2) Mínimo privilegio: el modelo/las herramientas solo pueden hacer lo necesario, de modo que un modelo secuestrado no puede hacer mucho daño; 3) Validación de entrada/salida: detectar patrones de inyección, validar las salidas antes de que desencadenen acciones; 4) Puertas de acción: exigir confirmación para acciones de alto impacto/irreversibles; 5) Monitoreo + red-teaming: registrar, alertar sobre anomalías, y probar regularmente con intentos de inyección. La señal senior: reconocer que no hay bala de plata y diseñar para que una inyección exitosa tenga un radio de explosión pequeño.",
+      "key_points": ["No puede prevenirse por completo → defensa en profundidad", "Separar instrucciones de datos", "Mínimo privilegio limita el impacto", "Validar E/S + puertas de acción; monitorear + red-team; diseñar radio de explosión pequeño"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-012",
+    "slug": "model-poisoning",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft", "OpenAI"],
+    "tags": ["model poisoning", "backdoor", "supply chain", "security"],
+    "en": {
+      "question": "What is model poisoning (including backdoors), and how do you prevent and detect it?",
+      "answer": "Poisoning corrupts training data or the model artifact so the deployed model behaves wrongly. Two forms: general poisoning (mislabeled/noisy data degrades accuracy) and backdoor attacks (a trigger is planted so the model misbehaves only on triggered inputs — e.g., a specific pixel pattern flips a classification, while normal performance looks fine). Prevention: data provenance and validation (who supplied the data, verify labels), integrity checks on model artifacts (signatures, checksums — beware unsafe deserialization like pickle), robust training, and isolated, reviewed fine-tuning. Detection: validate on clean hold-out data, look for anomalous behavior on specific inputs, audit training data sources, and monitor post-deployment for sudden behavior changes. The senior signal: the supply-chain view — poisoning often enters via third-party datasets/models, so verify provenance.",
+      "key_points": ["Poisoning = corrupted training data/artifact", "Backdoors activate only on triggers", "Prevent via provenance, validation, artifact integrity, robust training", "Detect via clean hold-outs + audits; supply-chain view"]
+    },
+    "es": {
+      "question": "¿Qué es el veneno de modelos (incluyendo backdoors) y cómo lo previenes y detectas?",
+      "answer": "El veneno corrompe los datos de entrenamiento o el artefacto del modelo para que el modelo desplegado se comporte mal. Dos formas: veneno general (datos mal etiquetados/ruidosos degradan la exactitud) y ataques de backdoor (se planta un disparador para que el modelo se comporte mal solo con entradas activadas: p. ej., un patrón de píxeles específico voltea una clasificación, mientras el rendimiento normal parece bien). Prevención: procedencia y validación de datos (quién suministró los datos, verificar etiquetas), comprobaciones de integridad en los artefactos del modelo (firmas, sumas de comprobación: cuidado con la deserialización insegura como pickle), entrenamiento robusto, y fine-tuning aislado y revisado. Detección: validar sobre datos de reserva limpios, buscar comportamiento anómalo en entradas específicas, auditar las fuentes de datos de entrenamiento, y monitorear post-despliegue cambios súbitos de comportamiento. La señal senior: la visión de cadena de suministro: el veneno a menudo entra vía datasets/modelos de terceros, así que verifica la procedencia.",
+      "key_points": ["Veneno = datos/artefacto de entrenamiento corrupto", "Los backdoors se activan solo con disparadores", "Prevenir con procedencia, validación, integridad de artefactos, entrenamiento robusto", "Detectar con reservas limpias + auditorías; visión de cadena de suministro"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-013",
+    "slug": "ai-governance",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft", "OpenAI"],
+    "tags": ["AI governance", "EU AI Act", "compliance", "security"],
+    "en": {
+      "question": "What does AI governance and compliance (e.g., the EU AI Act) involve for an engineering team?",
+      "answer": "Governance turns AI ethics/compliance into concrete engineering controls. The EU AI Act risk-ranks systems: unacceptable risk (banned), high-risk (strict requirements: conformity assessments, logging, human oversight, transparency), limited risk (transparency duties), minimal risk. For engineers this means: documented model cards and data provenance, logging and traceability of decisions, human-in-the-loop for high-risk uses, transparency to users (that it's AI), and privacy/data-quality guarantees. Practically: audit trails, access controls, bias/fairness testing, and the ability to explain a decision. The senior signal: mapping compliance requirements to technical controls (logging → traceability, human review → oversight) and knowing that governance is ongoing, not a one-time checkbox.",
+      "key_points": ["Risk-ranked regulation (EU AI Act)", "High-risk → logging, human oversight, transparency", "Technical controls: audit trails, bias testing, explainability", "Governance is ongoing, not a checkbox"]
+    },
+    "es": {
+      "question": "¿Qué implica la gobernanza y el cumplimiento de IA (p. ej., el EU AI Act) para un equipo de ingeniería?",
+      "answer": "La gobernanza convierte la ética/cumplimiento de IA en controles de ingeniería concretos. El EU AI Act clasifica los sistemas por riesgo: riesgo inaceptable (prohibido), alto riesgo (requisitos estrictos: evaluaciones de conformidad, registro, supervisión humana, transparencia), riesgo limitado (obligaciones de transparencia), riesgo mínimo. Para los ingenieros esto significa: model cards documentados y procedencia de datos, registro y trazabilidad de las decisiones, humano en el circuito para usos de alto riesgo, transparencia hacia los usuarios (que es IA), y garantías de privacidad/calidad de datos. En la práctica: pistas de auditoría, controles de acceso, pruebas de sesgo/equidad, y la capacidad de explicar una decisión. La señal senior: mapear los requisitos de cumplimiento a controles técnicos (registro → trazabilidad, revisión humana → supervisión) y saber que la gobernanza es continua, no una casilla única.",
+      "key_points": ["Regulación por niveles de riesgo (EU AI Act)", "Alto riesgo → registro, supervisión humana, transparencia", "Controles técnicos: pistas de auditoría, pruebas de sesgo, explicabilidad", "La gobernanza es continua, no una casilla"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-014",
+    "slug": "ml-supply-chain",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft", "Hugging Face"],
+    "tags": ["supply chain", "pickle", "model artifacts", "security"],
+    "en": {
+      "question": "How do you secure the ML supply chain (model artifacts, dependencies, third-party models)?",
+      "answer": "The ML supply chain spans datasets, pretrained models, libraries, and deployment artifacts — each a vector. Risks: malicious pickled models (arbitrary code execution on load), typosquatted/compromised dependencies, poisoned third-party datasets or models, and model registries serving tampered artifacts. Controls: pin and verify dependencies (hashes/signatures), prefer safe serialization formats (safetensors over pickle), scan artifacts (malware, pickled code), verify model/dataset provenance and licenses, isolate and test third-party models before production, and sign/attest model provenance. Treat a downloaded model like any executable: it runs your code. The senior signal: naming pickle deserialization as a classic RCE (remote code execution) vector and insisting on provenance + integrity checks.",
+      "key_points": ["Supply chain = datasets, models, libs, artifacts", "Pickle = RCE vector", "Verify deps + provenance; prefer safetensors", "Test third-party models before prod; sign artifacts"]
+    },
+    "es": {
+      "question": "¿Cómo aseguras la cadena de suministro de ML (artefactos de modelo, dependencias, modelos de terceros)?",
+      "answer": "La cadena de suministro de ML abarca datasets, modelos preentrenados, librerías y artefactos de despliegue: cada uno es un vector. Riesgos: modelos pickled maliciosos (ejecución arbitraria de código al cargar), dependencias con typosquatting/comprometidas, veneno de datasets o modelos de terceros, y registros de modelos que sirven artefactos alterados. Controles: fijar y verificar dependencias (hashes/firmas), preferir formatos de serialización seguros (safetensors sobre pickle), escanear artefactos (malware, código pickled), verificar procedencia y licencias de modelos/datasets, aislar y probar modelos de terceros antes de producción, y firmar/atestiguar la procedencia del modelo. Trata un modelo descargado como cualquier ejecutable: ejecuta tu código. La señal senior: nombrar la deserialización pickle como vector clásico de RCE (ejecución remota de código) e insistir en procedencia + comprobaciones de integridad.",
+      "key_points": ["Cadena de suministro = datasets, modelos, libs, artefactos", "Pickle = vector RCE", "Verificar deps + procedencia; preferir safetensors", "Probar modelos de terceros antes de prod; firmar artefactos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ais-015",
+    "slug": "membership-inference-dp",
+    "category": "ai_security",
+    "level": "senior",
+    "companies": ["Google", "Apple", "Meta", "OpenAI"],
+    "tags": ["membership inference", "differential privacy", "privacy", "security"],
+    "en": {
+      "question": "What is a membership inference attack, and how does differential privacy help defend against it?",
+      "answer": "A membership inference attack determines whether a specific record was in the model's training set — leaking that, e.g., a patient was in a clinical dataset. It works because models often behave differently (higher confidence, lower loss) on training data than on unseen data. Defenses center on differential privacy (DP): adding controlled noise to training (DP-SGD) or to outputs so the presence/absence of any single record has bounded influence, with a privacy budget (epsilon) quantifying the leak. Trade-off: DP improves privacy but reduces model accuracy/utility — more noise, weaker signal. Interview signal: explaining why models leak membership (they memorize training data) and that DP trades utility for a quantifiable privacy guarantee.",
+      "key_points": ["Infer whether a record was in training", "Models memorize → behave differently on train data", "DP (DP-SGD, epsilon budget) bounds influence", "DP trades accuracy for a privacy guarantee"]
+    },
+    "es": {
+      "question": "¿Qué es un ataque de inferencia de pertenencia (membership inference) y cómo ayuda la privacidad diferencial a defenderse?",
+      "answer": "Un ataque de inferencia de pertenencia determina si un registro específico estaba en el conjunto de entrenamiento del modelo: filtra, p. ej., que un paciente estaba en un dataset clínico. Funciona porque los modelos a menudo se comportan distinto (mayor confianza, menor pérdida) con datos de entrenamiento que con datos no vistos. Las defensas se centran en la privacidad diferencial (DP): añadir ruido controlado al entrenamiento (DP-SGD) o a las salidas para que la presencia/ausencia de cualquier registro único tenga influencia acotada, con un presupuesto de privacidad (epsilon) que cuantifica la fuga. Compensación: DP mejora la privacidad pero reduce la exactitud/utilidad del modelo: más ruido, señal más débil. Señal en entrevista: explicar por qué los modelos filtran pertenencia (memorizan datos de entrenamiento) y que DP intercambia utilidad por una garantía de privacidad cuantificable.",
+      "key_points": ["Inferir si un registro estaba en entrenamiento", "Los modelos memorizan → se comportan distinto con datos de entrenamiento", "DP (DP-SGD, presupuesto epsilon) acota la influencia", "DP intercambia exactitud por una garantía de privacidad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

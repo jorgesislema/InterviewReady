@@ -1,0 +1,202 @@
+[
+  {
+    "id": "pm-001",
+    "slug": "what-is-mvp",
+    "category": "product_management",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["MVP", "product fundamentals"],
+    "en": {
+      "question": "What is an MVP, and what is a common mistake teams make with it?",
+      "answer": "An MVP (minimum viable product) is the smallest version of a product that delivers value to real users and generates learning about whether the idea works — it's a hypothesis test, not a reduced-feature version of the final product. The common mistake is building a minimal product nobody wants: shipping fast with no validation of the problem, or equating 'minimum' with 'cheap to build' instead of 'cheap to learn'. A good MVP defines the riskiest assumption, the smallest thing that tests it, and the metric that will confirm or kill the hypothesis. Interviewers listen for: what are you learning, and what decision does the result drive?",
+      "key_points": ["MVP = hypothesis test, not a shrunken product", "Mistake: shipping without validating the problem", "Define the riskiest assumption + the metric that decides", "Always state what you're learning and what decision it drives"]
+    },
+    "es": {
+      "question": "¿Qué es un MVP y cuál es el error común que cometen los equipos con él?",
+      "answer": "Un MVP (producto mínimo viable) es la versión más pequeña de un producto que entrega valor a usuarios reales y genera aprendizaje sobre si la idea funciona: es una prueba de hipótesis, no una versión con menos funciones del producto final. El error común es construir un producto mínimo que nadie quiere: lanzar rápido sin validar el problema, o equiparar 'mínimo' con 'barato de construir' en vez de 'barato de aprender'. Un buen MVP define la suposición más arriesgada, lo más pequeño que la prueba, y la métrica que confirmará o matará la hipótesis. Los entrevistadores escuchan: ¿qué están aprendiendo, y qué decisión guía el resultado?",
+      "key_points": ["MVP = prueba de hipótesis, no producto encogido", "Error: lanzar sin validar el problema", "Definir la suposición más arriesgada + la métrica que decide", "Siempre declarar qué se aprende y qué decisión guía"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-002",
+    "slug": "feature-prioritization",
+    "category": "product_management",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["prioritization", "frameworks", "product sense"],
+    "en": {
+      "question": "How do you prioritize features when everything seems equally important?",
+      "answer": "Use a framework, but explain your reasoning rather than reciting it. Common frameworks: RICE (reach, impact, confidence, effort) for quantifiable comparisons; value vs effort/complexity quadrants for quick triage; and opportunity scoring for user-centric products. The senior move is grounding priorities in a goal: if the company goal is retention, features that improve retention rank higher regardless of framework score. Also weight by risk: cheap experiments first, expensive bets later; and say what you're NOT doing — prioritization is mostly saying no. Interview signal: candidates who ask 'what's the goal?' before reaching for a framework.",
+      "key_points": ["Use a framework (RICE, value/effort) but ground it in goals", "Prioritize toward the company objective (retention, growth)", "Cheap experiments before expensive bets", "Prioritization = saying no; state what you're cutting"]
+    },
+    "es": {
+      "question": "¿Cómo priorizas funciones cuando todo parece igualmente importante?",
+      "answer": "Usar un framework, pero explicar el razonamiento en vez de recitarlo. Frameworks comunes: RICE (alcance, impacto, confianza, esfuerzo) para comparaciones cuantificables; cuadrantes de valor vs esfuerzo/complexidad para triaje rápido; y opportunity scoring para productos centrados en el usuario. El movimiento senior es fundamentar las prioridades en un objetivo: si el objetivo de la empresa es la retención, las funciones que mejoran la retención ranquean más alto sin importar la puntuación del framework. También se pondera por riesgo: experimentos baratos primero, apuestas caras después; y se dice qué NO se hace: priorizar es sobre todo decir que no. Señal en entrevista: candidatos que preguntan '¿cuál es el objetivo?' antes de agarrar un framework.",
+      "key_points": ["Usar un framework (RICE, valor/esfuerzo) pero fundamentarlo en objetivos", "Priorizar hacia el objetivo de la empresa (retención, crecimiento)", "Experimentos baratos antes que apuestas caras", "Priorizar = decir que no; declarar qué se corta"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-003",
+    "slug": "define-success-metrics",
+    "category": "product_management",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Meta"],
+    "tags": ["metrics", "KPIs", "product sense"],
+    "en": {
+      "question": "You're launching a new feature. How do you define its success metrics?",
+      "answer": "Three layers: the primary metric that answers 'did the feature achieve its purpose?' (tied to the user problem it solves — e.g., task completion rate, not clicks); guardrail metrics that catch harm elsewhere (latency, churn, support tickets — the feature must not make something else worse); and adoption/engagement metrics that describe usage but don't decide success alone. Define them before launch with baselines and targets, decide in advance what result means ship-more, iterate, or kill. The Amazon-style follow-up: 'how would you know the feature failed?' — having kill criteria planned shows maturity. Vanity metrics (total signups) without baselines are the trap interviewers watch for.",
+      "key_points": ["Primary metric tied to the user problem solved", "Guardrails catch harm elsewhere (latency, churn)", "Baselines + targets set before launch; kill criteria planned", "No vanity metrics; state what result means ship/iterate/kill"]
+    },
+    "es": {
+      "question": "Vas a lanzar una función nueva. ¿Cómo defines sus métricas de éxito?",
+      "answer": "Tres capas: la métrica principal que responde '¿logró la función su propósito?' (vinculada al problema de usuario que resuelve: tasa de finalización de tareas, no clics); métricas de vigilancia (guardrails) que detectan daño en otro lugar (latencia, churn, tickets de soporte: la función no debe empeorar algo más); y métricas de adopción/uso que describen el uso pero no deciden el éxito solas. Se definen antes del lanzamiento con líneas base y objetivos, y se decide de antemano qué resultado significa lanzar más, iterar o matar. El seguimiento estilo Amazon: '¿cómo sabrías que la función falló?' — tener criterios de muerte planificados muestra madurez. Las métricas de vanidad (registros totales) sin líneas base son la trampa que vigilan los entrevistadores.",
+      "key_points": ["Métrica principal vinculada al problema de usuario resuelto", "Guardrails detectan daño en otro lugar (latencia, churn)", "Líneas base + objetivos antes del lanzamiento; criterios de muerte planificados", "Sin métricas de vanidad; declarar qué resultado significa lanzar/iterar/matar"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-004",
+    "slug": "launch-new-feature",
+    "category": "product_management",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["launch", "go-to-market", "product sense"],
+    "en": {
+      "question": "Walk me through how you would launch a new feature.",
+      "answer": "A launch is a process, not an event. Pre-launch: validate with users (research, prototypes), define success metrics and kill criteria, align stakeholders (engineering, design, support, sales, legal), and plan the rollout. During: phased rollout (internal → beta → percentage → GA) with monitoring and rollback criteria; support and sales trained before users arrive. Post-launch: measure against the primary metric, watch guardrails, gather feedback, decide ship-more/iterate/kill based on pre-agreed criteria. The interview signal: mentioning support/enablement before launch, and having rollback criteria defined in advance — launches fail most often on operations, not on the feature itself.",
+      "key_points": ["Validate before launch; metrics + kill criteria defined first", "Phased rollout with monitoring and rollback criteria", "Enable support/sales before users arrive", "Post-launch: measure, decide on pre-agreed criteria"]
+    },
+    "es": {
+      "question": "Cuéntame paso a paso cómo lanzarías una función nueva.",
+      "answer": "Un lanzamiento es un proceso, no un evento. Pre-lanzamiento: validar con usuarios (investigación, prototipos), definir métricas de éxito y criterios de muerte, alinear stakeholders (ingeniería, diseño, soporte, ventas, legal) y planificar el despliegue. Durante: despliegue por fases (interno → beta → porcentaje → GA) con monitoreo y criterios de reversión; soporte y ventas capacitados antes de que lleguen los usuarios. Post-lanzamiento: medir contra la métrica principal, vigilar las guardrails, recoger feedback, y decidir lanzar más/iterar/matar según criterios pre-acordados. La señal en entrevista: mencionar soporte/habilitación antes del lanzamiento, y tener criterios de reversión definidos de antemano: los lanzamientos fallan más por operaciones que por la función en sí.",
+      "key_points": ["Validar antes de lanzar; métricas + criterios de muerte primero", "Despliegue por fases con monitoreo y criterios de reversión", "Habilitar soporte/ventas antes de que lleguen los usuarios", "Post-lanzamiento: medir, decidir con criterios pre-acordados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-005",
+    "slug": "disagreement-with-engineering",
+    "category": "product_management",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["stakeholders", "conflict", "behavioral"],
+    "en": {
+      "question": "Tell me about a time you disagreed with an engineering lead about scope or approach. How was it resolved?",
+      "answer": "This is a behavioral question testing collaboration, not product knowledge. The strong answer structure: understand their constraint first (technical debt, timeline, risk) — disagreements are usually about hidden constraints, not stubbornness; bring data (user research, metrics, business impact) to the table rather than opinion; explore the middle option (can we ship a simpler version that solves the user problem?); and if unresolved, escalate with a decision framework, not a complaint. The Amazon lens: 'disagree and commit' — once a decision is made, support it fully even if you argued against it. Interviewers listen for whether you blamed the engineer or sought understanding.",
+      "key_points": ["Seek to understand the hidden constraint first", "Bring data, not opinion", "Explore the middle option (simpler version)", "Disagree and commit: support the final decision"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que discrepaste con un líder de ingeniería sobre alcance o enfoque. ¿Cómo se resolvió?",
+      "answer": "Es una pregunta conductual que prueba colaboración, no conocimiento de producto. La estructura de la respuesta fuerte: entender primero su restricción (deuda técnica, plazo, riesgo): las discrepancias usualmente tratan de restricciones ocultas, no de terquedad; llevar datos (investigación de usuarios, métricas, impacto de negocio) a la mesa en vez de opinión; explorar la opción intermedia (¿podemos lanzar una versión más simple que resuelva el problema de usuario?); y si no se resuelve, escalar con un framework de decisión, no con una queja. La lente de Amazon: 'disagree and commit': una vez tomada la decisión, apoyarla plenamente aunque hayas argumentado en contra. Los entrevistadores escuchan si culpaste al ingeniero o buscaste comprensión.",
+      "key_points": ["Buscar entender la restricción oculta primero", "Llevar datos, no opinión", "Explorar la opción intermedia (versión más simple)", "Disagree and commit: apoyar la decisión final"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-006",
+    "slug": "usage-dropping-investigate",
+    "category": "product_management",
+    "level": "senior",
+    "companies": ["Netflix", "Meta", "Google", "Uber"],
+    "tags": ["analytics", "case study", "product sense"],
+    "en": {
+      "question": "Usage of your product dropped 20% month over month. As the PM, what do you do?",
+      "answer": "Structured diagnosis, not guesses. First validate the data (is the drop real?). Then decompose: by platform, geography, user segment, and funnel stage — a concentrated drop localizes the cause (one platform → likely a release bug; one geography → regional incident or competition). Check changes: releases, experiments, pricing, competitor launches, seasonality. Form hypotheses ranked by likelihood and test each with data; involve engineering if a bug is suspected. Then decide: fix, mitigate, or re-prioritize — and communicate the plan. Interview signal: the candidate who asks clarifying questions (which metric? over what period? any recent changes?) before diagnosing beats the one with a ready answer.",
+      "key_points": ["Validate data first; decompose by segment/platform/funnel", "Check recent changes: releases, experiments, competition, seasonality", "Rank hypotheses and test with data", "Ask clarifying questions before diagnosing"]
+    },
+    "es": {
+      "question": "El uso de tu producto cayó 20% mes a mes. Como PM, ¿qué haces?",
+      "answer": "Diagnóstico estructurado, no suposiciones. Primero validar los datos (¿la caída es real?). Después desglosar: por plataforma, geografía, segmento de usuarios y etapa del embudo: una caída concentrada localiza la causa (una plataforma → probable bug de un release; una geografía → incidente regional o competencia). Revisar cambios: despliegues, experimentos, precios, lanzamientos de la competencia, estacionalidad. Formar hipótesis rankeadas por probabilidad y probar cada una con datos; involucrar a ingeniería si se sospecha un bug. Después decidir: arreglar, mitigar o repriorizar: y comunicar el plan. Señal en entrevista: el candidato que pregunta preguntas aclaratorias (¿qué métrica? ¿en qué periodo? ¿hubo cambios recientes?) antes de diagnosticar gana al que tiene una respuesta lista.",
+      "key_points": ["Validar datos primero; desglosar por segmento/plataforma/embudo", "Revisar cambios recientes: despliegues, experimentos, competencia, estacionalidad", "Ranking de hipótesis y probar con datos", "Preguntar antes de diagnosticar"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-007",
+    "slug": "roadmap-purpose",
+    "category": "product_management",
+    "level": "junior",
+    "companies": ["Google", "Microsoft", "Meta"],
+    "tags": ["roadmap", "planning", "product fundamentals"],
+    "en": {
+      "question": "What is a product roadmap, and what makes a good one?",
+      "answer": "A roadmap is a communication artifact that aligns stakeholders on what the product will deliver, when, and why — not a task list or a promise. A good one: is goal-oriented (outcomes, not outputs: 'reduce onboarding friction', not 'build feature X'), is time-boxed but flexible (quarterly horizons, not dates that become contracts), includes what you're NOT doing, and is refreshed as reality changes. Common failure modes interviewers probe: roadmap-as-commitment (engineering treats it as a contract), missing the 'why' (teams can't reprioritize when context changes), and one-size-fits-all (executive vs team roadmaps serve different audiences).",
+      "key_points": ["Roadmap = alignment artifact, not a promise", "Goal-oriented: outcomes, not outputs", "Flexible horizons; state what's NOT included", "Refresh as reality changes; avoid roadmap-as-contract"]
+    },
+    "es": {
+      "question": "¿Qué es un roadmap de producto y qué lo hace bueno?",
+      "answer": "Un roadmap es un artefacto de comunicación que alinea a los stakeholders sobre qué entregará el producto, cuándo y por qué: no es una lista de tareas ni una promesa. Uno bueno: está orientado a objetivos (resultados, no salidas: 'reducir la fricción de onboarding', no 'construir la función X'), tiene horizonte temporal pero es flexible (trimestres, no fechas que se vuelven contratos), incluye lo que NO se hará, y se refresca conforme cambia la realidad. Los modos de fallo que indagan los entrevistadores: roadmap-como-compromiso (ingeniería lo trata como contrato), falta del 'porqué' (los equipos no pueden repriorizar cuando cambia el contexto), y talla única (los roadmaps ejecutivos vs de equipo sirven a audiencias distintas).",
+      "key_points": ["Roadmap = artefacto de alineación, no promesa", "Orientado a objetivos: resultados, no salidas", "Horizontes flexibles; declarar qué NO se incluye", "Refrescar conforme cambia la realidad; evitar roadmap-como-contrato"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-008",
+    "slug": "gather-prioritize-requirements",
+    "category": "product_management",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["requirements", "discovery", "product sense"],
+    "en": {
+      "question": "How do you gather and prioritize requirements for a new product area?",
+      "answer": "Gather from multiple sources, not just stakeholder requests: user research (interviews, usability tests, support tickets, analytics — what do users do, not what they say), business goals (what does the company need?), technical constraints (what's feasible and cheap?), and competitive landscape. Then prioritize by: value to users, alignment with company goals, effort/risk, and evidence strength — the same RICE-style reasoning as feature prioritization, applied to the whole area. The interview signal: separating user problems from requested solutions (users ask for 'faster horses'; the problem is transportation), and validating demand before committing the roadmap.",
+      "key_points": ["Multiple sources: research, tickets, analytics, business goals", "Prioritize by value, goals, effort, evidence strength", "Separate user problems from requested solutions", "Validate demand before committing the roadmap"]
+    },
+    "es": {
+      "question": "¿Cómo recoges y priorizas requisitos para una nueva área de producto?",
+      "answer": "Se recogen de múltiples fuentes, no solo de peticiones de stakeholders: investigación de usuarios (entrevistas, pruebas de usabilidad, tickets de soporte, analítica: qué hacen los usuarios, no qué dicen), objetivos de negocio (¿qué necesita la empresa?), restricciones técnicas (¿qué es viable y barato?), y panorama competitivo. Después se prioriza por: valor para usuarios, alineación con objetivos de la empresa, esfuerzo/riesgo, y fuerza de la evidencia: el mismo razonamiento tipo RICE que en priorización de funciones, aplicado a todo el área. La señal en entrevista: separar problemas de usuarios de soluciones pedidas (los usuarios piden 'caballos más rápidos'; el problema es transporte), y validar la demanda antes de comprometer el roadmap.",
+      "key_points": ["Múltiples fuentes: investigación, tickets, analítica, objetivos de negocio", "Priorizar por valor, objetivos, esfuerzo, fuerza de evidencia", "Separar problemas de usuarios de soluciones pedidas", "Validar demanda antes de comprometer el roadmap"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-009",
+    "slug": "short-term-vs-long-term",
+    "category": "product_management",
+    "level": "senior",
+    "companies": ["Amazon", "Google", "Meta"],
+    "tags": ["strategy", "trade-offs", "leadership"],
+    "en": {
+      "question": "How do you balance short-term wins against long-term vision as a PM?",
+      "answer": "Frame it as a portfolio, not a war: reserve a fixed percentage of capacity for long-term bets (e.g., 70/20/10: core, incremental, exploratory) so neither side starves. Decide by reversibility: short-term experiments are cheap and reversible; long-term investments need conviction and milestones. Communicate the trade explicitly to leadership: 'we're spending X% of the team on future-proofing; here's what we defer' — hidden deferrals are how roadmaps lie. The interview signal: candidates who quantify the balance and name what they sacrificed, instead of claiming 'both matter equally' (which means neither does).",
+      "key_points": ["Portfolio approach: fixed capacity for long-term bets", "Reversible experiments vs conviction investments", "Communicate trade-offs explicitly to leadership", "Quantify the balance; name the sacrifice"]
+    },
+    "es": {
+      "question": "¿Cómo equilibras victorias a corto plazo contra la visión a largo plazo como PM?",
+      "answer": "Se enmarca como cartera, no como guerra: reservar un porcentaje fijo de capacidad para apuestas a largo plazo (por ejemplo 70/20/10: core, incremental, exploratorio) para que ninguno de los lados se muera de hambre. Se decide por reversibilidad: los experimentos a corto plazo son baratos y reversibles; las inversiones a largo plazo necesitan convicción y hitos. Se comunica la compensación explícitamente a liderazgo: 'estamos gastando X% del equipo en preparar el futuro; esto es lo que aplazamos': los aplazamientos ocultos son cómo los roadmaps mienten. La señal en entrevista: candidatos que cuantifican el balance y nombran qué sacrificaron, en vez de afirmar 'ambos importan igual' (lo que significa que ninguno importa).",
+      "key_points": ["Enfoque de cartera: capacidad fija para apuestas largas", "Experimentos reversibles vs inversiones con convicción", "Comunicar compensaciones explícitamente a liderazgo", "Cuantificar el balance; nombrar el sacrificio"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "pm-010",
+    "slug": "product-sense-improve-product",
+    "category": "product_management",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["product sense", "case study", "improvement"],
+    "en": {
+      "question": "Pick a product you use daily. How would you improve it?",
+      "answer": "This is the classic product sense question. Structure: 1) State the product and its core purpose; 2) Identify a specific user segment and their pain point (not 'make it better' — a concrete problem with evidence: your own experience, reviews, data); 3) Propose solutions ranked by impact/effort, with the reasoning; 4) Define how you'd measure success and what could go wrong (guardrails). What interviewers grade: do you anchor in users and evidence, do you consider trade-offs (monetization, complexity, maintenance), and do you prioritize with a framework rather than listing ideas. The strongest answers pick a problem they can defend with data or personal experience.",
+      "key_points": ["Anchor in a specific user + pain point with evidence", "Propose ranked solutions with reasoning", "Define success metrics + guardrails", "Consider trade-offs: monetization, complexity, maintenance"]
+    },
+    "es": {
+      "question": "Elige un producto que uses a diario. ¿Cómo lo mejorarías?",
+      "answer": "Es la clásica pregunta de product sense. Estructura: 1) Declarar el producto y su propósito central; 2) Identificar un segmento de usuarios específico y su dolor (no 'mejorarlo': un problema concreto con evidencia: tu propia experiencia, reseñas, datos); 3) Proponer soluciones rankeadas por impacto/esfuerzo, con el razonamiento; 4) Definir cómo medirías el éxito y qué podría salir mal (guardrails). Lo que califican los entrevistadores: ¿anclas en usuarios y evidencia?, ¿consideras compensaciones (monetización, complejidad, mantenimiento)?, ¿priorizas con un framework en vez de listar ideas? Las respuestas más fuertes eligen un problema que pueden defender con datos o experiencia personal.",
+      "key_points": ["Anclar en un usuario específico + dolor con evidencia", "Proponer soluciones rankeadas con razonamiento", "Definir métricas de éxito + guardrails", "Considerar compensaciones: monetización, complejidad, mantenimiento"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

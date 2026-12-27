@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sec-001",
+    "slug": "authentication-vs-authorization",
+    "category": "cybersecurity",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft", "Meta"],
+    "tags": ["IAM", "fundamentals", "access control"],
+    "en": {
+      "question": "What is the difference between authentication and authorization?",
+      "answer": "Authentication verifies WHO you are (login: password, biometrics, MFA tokens); authorization decides WHAT you're allowed to do once identified (permissions: can this user delete records? access admin pages?). The classic analogy: authentication is showing your ID at the border; authorization is which areas the ID lets you enter. They're independent: a properly authenticated user can have zero permissions, and an authenticated session can be hijacked if authorization checks are missing on individual endpoints. Common failure: apps that authenticate at login but check permissions only in the UI, leaving API endpoints open. Interview signal: knowing OAuth2/OIDC handles both (OIDC = authentication layer on top of OAuth2 authorization).",
+      "key_points": ["Authentication: who you are (login, MFA)", "Authorization: what you may do (permissions, roles)", "Independent: check authorization on every endpoint, not just UI", "OIDC adds authentication on top of OAuth2 authorization"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre autenticación y autorización?",
+      "answer": "La autenticación verifica QUIÉN eres (login: contraseña, biometría, tokens MFA); la autorización decide QUÉ puedes hacer una vez identificado (permisos: ¿puede este usuario borrar registros? ¿acceder a páginas de admin?). La analogía clásica: la autenticación es mostrar tu documento en la frontera; la autorización es a qué áreas te deja entrar. Son independientes: un usuario correctamente autenticado puede tener cero permisos, y una sesión autenticada puede ser secuestrada si faltan comprobaciones de autorización en endpoints individuales. Fallo común: apps que autentican en el login pero comprueban permisos solo en la UI, dejando los endpoints de API abiertos. Señal en entrevista: saber que OAuth2/OIDC maneja ambos (OIDC = capa de autenticación sobre la autorización de OAuth2).",
+      "key_points": ["Autenticación: quién eres (login, MFA)", "Autorización: qué puedes hacer (permisos, roles)", "Independientes: comprobar autorización en cada endpoint, no solo en la UI", "OIDC añade autenticación sobre la autorización de OAuth2"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-002",
+    "slug": "sql-injection-prevention",
+    "category": "cybersecurity",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["OWASP", "SQL injection", "input validation"],
+    "en": {
+      "question": "What is SQL injection, and how do you prevent it?",
+      "answer": "SQL injection occurs when untrusted input is concatenated into a query, letting an attacker change its meaning: input like ' OR 1=1-- in a login field can bypass authentication or dump tables. Prevention, in order of preference: 1) parameterized queries/prepared statements (the query structure is fixed; values are bound separately — the canonical fix), 2) allowlist validation for inputs with known formats, 3) least-privilege database accounts (the app's user can't DROP tables), 4) ORM usage with parameter binding (but beware raw SQL escape hatches). Escaping alone is weaker than parameterization because it depends on correct context handling. Interview signal: naming parameterized queries as the primary defense, not 'sanitize the input'.",
+      "key_points": ["Injection: untrusted input changes query meaning", "Parameterized queries = canonical prevention", "Allowlists for known formats; least-privilege DB accounts", "Escaping is weaker than parameterization"]
+    },
+    "es": {
+      "question": "¿Qué es la inyección SQL y cómo la previenes?",
+      "answer": "La inyección SQL ocurre cuando entrada no confiable se concatena en una consulta, permitiendo que un atacante cambie su significado: una entrada como ' OR 1=1-- en un campo de login puede saltar la autenticación o volcar tablas. Prevención, en orden de preferencia: 1) consultas parametrizadas/consultas preparadas (la estructura de la consulta es fija; los valores se vinculan aparte: la corrección canónica), 2) validación con lista blanca para entradas con formato conocido, 3) cuentas de base de datos de mínimo privilegio (el usuario de la app no puede hacer DROP de tablas), 4) uso de ORM con vinculación de parámetros (pero cuidado con las salidas a SQL crudo). El escaping solo es más débil que la parametrización porque depende del manejo correcto de contexto. Señal en entrevista: nombrar las consultas parametrizadas como la defensa principal, no 'sanitiza la entrada'.",
+      "key_points": ["Inyección: la entrada no confiable cambia el significado de la consulta", "Consultas parametrizadas = prevención canónica", "Listas blancas para formatos conocidos; cuentas DB de mínimo privilegio", "El escaping es más débil que la parametrización"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-003",
+    "slug": "https-tls",
+    "category": "cybersecurity",
+    "level": "junior",
+    "companies": ["Google", "Microsoft", "Meta"],
+    "tags": ["TLS", "encryption", "networking"],
+    "en": {
+      "question": "What does HTTPS do? Explain TLS at a high level.",
+      "answer": "HTTPS is HTTP over TLS: it encrypts traffic between client and server (confidentiality: eavesdroppers can't read it), verifies the server's identity (certificates signed by trusted CAs prevent man-in-the-middle), and integrity-checks data (tampering is detected). The TLS handshake: the client and server negotiate cipher suites, the server presents its certificate, the client verifies it against trusted CAs, and both derive session keys (with forward secrecy in modern suites: even if the server key leaks later, past sessions stay secure). Common follow-ups: what does the padlock NOT protect (the server itself, phishing sites with valid certs), and why HSTS matters (forces HTTPS, blocks downgrade attacks).",
+      "key_points": ["TLS: confidentiality + server authentication + integrity", "Handshake: cipher negotiation, certificate verification, key derivation", "Forward secrecy protects past sessions", "The padlock doesn't certify legitimacy; HSTS prevents downgrade"]
+    },
+    "es": {
+      "question": "¿Qué hace HTTPS? Explica TLS a alto nivel.",
+      "answer": "HTTPS es HTTP sobre TLS: cifra el tráfico entre cliente y servidor (confidencialidad: los espías no pueden leerlo), verifica la identidad del servidor (certificados firmados por CAs confiables previenen el hombre en medio) y comprueba la integridad de los datos (las manipulaciones se detectan). El handshake TLS: cliente y servidor negocian suites de cifrado, el servidor presenta su certificado, el cliente lo verifica contra CAs confiables, y ambos derivan claves de sesión (con secreto perfecto hacia adelante en las suites modernas: aunque la clave del servidor se filtre después, las sesiones pasadas siguen seguras). Seguimientos comunes: ¿qué NO protege el candado (el servidor mismo, sitios de phishing con certificados válidos)?, y por qué importa HSTS (fuerza HTTPS, bloquea ataques de downgrade).",
+      "key_points": ["TLS: confidencialidad + autenticación del servidor + integridad", "Handshake: negociación de cifrado, verificación de certificado, derivación de claves", "El secreto perfecto hacia adelante protege sesiones pasadas", "El candado no certifica legitimidad; HSTS previene downgrade"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-004",
+    "slug": "owasp-top-10",
+    "category": "cybersecurity",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Microsoft", "Stripe"],
+    "tags": ["OWASP", "web security", "fundamentals"],
+    "en": {
+      "question": "Name the main items of the OWASP Top 10 and explain one in depth.",
+      "answer": "The OWASP Top 10 (2021 edition) covers the most critical web risks: A01 Broken Access Control, A02 Cryptographic Failures, A03 Injection, A04 Insecure Design, A05 Security Misconfiguration, A06 Vulnerable and Outdated Components, A07 Identification and Authentication Failures, A08 Software and Data Integrity Failures, A09 Security Logging and Monitoring Failures, A10 Server-Side Request Forgery (SSRF). In-depth example — Broken Access Control: it's the #1 risk because apps often check permissions in the UI but not on the API; an attacker calls endpoints directly (IDOR: changing /invoices/123 to /invoices/124). Prevention: deny-by-default, enforce ownership checks server-side on every request, and test with two accounts. Interviews expect you to know at least three items and defend one with prevention.",
+      "key_points": ["Know the 2021 list: access control, crypto, injection, design, config...", "Broken access control is #1: UI checks ≠ API checks", "IDOR: direct endpoint calls bypass UI restrictions", "Prevention: deny-by-default + server-side ownership checks"]
+    },
+    "es": {
+      "question": "Nombra los principales elementos del OWASP Top 10 y explica uno a fondo.",
+      "answer": "El OWASP Top 10 (edición 2021) cubre los riesgos web más críticos: A01 Control de Acceso Roto, A02 Fallos Criptográficos, A03 Inyección, A04 Diseño Inseguro, A05 Mala Configuración de Seguridad, A06 Componentes Vulnerables y Desactualizados, A07 Fallos de Identificación y Autenticación, A08 Fallos de Integridad de Software y Datos, A09 Fallos en Registro y Monitorización de Seguridad, A10 SSRF (Server-Side Request Forgery). Ejemplo a fondo: Control de Acceso Roto: es el riesgo #1 porque las apps a menudo comprueban permisos en la UI pero no en la API; un atacante llama endpoints directamente (IDOR: cambiar /invoices/123 por /invoices/124). Prevención: denegar por defecto, exigir comprobaciones de propiedad en el servidor en cada petición, y probar con dos cuentas. Las entrevistas esperan que conozcas al menos tres elementos y defiendas uno con prevención.",
+      "key_points": ["Conocer la lista 2021: control de acceso, cripto, inyección, diseño, config...", "Control de acceso roto es #1: comprobaciones en UI ≠ en API", "IDOR: las llamadas directas a endpoints saltan las restricciones de UI", "Prevención: denegar por defecto + comprobaciones de propiedad en servidor"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-005",
+    "slug": "xss-prevention",
+    "category": "cybersecurity",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["XSS", "OWASP", "frontend security"],
+    "en": {
+      "question": "What is Cross-Site Scripting (XSS), and how do you prevent it?",
+      "answer": "XSS occurs when an app includes untrusted data in a page without proper escaping, letting an attacker inject script that runs in other users' browsers: stealing sessions, defacing pages, or performing actions as the victim. Three types: Stored (the payload lives in the database — the worst kind), Reflected (the payload comes from the request, e.g., a search parameter), and DOM-based (the payload executes via client-side JS sinks). Prevention: context-aware output encoding (HTML, JS, URL — different contexts need different escaping), Content Security Policy (CSP) as a second layer restricting script sources, and modern frameworks' auto-escaping (React escapes by default — but dangerouslySetInnerHTML and href={javascript:...} bypass it). Interview signal: knowing that auto-escaping isn't universal and naming CSP.",
+      "key_points": ["XSS: untrusted data runs as script in other users' browsers", "Stored > Reflected > DOM-based in severity", "Prevention: context-aware encoding + CSP", "Framework auto-escaping has bypasses (innerHTML, javascript: URLs)"]
+    },
+    "es": {
+      "question": "¿Qué es Cross-Site Scripting (XSS) y cómo lo previenes?",
+      "answer": "XSS ocurre cuando una app incluye datos no confiables en una página sin escaping adecuado, permitiendo que un atacante inyecte script que se ejecuta en los navegadores de otros usuarios: robando sesiones, deformando páginas o actuando como la víctima. Tres tipos: Almacenado (el payload vive en la base de datos: el peor), Reflejado (el payload viene de la petición, por ejemplo un parámetro de búsqueda), y basado en DOM (el payload se ejecuta vía sinks de JS del lado del cliente). Prevención: codificación de salida consciente del contexto (HTML, JS, URL: contextos distintos necesitan escaping distinto), Content Security Policy (CSP) como segunda capa restringiendo las fuentes de script, y el auto-escaping de los frameworks modernos (React escapa por defecto: pero dangerouslySetInnerHTML y href={javascript:...} lo saltan). Señal en entrevista: saber que el auto-escaping no es universal y nombrar CSP.",
+      "key_points": ["XSS: datos no confiables se ejecutan como script en navegadores ajenos", "Almacenado > Reflejado > DOM en severidad", "Prevención: codificación consciente del contexto + CSP", "El auto-escaping de frameworks tiene saltos (innerHTML, URLs javascript:)"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-006",
+    "slug": "least-privilege",
+    "category": "cybersecurity",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Microsoft", "Stripe"],
+    "tags": ["least privilege", "IAM", "access control"],
+    "en": {
+      "question": "What is the principle of least privilege, and how do you implement it in practice?",
+      "answer": "Least privilege means every user, service and component gets only the permissions it needs to do its job — nothing more. It limits blast radius: a compromised component can only damage what its permissions allow. Implementation: role-based access control with narrow roles, deny-by-default policies (allow only what's explicitly needed), periodic access reviews (permissions accumulate as people change roles), service accounts with minimal scopes, and just-in-time elevation for admin tasks instead of permanent admin rights. In cloud: IAM roles per service, no wildcard policies, permission boundaries. Interview signal: connecting least privilege to breach containment — 'if this token leaks, what can the attacker do?' — and to the fact that most breaches start with over-permissioned accounts.",
+      "key_points": ["Only the permissions needed; limits blast radius", "Deny-by-default + narrow roles + JIT elevation", "Periodic access reviews; permissions accumulate silently", "Cloud: roles per service, no wildcards, boundaries"]
+    },
+    "es": {
+      "question": "¿Qué es el principio de mínimo privilegio y cómo lo implementas en la práctica?",
+      "answer": "El mínimo privilegio significa que cada usuario, servicio y componente obtiene solo los permisos que necesita para su trabajo: nada más. Limita el radio de explosión: un componente comprometido solo puede dañar lo que sus permisos permiten. Implementación: control de acceso basado en roles con roles estrechos, políticas de denegar por defecto (permitir solo lo explícitamente necesario), revisiones periódicas de acceso (los permisos se acumulan cuando la gente cambia de rol), cuentas de servicio con scopes mínimos, y elevación just-in-time para tareas de admin en vez de derechos de admin permanentes. En la nube: roles IAM por servicio, sin políticas wildcard, permission boundaries. Señal en entrevista: conectar el mínimo privilegio con el contención de brechas: 'si se filtra este token, ¿qué puede hacer el atacante?': y con el hecho de que la mayoría de las brechas empiezan con cuentas sobre-permitidas.",
+      "key_points": ["Solo los permisos necesarios; limita el radio de explosión", "Denegar por defecto + roles estrechos + elevación JIT", "Revisiones periódicas; los permisos se acumulan en silencio", "Nube: roles por servicio, sin wildcards, boundaries"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-007",
+    "slug": "hashing-vs-encryption",
+    "category": "cybersecurity",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["cryptography", "passwords", "hashing"],
+    "en": {
+      "question": "What is the difference between hashing and encryption? How should you store passwords?",
+      "answer": "Hashing is one-way: you can't recover the original from the hash (SHA-256); it's for verification (compare hashes) — integrity, signatures. Encryption is two-way: with the key you can decrypt (AES); it's for confidentiality where data must be readable later. Passwords must be hashed, never encrypted or stored in plain text — and not with fast hashes like SHA-256 alone, because GPUs brute-force them quickly. The right approach: slow, salted, memory-hard hashing designed for passwords: bcrypt, scrypt, or Argon2id. Salts prevent rainbow tables (same password → different hash); work factors make each guess expensive. Interview signal: knowing Argon2id is the current standard and explaining why salts and slowness matter.",
+      "key_points": ["Hash: one-way, verification. Encryption: two-way, confidentiality", "Passwords: hash, never encrypt or plain-text", "Fast hashes (SHA-256) are brute-forceable; use bcrypt/scrypt/Argon2id", "Salt prevents rainbow tables; work factor makes guessing expensive"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre hashing y cifrado? ¿Cómo debes almacenar contraseñas?",
+      "answer": "El hashing es unidireccional: no se puede recuperar el original desde el hash (SHA-256); sirve para verificación (comparar hashes): integridad, firmas. El cifrado es bidireccional: con la clave se puede descifrar (AES); sirve para confidencialidad cuando los datos deben ser legibles después. Las contraseñas deben hashearse, nunca cifrarse ni guardarse en texto plano: y no con hashes rápidos como SHA-256 solos, porque las GPU los fuerzan rápidamente. El enfoque correcto: hashing lento, con sal y memory-hard diseñado para contraseñas: bcrypt, scrypt o Argon2id. Las sales previenen las rainbow tables (misma contraseña → hash distinto); el factor de trabajo hace cada intento costoso. Señal en entrevista: saber que Argon2id es el estándar actual y explicar por qué importan las sales y la lentitud.",
+      "key_points": ["Hash: unidireccional, verificación. Cifrado: bidireccional, confidencialidad", "Contraseñas: hashear, nunca cifrar ni texto plano", "Hashes rápidos (SHA-256) se fuerzan; usar bcrypt/scrypt/Argon2id", "La sal previene rainbow tables; el factor de trabajo encarece los intentos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-008",
+    "slug": "secure-auth-design",
+    "category": "cybersecurity",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["authentication", "MFA", "sessions", "JWT"],
+    "en": {
+      "question": "How would you design a secure authentication system? Compare sessions vs JWTs.",
+      "answer": "Baseline requirements: hashed passwords (bcrypt/Argon2id), MFA (TOTP or WebAuthn/passkeys — phishing-resistant), secure session handling (HttpOnly, Secure, SameSite cookies), rate limiting and lockout on login attempts, and audit logs. Sessions vs JWTs: server-side sessions are revocable instantly (delete the session) and keep state; JWTs are stateless and scale without a session store, but revocation is hard (the token is valid until expiry) — mitigations: short expiry + refresh tokens, or a denylist. JWT pitfalls interviewers probe: algorithm confusion (accepting 'none' or HS256 when expecting RS256), storing tokens in localStorage (XSS steals them) vs HttpOnly cookies, and token size. The senior answer: choose by revocation needs and scale, and mention passkeys as the direction the industry is moving.",
+      "key_points": ["Hashed passwords + MFA + secure cookies + rate limiting", "Sessions: revocable, stateful. JWTs: stateless, revocation hard", "JWT pitfalls: algorithm confusion, localStorage theft", "Passkeys/WebAuthn = phishing-resistant direction"]
+    },
+    "es": {
+      "question": "¿Cómo diseñarías un sistema de autenticación seguro? Compara sesiones vs JWT.",
+      "answer": "Requisitos base: contraseñas hasheadas (bcrypt/Argon2id), MFA (TOTP o WebAuthn/passkeys: resistentes al phishing), manejo seguro de sesiones (cookies HttpOnly, Secure, SameSite), rate limiting y bloqueo en intentos de login, y logs de auditoría. Sesiones vs JWT: las sesiones en el servidor son revocables al instante (borrar la sesión) y guardan estado; los JWT son stateless y escalan sin almacén de sesiones, pero la revocación es difícil (el token es válido hasta expirar): mitigaciones: expiración corta + refresh tokens, o una lista negada. Las trampas de JWT que indagan los entrevistadores: confusión de algoritmo (aceptar 'none' o HS256 cuando se espera RS256), guardar tokens en localStorage (el XSS los roba) vs cookies HttpOnly, y el tamaño del token. La respuesta senior: elegir según necesidades de revocación y escala, y mencionar las passkeys como la dirección hacia la que se mueve la industria.",
+      "key_points": ["Contraseñas hasheadas + MFA + cookies seguras + rate limiting", "Sesiones: revocables, stateful. JWT: stateless, revocación difícil", "Trampas de JWT: confusión de algoritmo, robo desde localStorage", "Passkeys/WebAuthn = dirección resistente al phishing"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-009",
+    "slug": "security-incident-response",
+    "category": "cybersecurity",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Microsoft", "Stripe"],
+    "tags": ["incident response", "breach", "forensics"],
+    "en": {
+      "question": "Walk me through how you would handle a security breach (e.g., leaked customer data).",
+      "answer": "Order of operations: 1) Contain — revoke compromised credentials, block the attack vector, isolate affected systems (stop the bleeding before diagnosing); 2) Assess scope — what data, how many users, what could the attacker access (audit logs); 3) Eradicate — remove the attacker's persistence, patch the vulnerability; 4) Recover — restore clean systems, rotate everything the attacker could have touched; 5) Notify — legally required timelines (GDPR: 72 hours), customers, regulators; 6) Post-incident — blameless review, fix root cause, improve detection so the next breach is caught faster. The senior signal: containment before root cause (same as SRE incident response), and treating notification as a first-class step, not an afterthought.",
+      "key_points": ["Contain first, then assess, eradicate, recover", "Rotate everything the attacker could touch", "Legal notification timelines (GDPR 72h)", "Blameless post-incident; improve detection"]
+    },
+    "es": {
+      "question": "Cuéntame cómo manejarías una brecha de seguridad (por ejemplo, fuga de datos de clientes).",
+      "answer": "Orden de operaciones: 1) Contener: revocar credenciales comprometidas, bloquear el vector de ataque, aislar los sistemas afectados (detener el sangrado antes de diagnosticar); 2) Evaluar alcance: qué datos, cuántos usuarios, a qué pudo acceder el atacante (logs de auditoría); 3) Erradicar: quitar la persistencia del atacante, parchar la vulnerabilidad; 4) Recuperar: restaurar sistemas limpios, rotar todo lo que el atacante pudo haber tocado; 5) Notificar: plazos legales obligatorios (GDPR: 72 horas), clientes, reguladores; 6) Post-incidente: revisión sin culpables, arreglar la causa raíz, mejorar la detección para que la próxima brecha se atrape más rápido. La señal senior: contención antes que causa raíz (igual que la respuesta a incidentes de SRE), y tratar la notificación como paso de primera clase, no como apéndice.",
+      "key_points": ["Contener primero, después evaluar, erradicar, recuperar", "Rotar todo lo que el atacante pudo tocar", "Plazos de notificación legales (GDPR 72h)", "Post-incidente sin culpables; mejorar detección"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-010",
+    "slug": "zero-trust",
+    "category": "cybersecurity",
+    "level": "senior",
+    "companies": ["Google", "Microsoft", "Amazon"],
+    "tags": ["zero trust", "architecture", "identity"],
+    "en": {
+      "question": "What is Zero Trust architecture, and how does it differ from perimeter security?",
+      "answer": "Perimeter security ('castles and moats') trusts anything inside the network; Zero Trust trusts nothing by default: every request is authenticated, authorized and logged regardless of origin — 'never trust, always verify'. Core principles: verify explicitly (identity + context + device health on every request), least privilege with per-request access (not broad session grants), and inspect everything (collect telemetry, audit logs). It matters because modern architectures dissolved the perimeter: remote work, cloud services, east-west traffic between microservices. Implementation realities interviewers probe: identity-aware proxies, mutual TLS between services, device compliance checks, and the fact that Zero Trust is a journey (you can't flip a switch on a legacy estate).",
+      "key_points": ["Perimeter: trust inside. Zero Trust: verify every request", "Principles: explicit verification, least privilege, full telemetry", "Driven by remote work, cloud, microservices", "Journey, not a switch: proxies, mTLS, device checks"]
+    },
+    "es": {
+      "question": "¿Qué es la arquitectura Zero Trust y en qué se diferencia de la seguridad de perímetro?",
+      "answer": "La seguridad de perímetro ('castillos y fosos') confía en todo lo que está dentro de la red; Zero Trust no confía en nada por defecto: cada petición se autentica, autoriza y registra sin importar el origen: 'nunca confiar, siempre verificar'. Principios centrales: verificar explícitamente (identidad + contexto + salud del dispositivo en cada petición), mínimo privilegio con acceso por petición (no amplias concesiones de sesión), e inspeccionar todo (recoger telemetría, logs de auditoría). Importa porque las arquitecturas modernas disolvieron el perímetro: trabajo remoto, servicios en la nube, tráfico este-oeste entre microservicios. Las realidades de implementación que indagan los entrevistadores: proxies conscientes de identidad, mTLS mutuo entre servicios, comprobaciones de cumplimiento del dispositivo, y el hecho de que Zero Trust es un camino (no se puede encender un interruptor en una infraestructura legacy).",
+      "key_points": ["Perímetro: confiar dentro. Zero Trust: verificar cada petición", "Principios: verificación explícita, mínimo privilegio, telemetría total", "Impulsado por trabajo remoto, nube, microservicios", "Es un camino, no un interruptor: proxies, mTLS, chequeos de dispositivo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-011",
+    "slug": "secrets-in-code",
+    "category": "cybersecurity",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["secrets", "git", "DevSecOps"],
+    "en": {
+      "question": "A developer committed an API key to a public git repository. What do you do, and how do you prevent it?",
+      "answer": "Immediate response: assume the key is compromised the moment it's public (bots scrape git within minutes) — rotate it now, not 'when convenient'. Then audit: what did that key access? Were there unauthorized uses in the logs? Revoke anything suspicious. Prevention: secret scanners in CI (gitleaks, trufflehog) that block commits containing keys, pre-commit hooks, .gitignore for local .env files, and — the real fix — never store secrets in code at all: inject them from a secrets manager at runtime (Vault, AWS Secrets Manager, CI masked variables). The senior signal: 'rotate first, audit second, fix the process third' — and knowing that deleted git history still leaves the key in forks/clones, so rotation is the only real remedy.",
+      "key_points": ["Public key = compromised: rotate immediately", "Audit logs for unauthorized use; revoke suspicious access", "CI secret scanners + pre-commit hooks block leaks", "Real fix: secrets manager injection, never code; rotation is the only remedy"]
+    },
+    "es": {
+      "question": "Un desarrollador commiteó una clave de API en un repositorio git público. ¿Qué haces y cómo lo previenes?",
+      "answer": "Respuesta inmediata: asumir que la clave está comprometida en cuanto es pública (los bots scrapean git en minutos): rotarla ahora, no 'cuando convenga'. Después auditar: ¿a qué accedió esa clave? ¿Hubo usos no autorizados en los logs? Revocar lo sospechoso. Prevención: escáneres de secretos en CI (gitleaks, trufflehog) que bloquean commits con claves, hooks pre-commit, .gitignore para archivos .env locales, y: la corrección real: nunca guardar secretos en código: inyectarlos desde un gestor de secretos en tiempo de ejecución (Vault, AWS Secrets Manager, variables enmascaradas de CI). La señal senior: 'rotar primero, auditar segundo, arreglar el proceso tercero': y saber que el historial de git borrado deja la clave en forks/clones, así que la rotación es el único remedio real.",
+      "key_points": ["Clave pública = comprometida: rotar de inmediato", "Auditar logs por usos no autorizados; revocar accesos sospechosos", "Escáneres de secretos en CI + hooks pre-commit bloquean fugas", "Corrección real: inyección desde gestor de secretos; rotar es el único remedio"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sec-012",
+    "slug": "symmetric-vs-asymmetric",
+    "category": "cybersecurity",
+    "level": "junior",
+    "companies": ["Google", "Microsoft", "Meta"],
+    "tags": ["cryptography", "encryption", "fundamentals"],
+    "en": {
+      "question": "What is the difference between symmetric and asymmetric encryption? When is each used?",
+      "answer": "Symmetric encryption uses one shared key for both encryption and decryption (AES): fast, efficient for large data, but the key must be shared securely — the key distribution problem. Asymmetric encryption uses a key pair: public key encrypts, private key decrypts (RSA, ECC): no secret channel needed to share, but it's slower and used for small data. In practice they combine: TLS uses asymmetric encryption at handshake to securely exchange a symmetric session key, then symmetric encryption for the bulk data. Other uses: asymmetric for digital signatures (prove origin + integrity), symmetric for disk encryption and database encryption. Interview signal: knowing that 'asymmetric for key exchange, symmetric for bulk' is the standard pattern, and that signatures use the private key.",
+      "key_points": ["Symmetric: one key, fast, key distribution problem", "Asymmetric: key pair, slow, no secret channel needed", "TLS: asymmetric handshake → symmetric bulk (the standard pattern)", "Signatures: private key proves origin + integrity"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre cifrado simétrico y asimétrico? ¿Cuándo se usa cada uno?",
+      "answer": "El cifrado simétrico usa una clave compartida para cifrar y descifrar (AES): rápido, eficiente para datos grandes, pero la clave debe compartirse de forma segura: el problema de la distribución de claves. El cifrado asimétrico usa un par de claves: la pública cifra, la privada descifra (RSA, ECC): no se necesita un canal secreto para compartir, pero es más lento y se usa para datos pequeños. En la práctica se combinan: TLS usa cifrado asimétrico en el handshake para intercambiar de forma segura una clave de sesión simétrica, y luego cifrado simétrico para los datos masivos. Otros usos: asimétrico para firmas digitales (probar origen + integridad), simétrico para cifrado de disco y de bases de datos. Señal en entrevista: saber que 'asimétrico para intercambio de claves, simétrico para datos masivos' es el patrón estándar, y que las firmas usan la clave privada.",
+      "key_points": ["Simétrico: una clave, rápido, problema de distribución", "Asimétrico: par de claves, lento, sin canal secreto necesario", "TLS: handshake asimétrico → datos masivos simétricos (patrón estándar)", "Firmas: la clave privada prueba origen + integridad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

@@ -1,0 +1,642 @@
+[
+  {
+    "id": "ml-001",
+    "slug": "supervised-vs-unsupervised",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Amazon", "Microsoft"],
+    "tags": ["fundamentals", "machine learning"],
+    "en": {
+      "question": "What is the difference between supervised and unsupervised learning? Give examples.",
+      "answer": "Supervised learning trains a model on labeled data: each example has an input and the correct output, and the model learns the mapping (examples: spam classification, price prediction, image tagging). Unsupervised learning finds structure in unlabeled data: the model discovers patterns without knowing the 'right answer' (examples: customer segmentation with clustering, dimensionality reduction with PCA, anomaly detection). Semi-supervised and self-supervised learning sit between them — self-supervised learning (like BERT or contrastive image models) generates its own labels from the data itself, which is why it scales to huge corpora.",
+      "key_points": ["Supervised: labeled data, learn input→output mapping", "Unsupervised: find structure without labels (clustering, PCA)", "Self-supervised generates labels from data → scales (BERT)", "Know one example of each: classification, regression, clustering"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre aprendizaje supervisado y no supervisado? Pon ejemplos.",
+      "answer": "El aprendizaje supervisado entrena un modelo con datos etiquetados: cada ejemplo tiene una entrada y la salida correcta, y el modelo aprende la correspondencia (ejemplos: clasificación de spam, predicción de precios, etiquetado de imágenes). El aprendizaje no supervisado encuentra estructura en datos sin etiquetar: el modelo descubre patrones sin conocer la 'respuesta correcta' (ejemplos: segmentación de clientes con clustering, reducción de dimensionalidad con PCA, detección de anomalías). El aprendizaje semisupervisado y autosupervisado se sitúan entre ambos: el autosupervisado genera sus propias etiquetas a partir de los datos (como BERT o los modelos de imágenes contrastivos), y por eso escala a corpus enormes.",
+      "key_points": ["Supervisado: datos etiquetados, aprende entrada→salida", "No supervisado: encuentra estructura sin etiquetas (clustering, PCA)", "Autosupervisado genera etiquetas desde los datos → escala (BERT)", "Conocer un ejemplo de cada uno: clasificación, regresión, clustering"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-002",
+    "slug": "overfitting-prevention",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["overfitting", "regularization", "fundamentals"],
+    "en": {
+      "question": "What is overfitting, and how do you detect and prevent it?",
+      "answer": "Overfitting is when a model memorizes the training data — including its noise — instead of learning the underlying pattern, so it performs well on training data and poorly on new data. Detection: a large gap between training and validation performance, or validation loss that stops improving while training loss keeps dropping. Prevention: more and cleaner data, regularization (L1/L2, dropout), simpler models, early stopping, cross-validation, and data augmentation. The bias-variance framing: overfitting is a variance problem; underfitting is a bias problem; regularization trades a little bias for a lot of variance reduction.",
+      "key_points": ["Overfitting = memorizing noise; poor generalization", "Detect: train/validation gap, validation loss rising", "Prevent: more data, regularization, simpler models, early stopping", "Variance problem; underfitting is the bias problem"]
+    },
+    "es": {
+      "question": "¿Qué es el sobreajuste (overfitting) y cómo lo detectas y previenes?",
+      "answer": "El sobreajuste ocurre cuando un modelo memoriza los datos de entrenamiento — incluido su ruido — en vez de aprender el patrón subyacente, así que rinde bien con los datos de entrenamiento y mal con datos nuevos. Detección: una brecha grande entre el rendimiento de entrenamiento y el de validación, o una pérdida de validación que deja de mejorar mientras la de entrenamiento sigue bajando. Prevención: más datos y más limpios, regularización (L1/L2, dropout), modelos más simples, early stopping, validación cruzada y augmentation de datos. El marco sesgo-varianza: el sobreajuste es un problema de varianza; el subajuste es un problema de sesgo; la regularización intercambia un poco de sesgo por una gran reducción de varianza.",
+      "key_points": ["Sobreajuste = memorizar ruido; mala generalización", "Detectar: brecha entrenamiento/validación, pérdida de validación al alza", "Prevenir: más datos, regularización, modelos simples, early stopping", "Problema de varianza; el subajuste es el problema de sesgo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-003",
+    "slug": "precision-vs-recall",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Stripe"],
+    "tags": ["evaluation", "classification", "metrics"],
+    "en": {
+      "question": "What is the difference between precision and recall? When does each matter more?",
+      "answer": "Precision is the fraction of predicted positives that are actually correct (of the flagged emails, how many were spam?); recall is the fraction of actual positives the model found (of all spam emails, how many did we catch?). They trade off: raising the classification threshold increases precision but lowers recall. Precision matters more when false positives are costly — spam filters deleting real mail, fraud alerts annoying users. Recall matters more when missing positives is costly — cancer screening, security alerts, fraud detection. F1 combines them; the interview signal is choosing based on the cost of each error type, not memorizing definitions.",
+      "key_points": ["Precision: of predicted positives, how many are right", "Recall: of actual positives, how many were found", "Threshold trades one for the other", "Choose by error cost: precision for annoying false positives, recall for missed dangers"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre precisión (precision) y exhaustividad (recall)? ¿Cuándo importa más cada una?",
+      "answer": "La precisión es la fracción de los positivos predichos que son realmente correctos (de los correos marcados, ¿cuántos eran spam?); la exhaustividad es la fracción de los positivos reales que el modelo encontró (de todos los correos spam, ¿cuántos atrapamos?). Se compensan: subir el umbral de clasificación aumenta la precisión pero baja la exhaustividad. La precisión importa más cuando los falsos positivos son costosos: filtros de spam que borran correo real, alertas de fraude que molestan a usuarios. La exhaustividad importa más cuando perder positivos es costoso: detección de cáncer, alertas de seguridad, detección de fraude. F1 las combina; la señal en la entrevista es elegir según el costo de cada tipo de error, no memorizar definiciones.",
+      "key_points": ["Precisión: de los predichos positivos, cuántos son correctos", "Exhaustividad: de los positivos reales, cuántos encontró", "El umbral intercambia una por la otra", "Elegir por costo de error: precisión para falsos positivos molestos, exhaustividad para peligros omitidos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-004",
+    "slug": "confusion-matrix",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta"],
+    "tags": ["evaluation", "classification", "metrics"],
+    "en": {
+      "question": "What is a confusion matrix, and what can you learn from it that accuracy alone cannot?",
+      "answer": "A confusion matrix breaks predictions into four cells: true positives, true negatives, false positives and false negatives. From it you derive precision, recall, F1 and specificity — metrics that reveal what accuracy hides on imbalanced data. Example: 99% of emails are not spam; a model predicting 'not spam' always gets 99% accuracy but catches zero spam. The matrix shows exactly which error type dominates, which drives the fix: tune the threshold, collect more data for the confused class, or change the metric. Interviews expect you to reach for the matrix, not accuracy, whenever classes are imbalanced.",
+      "key_points": ["Four cells: TP, TN, FP, FN", "Source of precision, recall, F1, specificity", "Accuracy hides errors on imbalanced classes", "The matrix tells you which error type to fix first"]
+    },
+    "es": {
+      "question": "¿Qué es una matriz de confusión y qué puedes aprender de ella que la exactitud (accuracy) sola no muestra?",
+      "answer": "Una matriz de confusión desglosa las predicciones en cuatro celdas: verdaderos positivos, verdaderos negativos, falsos positivos y falsos negativos. De ella se derivan precisión, exhaustividad, F1 y especificidad: métricas que revelan lo que la exactitud esconde en datos desbalanceados. Ejemplo: el 99% de los correos no son spam; un modelo que siempre predice 'no spam' alcanza 99% de exactitud pero atrapa cero spam. La matriz muestra exactamente qué tipo de error domina, lo que guía la corrección: ajustar el umbral, recoger más datos de la clase confundida o cambiar la métrica. En entrevistas se espera que recurras a la matriz, no a la exactitud, cuando las clases están desbalanceadas.",
+      "key_points": ["Cuatro celdas: VP, VN, FP, FN", "Fuente de precisión, exhaustividad, F1, especificidad", "La exactitud esconde errores en clases desbalanceadas", "La matriz dice qué tipo de error corregir primero"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-005",
+    "slug": "bias-variance-tradeoff",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon", "OpenAI"],
+    "tags": ["bias variance", "fundamentals", "generalization"],
+    "en": {
+      "question": "Explain the bias-variance tradeoff. How does it guide your modeling decisions?",
+      "answer": "Bias is error from wrong assumptions in the model (too simple: underfitting); variance is error from sensitivity to fluctuations in the training data (too complex: overfitting). Total expected error decomposes into bias², variance and irreducible noise. The tradeoff: simpler models have high bias and low variance; complex models the reverse. You diagnose which dominates: high bias → training error is also bad (use a richer model, better features); high variance → big train/validation gap (use regularization, more data). This framing guides every modeling decision, and interviewers use it to see whether you diagnose before acting.",
+      "key_points": ["Bias: wrong assumptions, underfitting. Variance: data sensitivity, overfitting", "Error = bias² + variance + noise", "Diagnose: bad training error → bias; big gap → variance", "Decisions follow the diagnosis: richer models vs regularization"]
+    },
+    "es": {
+      "question": "Explica la compensación sesgo-varianza (bias-variance tradeoff). ¿Cómo guía tus decisiones de modelado?",
+      "answer": "El sesgo es el error de suposiciones erróneas en el modelo (demasiado simple: subajuste); la varianza es el error de sensibilidad a las fluctuaciones de los datos de entrenamiento (demasiado complejo: sobreajuste). El error total esperado se descompone en sesgo², varianza y ruido irreducible. La compensación: los modelos simples tienen alto sesgo y baja varianza; los complejos, lo contrario. Se diagnostica cuál domina: sesgo alto → el error de entrenamiento también es malo (usar un modelo más rico, mejores características); varianza alta → brecha grande entrenamiento/validación (usar regularización, más datos). Este marco guía toda decisión de modelado, y los entrevistadores lo usan para ver si diagnosticas antes de actuar.",
+      "key_points": ["Sesgo: suposiciones erróneas, subajuste. Varianza: sensibilidad a datos, sobreajuste", "Error = sesgo² + varianza + ruido", "Diagnosticar: error de entrenamiento malo → sesgo; brecha grande → varianza", "Las decisiones siguen al diagnóstico: modelos más ricos vs regularización"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-006",
+    "slug": "l1-vs-l2-regularization",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["regularization", "L1", "L2", "feature selection"],
+    "en": {
+      "question": "What is the difference between L1 and L2 regularization?",
+      "answer": "Both add a penalty to the loss to shrink weights and reduce overfitting. L1 adds the absolute value of weights; its geometry (diamond-shaped constraint region) drives many weights exactly to zero, so it performs feature selection — useful when you suspect only a few features matter. L2 adds the squared weights; it shrinks all weights smoothly toward zero but rarely to exactly zero, spreading importance across features and giving smoother, more stable solutions. Magnitude matters too: L1 is less sensitive to outliers in the penalty than L2. The MAP view: L1 = Laplace prior, L2 = Gaussian prior.",
+      "key_points": ["L1: absolute penalty → sparse weights → feature selection", "L2: squared penalty → smooth shrinkage, no exact zeros", "L1 for interpretability/feature selection; L2 for stability", "MAP view: L1 ↔ Laplace prior, L2 ↔ Gaussian prior"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre regularización L1 y L2?",
+      "answer": "Ambas añaden una penalización a la pérdida para reducir pesos y disminuir el sobreajuste. L1 añade el valor absoluto de los pesos; su geometría (regla de restricción con forma de rombo) lleva muchos pesos exactamente a cero, así que realiza selección de características: útil cuando sospechas que solo importan unas pocas. L2 añade los pesos al cuadrado; encoge todos los pesos suavemente hacia cero pero rara vez exactamente a cero, repartiendo la importancia entre características y dando soluciones más suaves y estables. La magnitud también importa: L1 es menos sensible a atípicos en la penalización que L2. La visión MAP: L1 = prior laplaciana, L2 = prior gaussiana.",
+      "key_points": ["L1: penalización absoluta → pesos dispersos → selección de características", "L2: penalización cuadrada → encogimiento suave, ceros exactos raros", "L1 para interpretabilidad/selección; L2 para estabilidad", "Visión MAP: L1 ↔ prior laplaciana, L2 ↔ prior gaussiana"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-007",
+    "slug": "evaluate-classification-model",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon", "Stripe"],
+    "tags": ["evaluation", "imbalanced data", "metrics"],
+    "en": {
+      "question": "How do you evaluate a classification model? Why is accuracy alone not enough?",
+      "answer": "Evaluate with the full picture: confusion matrix, precision, recall, F1, ROC-AUC and PR-AUC, plus calibration if you use the probabilities. Accuracy alone fails on imbalanced data: a fraud model that predicts 'not fraud' always is 99.9% accurate on a 0.1% prevalence dataset while catching no fraud. Choose metrics by the cost of errors and the prevalence: PR-AUC over ROC-AUC when positives are rare. Also evaluate per-segment (does the model work equally for all user groups?), and in production track calibration drift and performance decay over time.",
+      "key_points": ["Full picture: matrix, precision, recall, F1, ROC/PR-AUC, calibration", "Accuracy fails on imbalanced data (99.9% ≠ useful)", "PR-AUC preferred when positives are rare", "Check per-segment performance; monitor drift in production"]
+    },
+    "es": {
+      "question": "¿Cómo evalúas un modelo de clasificación? ¿Por qué la exactitud (accuracy) sola no basta?",
+      "answer": "Se evalúa con el panorama completo: matriz de confusión, precisión, exhaustividad, F1, ROC-AUC y PR-AUC, más calibración si usas las probabilidades. La exactitud sola falla en datos desbalanceados: un modelo de fraude que siempre predice 'no fraude' tiene 99,9% de exactitud en un dataset con 0,1% de prevalencia mientras no atrapa nada. Se eligen métricas según el costo de los errores y la prevalencia: PR-AUC sobre ROC-AUC cuando los positivos son raros. También se evalúa por segmento (¿el modelo funciona igual para todos los grupos de usuarios?) y en producción se monitorea la deriva de calibración y el decaimiento del rendimiento con el tiempo.",
+      "key_points": ["Panorama completo: matriz, precisión, exhaustividad, F1, ROC/PR-AUC, calibración", "La exactitud falla en datos desbalanceados (99,9% ≠ útil)", "PR-AUC preferido cuando los positivos son raros", "Revisar rendimiento por segmento; monitorear deriva en producción"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-008",
+    "slug": "gradient-descent-explain",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["optimization", "gradient descent", "fundamentals"],
+    "en": {
+      "question": "Explain gradient descent. What are its variants and failure modes?",
+      "answer": "Gradient descent iteratively updates parameters in the direction of the steepest decrease of the loss function (the negative gradient), with a step size called the learning rate. Variants: stochastic/mini-batch gradient descent (updates from small batches — faster, noisier, often escapes shallow local minima), momentum (smooths oscillations), and adaptive methods like Adam that scale steps per parameter. Failure modes: learning rate too high → divergence or oscillation; too low → slow convergence; saddle points and local minima in non-convex landscapes; poor feature scaling worsens conditioning. Interviews expect intuition (walking downhill in fog) plus at least one failure mode and remedy.",
+      "key_points": ["Update along the negative gradient; learning rate = step size", "Mini-batch, momentum, Adam as variants", "Too high LR → divergence; too low → slow", "Non-convex landscapes: saddles, local minima; scaling matters"]
+    },
+    "es": {
+      "question": "Explica el descenso de gradiente (gradient descent). ¿Cuáles son sus variantes y modos de fallo?",
+      "answer": "El descenso de gradiente actualiza iterativamente los parámetros en la dirección del mayor descenso de la función de pérdida (el gradiente negativo), con un tamaño de paso llamado tasa de aprendizaje. Variantes: descenso de gradiente estocástico/por lotes pequeños (actualizaciones desde lotes: más rápido, más ruidoso, a veces escapa de mínimos locales someros), momentum (suaviza oscilaciones) y métodos adaptativos como Adam que escalan los pasos por parámetro. Modos de fallo: tasa de aprendizaje muy alta → divergencia u oscilación; muy baja → convergencia lenta; puntos de silla y mínimos locales en paisajes no convexos; el mal escalado de características empeora el condicionamiento. En entrevistas se espera la intuición (bajar una colina entre niebla) y al menos un modo de fallo con su remedio.",
+      "key_points": ["Actualizar según el gradiente negativo; tasa de aprendizaje = tamaño de paso", "Mini-lotes, momentum, Adam como variantes", "LR muy alta → divergencia; muy baja → lentitud", "Paisajes no convexos: sillas, mínimos locales; el escalado importa"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-009",
+    "slug": "train-test-split-vs-cross-validation",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["cross-validation", "evaluation", "methodology"],
+    "en": {
+      "question": "When do you use a simple train/test split versus cross-validation? What are the pitfalls of each?",
+      "answer": "A train/test split is fast and adequate for large datasets where a single holdout still gives a reliable estimate. Cross-validation (k-fold) averages performance over multiple splits, giving lower-variance estimates — essential for small datasets and for model/hyperparameter selection. Pitfalls of a single split: lucky or unlucky splits mislead; no uncertainty estimate. Pitfalls of CV: it can leak when preprocessing is done before splitting (fit scalers on train folds only), it's expensive for large data, and for time series you must use forward-chaining splits — random folds leak the future into the past. The senior signal: matching the method to data size, and knowing leakage cases.",
+      "key_points": ["Single split: fine for large data; CV for small data/selection", "CV reduces variance of the estimate but leaks if preprocessing precedes splitting", "Time series: forward chaining, never random folds", "Know the leakage cases — it's the classic senior trap"]
+    },
+    "es": {
+      "question": "¿Cuándo usas un split simple entrenamiento/prueba frente a validación cruzada? ¿Cuáles son las trampas de cada uno?",
+      "answer": "Un split entrenamiento/prueba es rápido y adecuado para datasets grandes donde una sola retención aún da una estimación fiable. La validación cruzada (k-fold) promedia el rendimiento sobre múltiples splits, dando estimaciones de menor varianza: esencial para datasets pequeños y para seleccionar modelos o hiperparámetros. Trampas de un split único: splits afortunados o desafortunados engañan; no da estimación de incertidumbre. Trampas de la CV: puede filtrar (leak) cuando el preprocesamiento se hace antes de dividir (ajustar escaladores solo en los pliegues de entrenamiento), es costosa con datos grandes, y en series temporales debes usar splits encadenados hacia adelante — pliegues aleatorios filtran el futuro hacia el pasado. La señal senior: igualar el método al tamaño de los datos y conocer los casos de filtrado.",
+      "key_points": ["Split único: bien para datos grandes; CV para datos pequeños/selección", "La CV reduce la varianza de la estimación pero filtra si el preprocesamiento precede a la división", "Series temporales: encadenado hacia adelante, nunca pliegues aleatorios", "Conocer los casos de leakage: la trampa senior clásica"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-010",
+    "slug": "data-leakage",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon", "Stripe"],
+    "tags": ["data leakage", "evaluation", "methodology"],
+    "en": {
+      "question": "What is data leakage, how do you detect it, and why is it so dangerous?",
+      "answer": "Data leakage is when information that should not be available at prediction time sneaks into training, producing inflated offline metrics and collapsed production performance. Classic sources: target-derived features (a feature computed after the outcome), duplicate rows across train and test, preprocessing fitted on the full dataset before splitting, and time-travel features in time series (using future aggregates). Detection: suspiciously high metrics, feature importance dominated by one odd feature, and auditing each feature's availability timeline ('could the serving system compute this at inference time?'). The senior answer includes a prevention habit: split first, then fit every preprocessing step on training data only.",
+      "key_points": ["Leakage = info unavailable at prediction time enters training", "Sources: target-derived features, duplicates, fit-before-split, future aggregates", "Detect: inflated metrics + audit feature timelines", "Prevention: split first, fit preprocessing on train only"]
+    },
+    "es": {
+      "question": "¿Qué es la filtración de datos (data leakage), cómo la detectas y por qué es tan peligrosa?",
+      "answer": "La filtración de datos ocurre cuando información que no debería estar disponible en el momento de la predicción se cuela en el entrenamiento, produciendo métricas offline infladas y un rendimiento que se desploma en producción. Fuentes clásicas: características derivadas del objetivo (una feature calculada después del resultado), filas duplicadas entre entrenamiento y prueba, preprocesamiento ajustado sobre el dataset completo antes de dividir, y características de viaje en el tiempo en series temporales (usar agregados futuros). Detección: métricas sospechosamente altas, importancia de características dominada por una extraña, y auditar la línea temporal de disponibilidad de cada característica ('¿podría el sistema de serving calcular esto en inferencia?'). La respuesta senior incluye un hábito de prevención: dividir primero, después ajustar cada paso de preprocesamiento solo con datos de entrenamiento.",
+      "key_points": ["Filtración = información no disponible en predicción entra al entrenamiento", "Fuentes: features del objetivo, duplicados, ajuste antes de dividir, agregados futuros", "Detectar: métricas infladas + auditar líneas temporales de features", "Prevenir: dividir primero, ajustar preprocesamiento solo con entrenamiento"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-011",
+    "slug": "transformer-architecture",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["OpenAI", "Google", "Meta", "Anthropic"],
+    "tags": ["transformers", "deep learning", "NLP"],
+    "en": {
+      "question": "Explain the transformer architecture at a high level. What made it replace RNNs?",
+      "answer": "Transformers process all tokens in parallel using self-attention: each token computes query, key and value vectors, and attention weights decide how much each token draws from every other token, regardless of distance. Positional encodings restore word order since attention is permutation-invariant. Multi-head attention lets different heads learn different relationships; stacked layers build abstractions. This replaced RNNs because RNNs process sequentially (slow to train, vanishing gradients over long range), while transformers parallelize training and model long-range dependencies directly. Key follow-ups interviewers ask: computational cost scaling with sequence length (quadratic attention), and why larger context windows are hard.",
+      "key_points": ["Self-attention: parallel, distance-independent token mixing", "Query/key/value + positional encodings", "Parallelizable training + long-range dependencies beat RNNs", "Follow-up: quadratic attention cost, context length limits"]
+    },
+    "es": {
+      "question": "Explica la arquitectura transformer a alto nivel. ¿Qué la hizo reemplazar a las RNN?",
+      "answer": "Los transformers procesan todos los tokens en paralelo usando auto-atención (self-attention): cada token calcula vectores query, key y value, y la atención decide cuánto aporta cada token desde todos los demás, con independencia de la distancia. Los codificados posicionales restauran el orden de las palabras, ya que la atención es invariante a permutaciones. La atención multi-cabeza permite que cada cabeza aprenda relaciones distintas; las capas apiladas construyen abstracciones. Esto reemplazó a las RNN porque procesan en secuencia (lentas de entrenar, gradientes que se desvanecen en rangos largos), mientras los transformers paralelizan el entrenamiento y modelan dependencias de largo alcance directamente. Los seguimientos que preguntan los entrevistadores: el costo computacional que escala con la longitud de la secuencia (atención cuadrática) y por qué las ventanas de contexto grandes son difíciles.",
+      "key_points": ["Auto-atención: mezcla de tokens paralela e independiente de la distancia", "Query/key/value + codificaciones posicionales", "Entrenamiento paralelizable + dependencias de largo alcance superan a las RNN", "Seguimiento: costo cuadrático de la atención, límites de contexto"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-012",
+    "slug": "deploy-monitor-ml-model",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon", "Netflix"],
+    "tags": ["MLOps", "deployment", "monitoring", "drift"],
+    "en": {
+      "question": "How would you deploy and monitor an ML model in production?",
+      "answer": "Deployment: serve the model behind a versioned API, with feature parity between training and serving (the same feature pipeline or a feature store), canary or shadow deployment before full rollout, and rollback plans. Monitoring has three layers: infrastructure (latency, errors, throughput), data (input drift — distribution of features changing — and label delay), and model (performance decay, calibration drift, prediction distribution shifts). Alerts fire on drift and performance decay, with a retraining path defined in advance. The senior signal: models decay silently, so monitoring is not optional, and you name what you would alert on (PSI/KL divergence on features, AUC drop on delayed labels).",
+      "key_points": ["Versioned serving + train/serve feature parity (feature store)", "Canary/shadow deployment, rollback plan", "Three monitoring layers: infra, data drift, model decay", "Alert on drift (PSI/KL) and performance decay; predefine retraining"]
+    },
+    "es": {
+      "question": "¿Cómo desplegarías y monitorizarías un modelo de ML en producción?",
+      "answer": "Despliegue: servir el modelo detrás de una API versionada, con paridad de características entre entrenamiento y serving (el mismo pipeline de features o un feature store), despliegue canario o en sombra antes del lanzamiento completo, y planes de reversión. La monitorización tiene tres capas: infraestructura (latencia, errores, throughput), datos (deriva de entrada — la distribución de las características cambia — y retraso de etiquetas) y modelo (decaimiento de rendimiento, deriva de calibración, cambios en la distribución de predicciones). Las alertas se disparan por deriva y decaimiento de rendimiento, con una ruta de reentrenamiento definida de antemano. La señal senior: los modelos decaen silenciosamente, así que la monitorización no es opcional, y nombras sobre qué alertarías (PSI/divergencia KL en features, caída de AUC con etiquetas retrasadas).",
+      "key_points": ["Serving versionado + paridad de features entrenamiento/serving (feature store)", "Despliegue canario/en sombra, plan de reversión", "Tres capas de monitoreo: infra, deriva de datos, decaimiento del modelo", "Alertar por deriva (PSI/KL) y decaimiento; reentrenamiento predefinido"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-013",
+    "slug": "recommendation-cold-start",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Amazon", "Netflix", "Meta", "Spotify"],
+    "tags": ["recommendations", "cold start", "systems"],
+    "en": {
+      "question": "How do you solve the cold-start problem in a recommendation system?",
+      "answer": "Cold start has two forms. New user: you have no interaction history, so use signup signals (demographics, stated interests), popular/trending items, and quick onboarding choices; then shift to personalization as interactions accumulate (exploration strategies like multi-armed bandits help). New item: no interactions exist, so rely on content-based features (text, images, categories) to place it near similar items, and give it controlled exposure to gather feedback. The interview signal is separating the two cases, mentioning exploration/exploitation trade-offs, and noting that pure collaborative filtering fails at cold start by construction.",
+      "key_points": ["Two problems: new users vs new items", "Users: signup signals, popularity, bandit exploration", "Items: content-based features + controlled exposure", "Collaborative filtering fails at cold start by construction"]
+    },
+    "es": {
+      "question": "¿Cómo resuelves el problema de arranque en frío (cold start) en un sistema de recomendación?",
+      "answer": "El arranque en frío tiene dos formas. Usuario nuevo: no tienes historial de interacciones, así que usas señales del registro (demografía, intereses declarados), elementos populares/tendencias y opciones rápidas de onboarding; luego pasas a personalización a medida que se acumulan interacciones (estrategias de exploración como las bandas de multi-brazo ayudan). Elemento nuevo: no existen interacciones, así que dependes de características por contenido (texto, imágenes, categorías) para colocarlo cerca de elementos similares, y le das exposición controlada para recoger feedback. La señal en la entrevista es separar los dos casos, mencionar las compensaciones exploración/explotación y notar que el filtrado colaborativo puro falla en frío por construcción.",
+      "key_points": ["Dos problemas: usuarios nuevos vs elementos nuevos", "Usuarios: señales de registro, popularidad, exploración con bandas", "Elementos: características por contenido + exposición controlada", "El filtrado colaborativo puro falla en frío por construcción"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-014",
+    "slug": "feature-engineering-selection",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["feature engineering", "feature selection", "modeling"],
+    "en": {
+      "question": "How do you choose and engineer features for a model?",
+      "answer": "Start from domain knowledge: which causal or correlational factors plausibly drive the target? Then validate empirically: feature importance, correlation with the target, ablation (remove a feature, measure impact), and mutual information for non-linear relationships. Engineering transforms raw signals into informative ones: ratios, aggregates over windows, interactions, encodings (one-hot, embeddings), and normalization. Guard against leakage (features must be computable at prediction time) and redundancy (highly correlated features destabilize linear models). The interview signal: you justify features with reasoning, not by throwing everything at the model.",
+      "key_points": ["Domain knowledge first, empirical validation after", "Ablation and importance to prune; aggregates/ratios/encodings to create", "Leakage check: computable at prediction time?", "Drop redundant/correlated features for stability"]
+    },
+    "es": {
+      "question": "¿Cómo eliges e ingenierizas características (features) para un modelo?",
+      "answer": "Se empieza por el conocimiento del dominio: ¿qué factores causales o correlacionales impulsan plausiblemente el objetivo? Después se valida empíricamente: importancia de características, correlación con el objetivo, ablación (quitar una feature, medir el impacto) e información mutua para relaciones no lineales. La ingeniería transforma señales crudas en informativas: razones, agregados sobre ventanas, interacciones, codificaciones (one-hot, embeddings) y normalización. Se previene la filtración (las features deben ser calculables en el momento de la predicción) y la redundancia (características muy correlacionadas desestabilizan los modelos lineales). La señal en la entrevista: justificas las features con razonamiento, no lanzándolo todo al modelo.",
+      "key_points": ["Conocimiento del dominio primero, validación empírica después", "Ablación e importancia para podar; razones/agregados/codificaciones para crear", "Comprobar leakage: ¿calculable en el momento de la predicción?", "Descartar features redundantes/correlacionadas por estabilidad"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-015",
+    "slug": "auc-roc",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["evaluation", "ROC", "metrics"],
+    "en": {
+      "question": "What is the ROC curve and what does AUC-ROC measure?",
+      "answer": "The ROC curve plots the true positive rate (recall) against the false positive rate at every classification threshold. AUC-ROC is the area under that curve: the probability that the model ranks a random positive above a random negative. An AUC of 0.5 is random guessing, 1.0 is perfect. It's threshold-independent, which makes it useful for comparing models, but on highly imbalanced data the PR curve (precision-recall) is more informative because the false positive rate is diluted by the many negatives.",
+      "key_points": ["TPR vs FPR across all thresholds", "AUC = P(random positive ranked above random negative)", "Threshold-independent: good for model comparison", "PR-AUC is more informative on imbalanced data"]
+    },
+    "es": {
+      "question": "¿Qué es la curva ROC y qué mide el AUC-ROC?",
+      "answer": "La curva ROC traza la tasa de verdaderos positivos (recall) contra la tasa de falsos positivos en cada umbral de clasificación. El AUC-ROC es el área bajo esa curva: la probabilidad de que el modelo clasifique por encima un positivo aleatorio respecto a un negativo aleatorio. Un AUC de 0,5 es adivinar al azar, 1,0 es perfecto. Es independiente del umbral, lo que lo hace útil para comparar modelos, pero en datos muy desbalanceados la curva PR (precisión-recall) es más informativa porque la tasa de falsos positivos se diluye con los muchos negativos.",
+      "key_points": ["TPR vs FPR en todos los umbrales", "AUC = P(positivo aleatorio por encima de negativo aleatorio)", "Independiente del umbral: bueno para comparar modelos", "PR-AUC es más informativo en datos desbalanceados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-016",
+    "slug": "decision-trees",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["decision trees", "fundamentals", "algorithms"],
+    "en": {
+      "question": "How does a decision tree work, and how does it decide where to split?",
+      "answer": "A decision tree recursively splits the data into subsets based on feature thresholds, choosing the split that best separates the classes — measured by impurity reduction (Gini impurity or information gain/entropy). It keeps splitting until a stopping criterion: maximum depth, minimum samples per leaf, or no further impurity reduction. Trees are intuitive and require no feature scaling, but a single deep tree overfits easily; that's why ensembles (random forests, boosting) exist.",
+      "key_points": ["Splits chosen by Gini/entropy reduction", "Stopping criteria: depth, min samples, no gain", "No feature scaling needed", "Single trees overfit → ensembles fix it"]
+    },
+    "es": {
+      "question": "¿Cómo funciona un árbol de decisión y cómo decide dónde dividir?",
+      "answer": "Un árbol de decisión divide recursivamente los datos en subconjuntos según umbrales de características, eligiendo la división que mejor separa las clases: medida por la reducción de impureza (impureza Gini o ganancia de información/entropía). Sigue dividiendo hasta un criterio de parada: profundidad máxima, mínimo de muestras por hoja, o que ya no haya reducción de impureza. Los árboles son intuitivos y no requieren escalado de características, pero un solo árbol profundo se sobreajusta fácilmente; por eso existen los ensambles (bosques aleatorios, boosting).",
+      "key_points": ["Divisiones elegidas por reducción de Gini/entropía", "Criterios de parada: profundidad, mín. muestras, sin ganancia", "No requiere escalado de características", "Un árbol único se sobreajusta → los ensambles lo corrigen"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-017",
+    "slug": "random-forests",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["random forest", "ensembles", "algorithms"],
+    "en": {
+      "question": "What is a random forest, and why is it more robust than a single decision tree?",
+      "answer": "A random forest is an ensemble of many decision trees, each trained on a bootstrap sample of the data and using a random subset of features at each split. Averaging the trees (voting for classification, mean for regression) reduces variance: individual trees overfit in different directions, and the average cancels much of that noise. The feature randomness decorrelates the trees, which is what actually makes the ensemble work. It's one of the strongest off-the-shelf algorithms for tabular data, robust to outliers and irrelevant features, with little tuning needed.",
+      "key_points": ["Bagging + random feature subsets", "Variance reduction by averaging", "Feature randomness decorrelates trees", "Strong default for tabular data; robust to noise"]
+    },
+    "es": {
+      "question": "¿Qué es un bosque aleatorio y por qué es más robusto que un solo árbol de decisión?",
+      "answer": "Un bosque aleatorio es un ensamble de muchos árboles de decisión, cada uno entrenado con una muestra bootstrap de los datos y usando un subconjunto aleatorio de características en cada división. Promediar los árboles (votación en clasificación, media en regresión) reduce la varianza: los árboles individuales se sobreajustan en direcciones distintas, y el promedio cancela buena parte de ese ruido. La aleatorización de características decorrelaciona los árboles, que es lo que realmente hace funcionar el ensamble. Es uno de los algoritmos más fuertes listos para usar en datos tabulares, robusto ante atípicos y características irrelevantes, con poco ajuste necesario.",
+      "key_points": ["Bagging + subconjuntos aleatorios de características", "Reducción de varianza por promediación", "La aleatorización decorrelaciona los árboles", "Default fuerte para datos tabulares; robusto al ruido"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-018",
+    "slug": "k-means",
+    "category": "ai_ml",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["clustering", "k-means", "unsupervised"],
+    "en": {
+      "question": "Explain the K-means algorithm. How do you choose K?",
+      "answer": "K-means partitions data into K clusters by iterating: assign each point to the nearest centroid, then recompute each centroid as the mean of its assigned points, until assignments stabilize. It's fast and scales, but sensitive to initialization (mitigated by k-means++), to outliers (mean-based), and it assumes roughly spherical clusters of similar size. Choosing K: the elbow method (diminishing returns in within-cluster sum of squares) or the silhouette score; in practice, try several K and combine with domain sense. Variants: K-medoids (robust to outliers), DBSCAN (arbitrary shapes, no K needed).",
+      "key_points": ["Assign → recompute centroids → repeat", "k-means++ for initialization", "Elbow/silhouette to choose K", "Fails on non-spherical clusters → DBSCAN"]
+    },
+    "es": {
+      "question": "Explica el algoritmo K-means. ¿Cómo eliges K?",
+      "answer": "K-means particiona los datos en K clústeres iterando: asignar cada punto al centroide más cercano, luego recalcular cada centroide como la media de sus puntos asignados, hasta que las asignaciones se estabilizan. Es rápido y escala, pero sensible a la inicialización (mitigado con k-means++), a los atípicos (basado en medias), y asume clústeres aproximadamente esféricos de tamaño similar. Para elegir K: el método del codo (rendimientos decrecientes en la suma de cuadrados intra-clúster) o la puntuación de silueta; en la práctica, se prueba con varios K y se combina con el sentido del dominio. Variantes: K-medoids (robusto a atípicos), DBSCAN (formas arbitrarias, sin necesidad de K).",
+      "key_points": ["Asignar → recalcular centroides → repetir", "k-means++ para la inicialización", "Codo/silueta para elegir K", "Falla en clústeres no esféricos → DBSCAN"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-019",
+    "slug": "bagging-vs-boosting",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["ensembles", "bagging", "boosting"],
+    "en": {
+      "question": "What is the difference between bagging and boosting? Give an example of each.",
+      "answer": "Bagging trains independent models in parallel on bootstrap samples and averages them — it reduces variance (random forest is the canonical example). Boosting trains models sequentially, each one focusing on the errors of the previous — it reduces bias (AdaBoost, gradient boosting, XGBoost). Intuition: bagging = many experts voting independently; boosting = a chain of specialists correcting each predecessor's mistakes. Practical trade-offs: bagging parallelizes trivially and is robust; boosting is usually more accurate but slower to train and more sensitive to noisy labels/outliers (it keeps chasing errors).",
+      "key_points": ["Bagging = parallel, variance reduction (random forest)", "Boosting = sequential, bias reduction (XGBoost)", "Bagging robust; boosting more accurate but slower", "Boosting sensitive to label noise"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre bagging y boosting? Pon un ejemplo de cada uno.",
+      "answer": "El bagging entrena modelos independientes en paralelo sobre muestras bootstrap y los promedia: reduce la varianza (el bosque aleatorio es el ejemplo canónico). El boosting entrena modelos secuencialmente, cada uno enfocándose en los errores del anterior: reduce el sesgo (AdaBoost, gradient boosting, XGBoost). Intuición: bagging = muchos expertos votando de forma independiente; boosting = una cadena de especialistas que corrigen los errores de su predecesor. Compensaciones prácticas: el bagging se paraleliza trivialmente y es robusto; el boosting suele ser más preciso pero más lento de entrenar y más sensible a etiquetas ruidosas/atípicos (sigue persiguiendo errores).",
+      "key_points": ["Bagging = paralelo, reducción de varianza (bosque aleatorio)", "Boosting = secuencial, reducción de sesgo (XGBoost)", "Bagging robusto; boosting más preciso pero más lento", "Boosting sensible al ruido de etiquetas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-020",
+    "slug": "cross-entropy-vs-mse",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["loss functions", "cross-entropy", "MSE"],
+    "en": {
+      "question": "When would you use cross-entropy loss vs mean squared error?",
+      "answer": "The choice follows the output distribution assumption. MSE comes from assuming Gaussian noise — appropriate for regression with continuous outputs. Cross-entropy comes from maximum likelihood under a categorical/binary distribution — appropriate for classification with probabilistic outputs. A subtle but important point: for classification, using MSE with sigmoid saturates gradients (when the prediction is confidently wrong, the gradient is tiny), while cross-entropy keeps gradients large — that's why cross-entropy is the standard for classification. Conversely, MSE on probabilities ignores the probabilistic structure. Interview signal: connecting the loss to the likelihood assumption, not memorizing 'classification = cross-entropy'.",
+      "key_points": ["MSE ↔ Gaussian likelihood (regression)", "Cross-entropy ↔ categorical likelihood (classification)", "MSE + sigmoid saturates gradients", "Connect loss to likelihood assumption"]
+    },
+    "es": {
+      "question": "¿Cuándo usarías la pérdida de entropía cruzada (cross-entropy) frente al error cuadrático medio (MSE)?",
+      "answer": "La elección sigue la suposición de distribución de la salida. MSE viene de asumir ruido gaussiano: apropiado para regresión con salidas continuas. Cross-entropy viene de la máxima verosimilitud bajo una distribución categórica/binaria: apropiada para clasificación con salidas probabilísticas. Un matiz sutil pero importante: para clasificación, usar MSE con sigmoide satura los gradientes (cuando la predicción está confusamente equivocada, el gradiente es minúsculo), mientras que cross-entropy mantiene los gradientes grandes: por eso cross-entropy es el estándar en clasificación. A la inversa, MSE sobre probabilidades ignora la estructura probabilística. Señal en entrevista: conectar la pérdida con la suposición de verosimilitud, no memorizar 'clasificación = cross-entropy'.",
+      "key_points": ["MSE ↔ verosimilitud gaussiana (regresión)", "Cross-entropy ↔ verosimilitud categórica (clasificación)", "MSE + sigmoide satura los gradientes", "Conectar la pérdida con la suposición de verosimilitud"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-021",
+    "slug": "vanishing-gradients",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["deep learning", "gradients", "backpropagation"],
+    "en": {
+      "question": "What causes vanishing or exploding gradients, and how do you fix them?",
+      "answer": "In deep networks, gradients are computed by the chain rule through many layers. With saturating activations (sigmoid, tanh), repeated multiplication of derivatives < 1 makes gradients vanish exponentially with depth — early layers stop learning. Activations or weights > 1 make gradients explode, destabilizing training. Fixes: ReLU-family activations (derivatives don't saturate at 1), proper initialization (He/Xavier, scaled by layer width), normalization layers (batch norm, layer norm), residual connections (gradients flow through skip paths), and gradient clipping for explosions. Understanding this explains why deep plain networks were hard to train before ResNets.",
+      "key_points": ["Chain rule through depth", "Saturating activations → vanishing; large weights → exploding", "ReLU + initialization + normalization + residuals + clipping", "Explains pre-ResNet training difficulty"]
+    },
+    "es": {
+      "question": "¿Qué causa gradientes que se desvanecen o explotan, y cómo lo arreglas?",
+      "answer": "En redes profundas, los gradientes se calculan por la regla de la cadena a través de muchas capas. Con activaciones saturantes (sigmoide, tanh), la multiplicación repetida de derivadas < 1 hace que los gradientes se desvanecan exponencialmente con la profundidad: las capas primeras dejan de aprender. Activaciones o pesos > 1 hacen que los gradientes exploten, desestabilizando el entrenamiento. Arreglos: activaciones tipo ReLU (las derivadas no saturan en 1), inicialización adecuada (He/Xavier, escalada por el ancho de la capa), capas de normalización (batch norm, layer norm), conexiones residuales (los gradientes fluyen por las rutas de salto), y recorte de gradientes (clipping) para las explosiones. Entender esto explica por qué las redes profundas planas eran difíciles de entrenar antes de ResNet.",
+      "key_points": ["Regla de la cadena a través de la profundidad", "Activaciones saturantes → desvanecimiento; pesos grandes → explosión", "ReLU + inicialización + normalización + residuales + clipping", "Explica la dificultad de entrenamiento pre-ResNet"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-022",
+    "slug": "batch-normalization",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["deep learning", "normalization", "training"],
+    "en": {
+      "question": "What does batch normalization do, and why does it help?",
+      "answer": "Batch normalization normalizes the activations of a layer across the minibatch (subtract the mean, divide by the standard deviation), then rescales with learned parameters. Benefits: reduces internal covariate shift (the distribution each layer sees changes as earlier layers update), allows higher learning rates, acts as a mild regularizer, and smooths the loss landscape. Caveats interviewers probe: it behaves differently at train vs inference time (uses running statistics at inference), doesn't help (or hurts) with very small batches, and layer norm is often preferred for sequence models (RNNs, transformers) because it normalizes per-sample, not per-batch. The signal: knowing the train/inference discrepancy and when layer norm wins.",
+      "key_points": ["Normalizes activations across the batch + learned rescale", "Allows higher LR, mild regularization", "Train uses batch stats, inference uses running stats", "Layer norm for sequences"]
+    },
+    "es": {
+      "question": "¿Qué hace la normalización por lotes (batch normalization) y por qué ayuda?",
+      "answer": "La normalización por lotes normaliza las activaciones de una capa a través del mini-lote (resta la media, divide entre la desviación estándar), y luego reescala con parámetros aprendidos. Beneficios: reduce el desplazamiento de covariables internas (la distribución que ve cada capa cambia conforme se actualizan las capas anteriores), permite tasas de aprendizaje más altas, actúa como regularizador suave, y suaviza el paisaje de pérdida. Matices que indagan los entrevistadores: se comporta de forma distinta en entrenamiento vs inferencia (usa estadísticas acumuladas en inferencia), no ayuda (o perjudica) con lotes muy pequeños, y layer norm se prefiere en modelos de secuencias (RNN, transformers) porque normaliza por muestra, no por lote. La señal: conocer la discrepancia entrenamiento/inferencia y cuándo gana layer norm.",
+      "key_points": ["Normaliza activaciones a través del lote + reescala aprendida", "Permite LR más alto, regularización suave", "Entrenamiento usa estadísticas del lote, inferencia usa acumuladas", "Layer norm para secuencias"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-023",
+    "slug": "pca",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["PCA", "dimensionality reduction", "unsupervised"],
+    "en": {
+      "question": "What is PCA? What are its limitations?",
+      "answer": "Principal Component Analysis finds the directions of maximum variance in the data and projects onto them, producing uncorrelated components ordered by explained variance. Uses: dimensionality reduction before modeling (fewer features, less noise, faster), visualization (2–3 components), and decorrelation. Limitations: linear method (fails on curved manifolds — kernel PCA or autoencoders for those); sensitive to scaling (standardize first); components are hard to interpret (mixtures of original features); unsupervised — ignores the target, so for supervised reduction use LDA or partial least squares. Choose the number of components via the explained variance curve or a scree plot.",
+      "key_points": ["Directions of maximum variance", "Linear method", "Standardize before", "Hard to interpret; unsupervised (LDA if target matters)"]
+    },
+    "es": {
+      "question": "¿Qué es PCA? ¿Cuáles son sus limitaciones?",
+      "answer": "El Análisis de Componentes Principales (PCA) encuentra las direcciones de máxima varianza en los datos y proyecta sobre ellas, produciendo componentes no correlacionados ordenados por varianza explicada. Usos: reducción de dimensionalidad antes del modelado (menos características, menos ruido, más rápido), visualización (2–3 componentes), y decorrelación. Limitaciones: es un método lineal (falla en manifolds curvos: kernel PCA o autoencoders para eso); sensible a la escala (estandariza primero); los componentes son difíciles de interpretar (mezclas de las características originales); es no supervisado: ignora el objetivo, así que para reducción supervisada usa LDA o mínimos cuadrados parciales. Elige el número de componentes con la curva de varianza explicada o un diagrama de scree.",
+      "key_points": ["Direcciones de máxima varianza", "Método lineal", "Estandariza antes", "Difícil de interpretar; no supervisado (LDA si importa el objetivo)"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-024",
+    "slug": "cnn-rnn-transformer",
+    "category": "ai_ml",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "OpenAI", "Anthropic"],
+    "tags": ["deep learning", "architectures", "CNN", "RNN"],
+    "en": {
+      "question": "When would you use a CNN, an RNN, or a transformer? What are the trade-offs?",
+      "answer": "CNNs excel at local, translation-invariant patterns (images: edges, textures) via convolutions with shared weights — efficient, parallel, but limited receptive field per layer. RNNs process sequences step by step with hidden state — natural for time dependence, but sequential (hard to parallelize) and prone to vanishing gradients over long range; LSTMs/GRUs mitigate but don't eliminate. Transformers process all positions in parallel with attention — model long-range dependencies directly and train fast, but attention is quadratic in sequence length and they need large data to shine. Modern reality: transformers dominate NLP and have expanded to vision; CNNs remain efficient for many vision tasks; RNNs are niche (edge devices, streaming). The signal: reasoning by data structure and compute, not fashion.",
+      "key_points": ["CNN = local patterns, parallel", "RNN = sequential state, weak long-range", "Transformer = parallel attention, strong long-range, quadratic cost", "Choose by structure + compute, not fashion"]
+    },
+    "es": {
+      "question": "¿Cuándo usarías una CNN, una RNN o un transformer? ¿Cuáles son las compensaciones?",
+      "answer": "Las CNN destacan en patrones locales invariantes a la traslación (imágenes: bordes, texturas) mediante convoluciones con pesos compartidos: eficientes, paralelas, pero con campo receptivo limitado por capa. Las RNN procesan secuencias paso a paso con estado oculto: naturales para dependencia temporal, pero secuenciales (difíciles de paralelizar) y propensas a gradientes que se desvanecen en rangos largos; LSTM/GRU mitigan pero no eliminan. Los transformers procesan todas las posiciones en paralelo con atención: modelan dependencias de largo alcance directamente y entrenan rápido, pero la atención es cuadrática en la longitud de la secuencia y necesitan muchos datos para brillar. La realidad moderna: los transformers dominan NLP y se han expandido a visión; las CNN siguen siendo eficientes para muchas tareas de visión; las RNN son nicho (dispositivos edge, streaming). La señal: razonar por estructura de datos y cómputo, no por moda.",
+      "key_points": ["CNN = patrones locales, paralela", "RNN = estado secuencial, débil en largo alcance", "Transformer = atención paralela, fuerte en largo alcance, costo cuadrático", "Elegir por estructura + cómputo, no por moda"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-025",
+    "slug": "rag",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["RAG", "LLM", "retrieval"],
+    "en": {
+      "question": "What is Retrieval-Augmented Generation (RAG)? When would you use it over fine-tuning?",
+      "answer": "RAG grounds an LLM's answers in external knowledge: at query time, retrieve relevant documents (vector search over embeddings, often hybrid with keyword search) and include them in the prompt, so the model answers from provided context instead of parametric memory. Benefits: knowledge up to date without retraining, citations/auditability, reduced hallucinations on factual questions, domain knowledge without training data. Fine-tuning is better for behavior/style/format and task-specific patterns, not for injecting fresh knowledge. Production RAG concerns interviewers probe: chunking strategy, retrieval quality (reranking, hybrid search), context window limits, evaluation (retrieval metrics vs generation metrics), and freshness pipelines. The signal: 'RAG for knowledge, fine-tuning for behavior'.",
+      "key_points": ["Retrieval grounds generation in provided context", "Up-to-date knowledge, citations, fewer hallucinations", "Fine-tuning = behavior, RAG = knowledge", "Chunking + retrieval quality + evaluation are the hard parts"]
+    },
+    "es": {
+      "question": "¿Qué es la generación aumentada por recuperación (RAG)? ¿Cuándo la usarías sobre el fine-tuning?",
+      "answer": "RAG fundamenta las respuestas de un LLM en conocimiento externo: en el momento de la consulta, se recuperan documentos relevantes (búsqueda vectorial sobre embeddings, a menudo híbrida con búsqueda por palabras clave) y se incluyen en el prompt, para que el modelo responda desde el contexto provisto en vez de su memoria paramétrica. Beneficios: conocimiento actualizado sin reentrenar, citas/auditabilidad, menos alucinaciones en preguntas factuales, conocimiento de dominio sin datos de entrenamiento. El fine-tuning es mejor para comportamiento/estilo/formato y patrones específicos de tarea, no para inyectar conocimiento fresco. Las preocupaciones de RAG en producción que indagan los entrevistadores: estrategia de fragmentación (chunking), calidad de la recuperación (reranking, búsqueda híbrida), límites de la ventana de contexto, evaluación (métricas de recuperación vs de generación), y pipelines de frescura. La señal: 'RAG para conocimiento, fine-tuning para comportamiento'.",
+      "key_points": ["La recuperación fundamenta la generación en el contexto provisto", "Conocimiento actualizado, citas, menos alucinaciones", "Fine-tuning = comportamiento, RAG = conocimiento", "Chunking + calidad de recuperación + evaluación son lo difícil"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-026",
+    "slug": "llm-hallucinations",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["LLM", "hallucinations", "reliability"],
+    "en": {
+      "question": "What causes LLM hallucinations, and how do you reduce them in production?",
+      "answer": "Hallucinations occur when the model generates plausible but incorrect content — the model predicts likely text, not verified truth. Causes: gaps or errors in training data, overfitting to patterns without grounding, prompts that force an answer when none exists, decoding settings (high temperature), and lack of context. Production mitigations: RAG with citations, structured outputs/constrained decoding (JSON schemas, function calling), self-consistency (sample and vote), verification steps (check citations, run code), 'I don't know' as a valid answer, and human-in-the-loop for high-stakes outputs. Evaluation: measure hallucination rates on domain-specific benchmarks, monitor in production with user feedback. The senior signal: hallucinations can't be eliminated, only managed — design so wrong answers are cheap to catch.",
+      "key_points": ["Plausible text ≠ verified truth", "RAG + structured outputs + verification", "'I don't know' as valid answer", "Measure rates per domain; manage, don't eliminate"]
+    },
+    "es": {
+      "question": "¿Qué causa las alucinaciones de los LLM y cómo las reduces en producción?",
+      "answer": "Las alucinaciones ocurren cuando el modelo genera contenido plausible pero incorrecto: el modelo predice texto probable, no verdad verificada. Causas: huecos o errores en los datos de entrenamiento, sobreajuste a patrones sin fundamentación, prompts que fuerzan una respuesta cuando no existe, ajustes de decodificación (temperatura alta), y falta de contexto. Mitigaciones en producción: RAG con citas, salidas estructuradas/decodificación restringida (esquemas JSON, function calling), auto-consistencia (muestrear y votar), pasos de verificación (comprobar citas, ejecutar código), 'no lo sé' como respuesta válida, y humano en el circuito para salidas de alto riesgo. Evaluación: medir tasas de alucinación en benchmarks específicos del dominio, monitorear en producción con feedback de usuarios. La señal senior: las alucinaciones no se eliminan, se gestionan: diseña el sistema para que las respuestas erróneas sean baratas de atrapar.",
+      "key_points": ["Texto plausible ≠ verdad verificada", "RAG + salidas estructuradas + verificación", "'No lo sé' como respuesta válida", "Medir tasas por dominio; gestionar, no eliminar"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-027",
+    "slug": "rlhf",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["RLHF", "alignment", "LLM"],
+    "en": {
+      "question": "Explain RLHF (reinforcement learning from human feedback). Why do models need it?",
+      "answer": "Pretraining gives a model knowledge and next-token prediction, but not helpfulness: base models ramble, ignore instructions, or produce plausible-but-unhelpful text. RLHF aligns the model with human preferences in three stages: 1) supervised fine-tuning on demonstrations; 2) training a reward model from human comparisons (which response is better?); 3) reinforcement learning (PPO) optimizing the policy against the reward model, usually with a KL penalty to not drift too far from the fine-tuned model. Newer variants simplify this: DPO optimizes preferences directly without an explicit reward model; RLAIF uses AI feedback. Interview signals: knowing why it exists (base models aren't assistants), the comparison-data bottleneck, and reward hacking (optimizing the reward, not true quality).",
+      "key_points": ["Base models know but aren't helpful", "SFT → reward model → RL optimization", "KL penalty anchors; DPO/RLAIF simplify", "Reward hacking is the failure mode"]
+    },
+    "es": {
+      "question": "Explica RLHF (aprendizaje por refuerzo con retroalimentación humana). ¿Por qué los modelos lo necesitan?",
+      "answer": "El preentrenamiento da a un modelo conocimiento y predicción del siguiente token, pero no utilidad: los modelos base divagan, ignoran instrucciones, o producen texto plausible pero poco útil. RLHF alinea el modelo con las preferencias humanas en tres etapas: 1) fine-tuning supervisado sobre demostraciones; 2) entrenamiento de un modelo de recompensa con comparaciones humanas (¿cuál respuesta es mejor?); 3) aprendizaje por refuerzo (PPO) optimizando la política contra el modelo de recompensa, usualmente con una penalización KL para no desviarse demasiado del modelo ajustado. Variantes más nuevas lo simplifican: DPO optimiza las preferencias directamente sin un modelo de recompensa explícito; RLAIF usa retroalimentación de IA. Señales en entrevista: saber por qué existe (los modelos base no son asistentes), el cuello de botella de los datos de comparación, y el reward hacking (optimizar la recompensa, no la calidad real).",
+      "key_points": ["Los modelos base saben pero no ayudan", "SFT → modelo de recompensa → optimización RL", "La penalización KL ancla; DPO/RLAIF simplifican", "Reward hacking es el modo de fallo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-028",
+    "slug": "llm-evaluation",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["OpenAI", "Anthropic", "Google", "Meta"],
+    "tags": ["LLM", "evaluation", "benchmarks"],
+    "en": {
+      "question": "How do you evaluate an LLM application? Why aren't benchmarks enough?",
+      "answer": "Benchmarks (MMLU, HumanEval) measure general ability but not your application's success: they're public (contamination risk), aggregate, and don't reflect your users' distribution. Production evaluation layers: 1) task-specific eval sets built from real user queries (golden datasets); 2) automated metrics where meaningful (exact match, BLEU for translation) plus LLM-as-judge for subjective quality (with calibration against human labels); 3) human evaluation for high-stakes decisions; 4) online metrics: user feedback, acceptance rates, edit distances, task completion. The hard parts interviewers probe: non-determinism (same prompt, different outputs → need multiple samples), judge bias (position, verbosity), and drift as the model/prompt changes — evaluations must run continuously, not once.",
+      "key_points": ["Benchmarks ≠ your application", "Golden datasets from real queries", "LLM-as-judge calibrated with humans", "Non-determinism requires repeated sampling; evaluate continuously"]
+    },
+    "es": {
+      "question": "¿Cómo evalúas una aplicación con LLM? ¿Por qué los benchmarks no bastan?",
+      "answer": "Los benchmarks (MMLU, HumanEval) miden capacidad general pero no el éxito de tu aplicación: son públicos (riesgo de contaminación), agregados, y no reflejan la distribución de tus usuarios. Las capas de evaluación en producción: 1) conjuntos de evaluación específicos de tarea construidos con consultas reales de usuarios (datasets dorados); 2) métricas automáticas donde tienen sentido (coincidencia exacta, BLEU para traducción) más LLM-como-juez para calidad subjetiva (con calibración contra etiquetas humanas); 3) evaluación humana para decisiones de alto riesgo; 4) métricas online: feedback de usuarios, tasas de aceptación, distancias de edición, finalización de tareas. Las partes difíciles que indagan los entrevistadores: el no determinismo (mismo prompt, salidas distintas: necesitan múltiples muestras), el sesgo del juez (posición, verbosidad), y la deriva conforme cambia el modelo/prompt: las evaluaciones deben correr continuamente, no una vez.",
+      "key_points": ["Benchmarks ≠ tu aplicación", "Datasets dorados de consultas reales", "LLM-como-juez calibrado con humanos", "El no determinismo exige muestreo repetido; evaluar continuamente"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-029",
+    "slug": "transfer-learning",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "OpenAI"],
+    "tags": ["transfer learning", "fine-tuning", "pretraining"],
+    "en": {
+      "question": "What is transfer learning? When do you fine-tune vs use a model as a feature extractor?",
+      "answer": "Transfer learning reuses a model trained on a large dataset (source) for a different but related task (target): the pretrained model already encodes general features (edges/textures in vision, grammar/semantics in language), so you need far less data and compute. Fine-tuning updates all (or most) weights on your task — best when your data resembles the pretraining domain and you have enough data to avoid catastrophic forgetting. Feature extraction freezes the base and trains only a new head — best with small datasets or when you need to preserve the base behavior. Catastrophic forgetting is the key risk of aggressive fine-tuning: mitigated with low learning rates, gradual unfreezing, or mixing in pretraining data. The interview signal: deciding by data size + domain gap, not by habit.",
+      "key_points": ["Pretrained features → less data/compute", "Fine-tune when data sufficient and domain close", "Freeze base for small data", "Catastrophic forgetting → low LR, gradual unfreezing"]
+    },
+    "es": {
+      "question": "¿Qué es el aprendizaje por transferencia? ¿Cuándo haces fine-tuning vs usar un modelo como extractor de características?",
+      "answer": "El aprendizaje por transferencia reutiliza un modelo entrenado sobre un dataset grande (fuente) para una tarea diferente pero relacionada (objetivo): el modelo preentrenado ya codifica características generales (bordes/texturas en visión, gramática/semántica en lenguaje), así que necesitas mucha menos datos y cómputo. El fine-tuning actualiza todos (o la mayoría) de los pesos en tu tarea: mejor cuando tus datos se parecen al dominio de preentrenamiento y tienes datos suficientes para evitar el olvido catastrófico. La extracción de características congela la base y entrena solo una cabeza nueva: mejor con datasets pequeños o cuando necesitas preservar el comportamiento base. El olvido catastrófico es el riesgo clave del fine-tuning agresivo: se mitiga con tasas de aprendizaje bajas, descongelamiento gradual, o mezclando datos de preentrenamiento. La señal en entrevista: decidir por tamaño de datos + brecha de dominio, no por costumbre.",
+      "key_points": ["Características preentrenadas → menos datos/cómputo", "Fine-tuning cuando hay datos suficientes y dominio cercano", "Congelar la base para datos pequeños", "Olvido catastrófico → LR bajo, descongelamiento gradual"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-030",
+    "slug": "model-compression",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Apple", "NVIDIA"],
+    "tags": ["compression", "quantization", "distillation"],
+    "en": {
+      "question": "How do you deploy a large model on constrained hardware? Explain quantization and distillation.",
+      "answer": "Quantization represents weights (and activations) with fewer bits (float32 → int8 → int4): memory drops proportionally, inference speeds up (integer ops are faster), with small accuracy loss; post-training quantization is cheap, quantization-aware training during training is more accurate. Distillation trains a small 'student' model to imitate a large 'teacher' — not just hard labels but the teacher's soft outputs (probabilities carry more information): the student learns the teacher's generalizations. Pruning removes low-magnitude weights or structures, then fine-tunes to recover accuracy. Choice depends on the constraint: memory → quantization; latency → distillation to a smaller architecture; often combined. The senior signal: the accuracy-cost trade-off of each, and that compression is validated on the actual target hardware.",
+      "key_points": ["Quantization = fewer bits, less memory, faster", "Distillation = student imitates teacher's soft outputs", "Pruning + fine-tuning", "Validate on target hardware"]
+    },
+    "es": {
+      "question": "¿Cómo despliegas un modelo grande en hardware limitado? Explica cuantización y destilación.",
+      "answer": "La cuantización representa pesos (y activaciones) con menos bits (float32 → int8 → int4): la memoria cae proporcionalmente, la inferencia se acelera (las operaciones enteras son más rápidas), con pequeña pérdida de exactitud; la cuantización post-entrenamiento es barata, la cuantización consciente del entrenamiento durante el entrenamiento es más precisa. La destilación entrena un modelo 'estudiante' pequeño para imitar a un 'maestro' grande: no solo etiquetas duras sino las salidas suaves del maestro (las probabilidades llevan más información): el estudiante aprende las generalizaciones del maestro. El podado (pruning) elimina pesos o estructuras de baja magnitud, y luego se fine-tunea para recuperar exactitud. La elección depende de la restricción: memoria → cuantización; latencia → destilación a una arquitectura más pequeña; a menudo se combinan. La señal senior: la compensación exactitud-costo de cada una, y que la compresión se valida en el hardware objetivo real.",
+      "key_points": ["Cuantización = menos bits, menos memoria, más rápido", "Destilación = el estudiante imita las salidas suaves del maestro", "Podado + fine-tuning", "Validar en el hardware objetivo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-031",
+    "slug": "time-series-pitfalls",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Amazon", "Netflix"],
+    "tags": ["time series", "leakage", "forecasting"],
+    "en": {
+      "question": "What are the main pitfalls when building ML models on time series data?",
+      "answer": "The defining difference: time series have temporal dependence, so random splits leak the future into the past. Pitfalls: 1) validation — use forward-chaining (rolling) splits, never random folds; 2) leakage — features must use only information available at prediction time (no future aggregates, no centered moving averages); 3) non-stationarity — patterns change over time, so a model trained on 2020–2022 may fail on 2024; monitor and retrain; 4) extrapolation — tree models can't extrapolate beyond the training range (linear models can); 5) evaluation — backtesting over multiple periods, not a single split. The senior signal: mentioning that the train/test boundary must respect time, and that drift is expected, not a bug.",
+      "key_points": ["Forward-chaining splits, never random", "Features from past only", "Non-stationarity → retrain", "Trees don't extrapolate; backtest over multiple periods"]
+    },
+    "es": {
+      "question": "¿Cuáles son las trampas principales al construir modelos de ML sobre datos de series temporales?",
+      "answer": "La diferencia definitoria: las series temporales tienen dependencia temporal, así que los splits aleatorios filtran el futuro hacia el pasado. Trampas: 1) validación: usa splits encadenados hacia adelante (rolling), nunca pliegues aleatorios; 2) filtración: las características deben usar solo información disponible en el momento de la predicción (sin agregados futuros, sin medias móviles centradas); 3) no estacionariedad: los patrones cambian con el tiempo, así que un modelo entrenado en 2020–2022 puede fallar en 2024: monitorea y reentrena; 4) extrapolación: los modelos de árbol no pueden extrapolar más allá del rango de entrenamiento (los lineales sí); 5) evaluación: backtesting sobre múltiples periodos, no un solo split. La señal senior: mencionar que la frontera entrenamiento/prueba debe respetar el tiempo, y que la deriva es esperable, no un bug.",
+      "key_points": ["Splits encadenados hacia adelante, nunca aleatorios", "Características solo del pasado", "No estacionariedad → reentrenar", "Los árboles no extrapolan; backtesting sobre múltiples periodos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "ml-032",
+    "slug": "fraud-detection-design",
+    "category": "ai_ml",
+    "level": "senior",
+    "companies": ["Stripe", "PayPal", "Amazon", "Google"],
+    "tags": ["ML system design", "fraud", "anomaly detection"],
+    "en": {
+      "question": "Design an ML system for real-time fraud detection.",
+      "answer": "Requirements: score transactions in milliseconds, extreme class imbalance (fraud ≈ 0.1%), adversarial drift (fraudsters adapt), cost asymmetry (blocking a legit transaction loses revenue; missing fraud loses money + trust). Architecture: feature store (real-time + historical features: velocity, device, geography), streaming scoring service, model choice favoring interpretability + speed (gradient-boosted trees; rules as fallback), threshold tuned by cost analysis not default 0.5, human review queue for borderline cases. Monitoring: label delay (fraud confirmed days later), drift detection, champion/challenger retraining. Evaluation: precision/recall at the operating threshold, cost-based metrics, A/B against rules. The senior signal: addressing label delay and adversarial drift unprompted — they're what makes this problem hard.",
+      "key_points": ["Latency + imbalance + adversarial drift + cost asymmetry", "Feature store + streaming scoring", "Threshold by cost, not 0.5", "Label delay and drift are the hard parts"]
+    },
+    "es": {
+      "question": "Diseña un sistema de ML para detección de fraude en tiempo real.",
+      "answer": "Requisitos: puntuar transacciones en milisegundos, desbalance extremo de clases (fraude ≈ 0,1%), deriva adversarial (los estafadores se adaptan), asimetría de costos (bloquear una transacción legítima pierde ingresos; perder un fraude pierde dinero + confianza). Arquitectura: feature store (características en tiempo real + históricas: velocidad, dispositivo, geografía), servicio de scoring en streaming, elección de modelo favoreciendo interpretabilidad + velocidad (árboles gradient-boosted; reglas como respaldo), umbral sintonizado por análisis de costos no el default 0,5, cola de revisión humana para casos límite. Monitoreo: retraso de etiquetas (el fraude se confirma días después), detección de deriva, reentrenamiento campeón/reto. Evaluación: precisión/recall en el umbral operativo, métricas basadas en costos, A/B contra las reglas. La señal senior: abordar el retraso de etiquetas y la deriva adversarial sin que se lo pidan: son lo que hace difícil este problema.",
+      "key_points": ["Latencia + desbalance + deriva adversarial + asimetría de costos", "Feature store + scoring en streaming", "Umbral por costo, no 0,5", "El retraso de etiquetas y la deriva son lo difícil"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

@@ -1,0 +1,204 @@
+{
+  "generated_by": "scripts/build_index.py",
+  "total_questions": 4655,
+  "by_category": {
+    "ai_ml": {
+      "name_en": "AI / ML Engineering",
+      "name_es": "Ingeniería de IA / ML",
+      "total": 55,
+      "with_answer": 55,
+      "by_level": {
+        "junior": 8,
+        "semi_senior": 11,
+        "senior": 13,
+        "sin_nivel": 23
+      },
+      "translation": {
+        "complete": 32,
+        "pending": 23
+      }
+    },
+    "ai_security": {
+      "name_en": "AI / LLM Security",
+      "name_es": "Seguridad de IA / LLM",
+      "total": 15,
+      "with_answer": 15,
+      "by_level": {
+        "junior": 4,
+        "semi_senior": 5,
+        "senior": 6
+      },
+      "translation": {
+        "complete": 15,
+        "pending": 0
+      }
+    },
+    "behavioral": {
+      "name_en": "Behavioral",
+      "name_es": "Entrevista Conductual",
+      "total": 944,
+      "with_answer": 523,
+      "by_level": {
+        "junior": 3,
+        "semi_senior": 3,
+        "senior": 2,
+        "sin_nivel": 936
+      },
+      "translation": {
+        "complete": 8,
+        "pending": 936
+      }
+    },
+    "cloud": {
+      "name_en": "Cloud Computing (AWS / Azure / GCP)",
+      "name_es": "Computación en la Nube (AWS / Azure / GCP)",
+      "total": 12,
+      "with_answer": 12,
+      "by_level": {
+        "junior": 2,
+        "semi_senior": 4,
+        "senior": 6
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 0
+      }
+    },
+    "cybersecurity": {
+      "name_en": "Cybersecurity",
+      "name_es": "Ciberseguridad",
+      "total": 12,
+      "with_answer": 12,
+      "by_level": {
+        "junior": 4,
+        "semi_senior": 3,
+        "senior": 5
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 0
+      }
+    },
+    "data_analysis": {
+      "name_en": "Data Analysis",
+      "name_es": "Análisis de Datos",
+      "total": 135,
+      "with_answer": 135,
+      "by_level": {
+        "junior": 4,
+        "semi_senior": 4,
+        "senior": 4,
+        "sin_nivel": 123
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 123
+      }
+    },
+    "devops_sre": {
+      "name_en": "DevOps / SRE",
+      "name_es": "DevOps / SRE",
+      "total": 12,
+      "with_answer": 12,
+      "by_level": {
+        "junior": 3,
+        "semi_senior": 4,
+        "senior": 5
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 0
+      }
+    },
+    "frontend": {
+      "name_en": "Frontend Development",
+      "name_es": "Desarrollo Frontend",
+      "total": 558,
+      "with_answer": 113,
+      "by_level": {
+        "junior": 20,
+        "semi_senior": 89,
+        "senior": 4,
+        "sin_nivel": 445
+      },
+      "translation": {
+        "complete": 10,
+        "pending": 548
+      }
+    },
+    "product_management": {
+      "name_en": "Product Management",
+      "name_es": "Gestión de Producto",
+      "total": 1063,
+      "with_answer": 1063,
+      "by_level": {
+        "junior": 3,
+        "semi_senior": 3,
+        "senior": 4,
+        "sin_nivel": 1053
+      },
+      "translation": {
+        "complete": 10,
+        "pending": 1053
+      }
+    },
+    "programming": {
+      "name_en": "Programming & Algorithms",
+      "name_es": "Programación y Algoritmia",
+      "total": 1792,
+      "with_answer": 251,
+      "by_level": {
+        "junior": 4,
+        "semi_senior": 4,
+        "senior": 4,
+        "sin_nivel": 1780
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 1780
+      }
+    },
+    "statistics": {
+      "name_en": "Statistics & Probability",
+      "name_es": "Estadística y Probabilidad",
+      "total": 20,
+      "with_answer": 20,
+      "by_level": {
+        "junior": 4,
+        "semi_senior": 4,
+        "senior": 4,
+        "sin_nivel": 8
+      },
+      "translation": {
+        "complete": 12,
+        "pending": 8
+      }
+    },
+    "system_design": {
+      "name_en": "System Design",
+      "name_es": "Diseño de Sistemas",
+      "total": 37,
+      "with_answer": 37,
+      "by_level": {
+        "junior": 2,
+        "semi_senior": 5,
+        "senior": 7,
+        "sin_nivel": 23
+      },
+      "translation": {
+        "complete": 14,
+        "pending": 23
+      }
+    }
+  },
+  "by_level": {
+    "junior": 61,
+    "semi_senior": 139,
+    "senior": 64,
+    "sin_nivel": 4391
+  },
+  "translation": {
+    "complete": 161,
+    "pending": 4494
+  }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "imp-stat-0007",
+    "slug": "probability-sum-two-dice-less-than-12",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "statistics"
+    ],
+    "en": {
+      "question": "What is the probability of the sum of two fair dice being less than 12?",
+      "answer": "The probability is 35/36, or about 97.2 percent. Two fair dice have 6 × 6 = 36 equally likely outcomes, and only one of them, a double six, gives 12. No outcome is larger than 12, so \"less than 12\" is everything except the double six: 1 − 1/36 = 35/36.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/probability-sum-two-dice-less-than-12/"
+  },
+  {
+    "id": "imp-stat-0004",
+    "slug": "failed-experiment-experience",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "experimentation"
+    ],
+    "en": {
+      "question": "Share an experience where you carried out an experiment that did not succeed.",
+      "answer": "I once led a product A/B test that failed to improve user engagement. I analyzed the results, identified that our initial assumptions were flawed, and learned to validate hypotheses with user research first. This experience taught me to design more focused experiments and to view setbacks as opportunities for growth.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/failed-experiment-experience/"
+  },
+  {
+    "id": "imp-stat-0003",
+    "slug": "positive-results-experimentation",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "experimentation"
+    ],
+    "en": {
+      "question": "Share an experience when you achieved a positive result from an experiment.",
+      "answer": "In a previous role, I led an experiment to improve user engagement by testing personalized email content against standard messaging. The personalized emails resulted in a 25% increase in click-through rates. This positive outcome validated our hypothesis and led to the company adopting personalized communication strategies across multiple campaigns.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/positive-results-experimentation/"
+  },
+  {
+    "id": "imp-stat-0005",
+    "slug": "p-value-representation-statistics",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "statistics"
+    ],
+    "en": {
+      "question": "What does a p-value represent?",
+      "answer": "A p-value represents the probability of observing results as extreme as those in your data, assuming the null hypothesis is true. It helps decide whether to reject the null hypothesis. A low p-value suggests the results are unlikely due to chance, while a high p-value indicates they could be random.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/p-value-representation-statistics/"
+  },
+  {
+    "id": "imp-stat-0006",
+    "slug": "confidence-interval-interpretation",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "statistics"
+    ],
+    "en": {
+      "question": "What does your confidence level signify when creating a confidence interval?",
+      "answer": "The confidence level indicates the proportion of confidence intervals, constructed from repeated random samples, that would contain the true population parameter. For example, a 95% confidence level means that if we repeated the sampling process many times, about 95% of those intervals would capture the true value.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/confidence-interval-interpretation/"
+  },
+  {
+    "id": "imp-stat-0001",
+    "slug": "ab-test-alternatives-scenarios",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "experimentation"
+    ],
+    "en": {
+      "question": "Explain a scenario in which conducting an A/B test would not be suitable. What alternative testing method would you employ, and why?",
+      "answer": "A/B testing is not suitable when you need to test multiple variables at once, as it only compares two versions. In this case, multivariate testing is a better choice because it allows you to analyze the impact and interaction of several changes simultaneously, providing more comprehensive insights.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ab-test-alternatives-scenarios/"
+  },
+  {
+    "id": "imp-stat-0002",
+    "slug": "ab-testing-scenario-explanation",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "experimentation"
+    ],
+    "en": {
+      "question": "Explain a scenario in which implementing an A/B test would be suitable.",
+      "answer": "A/B testing is ideal when you want to compare two versions of a webpage or feature to see which performs better. For example, if you want to increase sign-ups, you could test two different landing page designs and measure which one leads to more conversions. This helps make data-driven decisions.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/ab-testing-scenario-explanation/"
+  },
+  {
+    "id": "imp-stat-0008",
+    "slug": "logarithm-comparison-log120-sum",
+    "category": "statistics",
+    "level": null,
+    "companies": [],
+    "tags": [
+      "statistics"
+    ],
+    "en": {
+      "question": "Which is larger: \"log(120)\" or the sum \"log(1) + log(2) + log(3) + log(4) + log(5)\"?",
+      "answer": "They are equal. The sum of logarithms is the logarithm of the product, so log(1) + log(2) + log(3) + log(4) + log(5) = log(1 × 2 × 3 × 4 × 5) = log(120). This holds for every base. With natural logarithms both sides are about 4.787.",
+      "key_points": []
+    },
+    "es": null,
+    "translation_status": "pending",
+    "source": "imported:questions.csv",
+    "url": "https://prepin.ai/questions/logarithm-comparison-log120-sum/"
+  }
+]

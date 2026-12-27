@@ -1,0 +1,162 @@
+[
+  {
+    "id": "beh-001",
+    "slug": "tell-me-about-yourself",
+    "category": "behavioral",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft", "Apple"],
+    "tags": ["introduction", "universal", "first question"],
+    "en": {
+      "question": "Tell me about yourself.",
+      "answer": "This almost universal opening question is graded on structure, not biography. Use present→past→future: your current role and scope (1–2 sentences), the 2–3 experiences that led here and what you learned (especially anything relevant to THIS role), and why you're excited about this opportunity. Keep it to 90 seconds — it's an interview opener, not a life story. The trap: rambling about personal history or reciting the resume line by line. The strong answer ends with a bridge: '...and that's why I'm excited about [role/company]', giving the interviewer a natural hook.",
+      "key_points": ["Structure: present → past → future", "90 seconds max; relevant to THIS role", "End with a bridge to the opportunity", "No resume recitation, no personal history"]
+    },
+    "es": {
+      "question": "Cuéntame sobre ti.",
+      "answer": "Esta pregunta inicial casi universal se califica por la estructura, no por la biografía. Usa presente→pasado→futuro: tu rol actual y alcance (1–2 frases), las 2–3 experiencias que te trajeron aquí y qué aprendiste (especialmente algo relevante para ESTE rol), y por qué te entusiasma esta oportunidad. Que dure 90 segundos como máximo: es un telonero de entrevista, no una historia de vida. La trampa: divagar sobre historia personal o recitar el currículum línea por línea. La respuesta fuerte termina con un puente: '...y por eso esta oportunidad me entusiasma', dándole al entrevistador un gancho natural.",
+      "key_points": ["Estructura: presente → pasado → futuro", "Máximo 90 segundos; relevante para ESTE rol", "Terminar con un puente hacia la oportunidad", "Sin recitar el currículum, sin historia personal"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-002",
+    "slug": "why-this-company",
+    "category": "behavioral",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["motivation", "universal", "company research"],
+    "en": {
+      "question": "Why do you want to work here?",
+      "answer": "This question tests preparation and genuine motivation. The strong answer has three layers: something specific about the company (product, mission, engineering blog, recent launch — not 'you're a market leader'), something about the role that matches your goals (the problems you want to solve, the scale, the team), and a bridge showing your background makes you a good fit. The trap: generic praise that could apply to any company. Interviewers detect copy-paste motivation instantly; specificity (naming a product, a technical decision, a value from the company's own documentation) is the signal. For Amazon, connect to a leadership principle; for Microsoft, to growth mindset.",
+      "key_points": ["Specific company detail: product, mission, engineering work", "Role goals that match your ambitions", "Bridge: why your background fits", "Generic praise = red flag; be specific"]
+    },
+    "es": {
+      "question": "¿Por qué quieres trabajar aquí?",
+      "answer": "Esta pregunta prueba preparación y motivación genuina. La respuesta fuerte tiene tres capas: algo específico de la empresa (producto, misión, blog de ingeniería, lanzamiento reciente: no 'son líderes del mercado'), algo del rol que coincide con tus metas (los problemas que quieres resolver, la escala, el equipo), y un puente mostrando que tu formación encaja. La trampa: elogios genéricos que servirían para cualquier empresa. Los entrevistadores detectan al instante la motivación copiada y pegada; la especificidad (nombrar un producto, una decisión técnica, un valor de la documentación de la empresa) es la señal. Para Amazon, conecta con un leadership principle; para Microsoft, con la growth mindset.",
+      "key_points": ["Detalle específico de la empresa: producto, misión, trabajo de ingeniería", "Metas del rol que coinciden con las tuyas", "Puente: por qué tu formación encaja", "Elogio genérico = bandera roja; sé específico"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-003",
+    "slug": "failure-and-learning",
+    "category": "behavioral",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Meta", "Microsoft"],
+    "tags": ["failure", "growth", "learning", "Amazon LP"],
+    "en": {
+      "question": "Tell me about a time you failed. What did you learn?",
+      "answer": "Every interviewer at big tech asks a failure question; Microsoft's version ('greatest improvement areas') is its most-asked. The graded structure: a real failure (not 'I work too hard' disguised as one), honest ownership of your part in it, the concrete lesson, and — most important — evidence the lesson changed behavior since (a process you now follow, a habit you built). The trap: blaming others or picking a safe non-failure. Interviewers listen for ownership + change; a failure story with no behavior change afterward reads as no growth. Bonus: choosing a failure with a measurable impact shows you track outcomes.",
+      "key_points": ["Real failure, honest ownership — no humblebrags", "Concrete lesson + evidence behavior changed", "No blaming others; no safe non-failures", "Measurable impact shows outcome tracking"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que fallaste. ¿Qué aprendiste?",
+      "answer": "Todo entrevistador de las grandes tech pregunta sobre fracasos; la versión de Microsoft ('tus mayores áreas de mejora') es la más preguntada de todas. La estructura que se califica: un fracaso real (no 'trabajo demasiado' disfrazado), responsabilidad honesta sobre tu parte en él, la lección concreta, y: lo más importante: evidencia de que la lección cambió tu comportamiento después (un proceso que ahora sigues, un hábito que construiste). La trampa: culpar a otros o elegir un no-fracaso seguro. Los entrevistadores escuchan responsabilidad + cambio; una historia de fracaso sin cambio de comportamiento después se lee como falta de crecimiento. Extra: elegir un fracaso con impacto medible muestra que sigues resultados.",
+      "key_points": ["Fracaso real, responsabilidad honesta: sin presumir humildemente", "Lección concreta + evidencia de cambio de comportamiento", "Sin culpar a otros; sin no-fracasos seguros", "Impacto medible muestra seguimiento de resultados"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-004",
+    "slug": "conflict-with-teammate",
+    "category": "behavioral",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Meta", "Microsoft", "Airbnb"],
+    "tags": ["conflict", "collaboration", "Amazon LP"],
+    "en": {
+      "question": "Tell me about a time you had a conflict with a teammate. How did you resolve it?",
+      "answer": "Graded on maturity, not on the conflict's drama. The strong structure: describe the disagreement as a difference of views on problems/approaches (not personalities), show you sought to understand their perspective first (asking questions, listening), the data or user evidence you brought, and the resolution — including cases where you changed your mind or compromised. The trap: a story where you were right and the teammate was wrong; interviewers hear 'this person can't work with others'. The Amazon lens: 'disagree and commit' — show you can argue, then fully support the team decision. The best answers end with a improved relationship or process.",
+      "key_points": ["Conflict of views, not personalities", "Sought to understand first; brought data/evidence", "Show willingness to change your mind", "Disagree and commit; end with improved relationship"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que tuviste un conflicto con un compañero. ¿Cómo lo resolviste?",
+      "answer": "Se califica por la madurez, no por el dramatismo del conflicto. La estructura fuerte: describe el desacuerdo como diferencia de puntos de vista sobre problemas/enfoques (no de personalidades), muestra que primero buscaste entender su perspectiva (preguntar, escuchar), los datos o evidencias de usuario que aportaste, y la resolución: incluidos casos donde cambiaste de idea o cediste. La trampa: una historia donde tú tenías la razón y el compañero se equivocaba; los entrevistadores escuchan 'esta persona no sabe trabajar con otros'. La lente de Amazon: 'disagree and commit': muestra que sabes argumentar y luego apoyar plenamente la decisión del equipo. Las mejores respuestas terminan con una relación o un proceso mejorado.",
+      "key_points": ["Conflicto de puntos de vista, no de personalidades", "Buscaste entender primero; aportaste datos/evidencia", "Muestra disposición a cambiar de idea", "Disagree and commit; termina con relación mejorada"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-005",
+    "slug": "leadership-without-authority",
+    "category": "behavioral",
+    "level": "senior",
+    "companies": ["Amazon", "Google", "Meta", "Microsoft"],
+    "tags": ["leadership", "influence", "Amazon LP"],
+    "en": {
+      "question": "Tell me about a time you led without having formal authority.",
+      "answer": "This tests ownership and influence — core Amazon leadership principles ('ownership', 'insist on the highest standards'). The strong answer: a situation where something needed doing and nobody owned it, you stepped up (identified the gap, rallied people, drove it to completion), influence came through credibility and results rather than title, and the outcome was measurable. The trap: describing a management role you held (that's authority) or a story where you 'told people what to do' without buy-in. Interviewers listen for: did you earn influence, and did the thing actually get done? Include what happened to the effort afterward (sustained? handed off?).",
+      "key_points": ["Ownership: saw a gap, filled it without being asked", "Influence via credibility/results, not title", "Measurable outcome; what happened afterward", "No formal-authority stories; no dictating without buy-in"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que lideraste sin tener autoridad formal.",
+      "answer": "Esto prueba responsabilidad e influencia: leadership principles centrales de Amazon ('ownership', 'insist on the highest standards'). La respuesta fuerte: una situación donde algo necesitaba hacerse y nadie era responsable, tú asumiste (identificaste el hueco, reuniste gente, lo llevaste a término), la influencia vino por credibilidad y resultados en vez de título, y el resultado fue medible. La trampa: describir un rol de gestión que tuviste (eso es autoridad) o una historia donde 'le dijiste a la gente qué hacer' sin adhesión. Los entrevistadores escuchan: ¿ganaste influencia?, ¿de verdad se hizo la cosa? Incluye qué pasó con el esfuerzo después (¿se sustentó? ¿se traspasó?).",
+      "key_points": ["Ownership: ver un hueco y llenarlo sin que te pidieran", "Influencia vía credibilidad/resultados, no título", "Resultado medible; qué pasó después", "Sin historias de autoridad formal; sin dictar sin adhesión"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-006",
+    "slug": "tight-deadline-pressure",
+    "category": "behavioral",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Meta", "Uber"],
+    "tags": ["pressure", "prioritization", "deadlines"],
+    "en": {
+      "question": "Tell me about a time you had to deliver under a tight deadline or significant pressure.",
+      "answer": "Graded on how you handle pressure methodically, not on heroics. The strong structure: the stakes (why the deadline mattered), what you cut or deferred to make it (prioritization under pressure — scope is the lever), how you communicated (transparency with stakeholders early, bad news early), and the outcome — including cases where you missed and what that taught you. The trap: 'I just worked harder' (no process) or a story where everything was magically fine (no real pressure). Interviewers listen for: scope management, communication under stress, and whether you protect quality or silently degrade it. Amazon version: connect to 'deliver results' and 'bias for action'.",
+      "key_points": ["State the stakes; scope is the lever you pull", "Communicate early; bad news early", "Outcome honest — including misses and lessons", "No 'I just worked harder' stories"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que tuviste que entregar bajo un plazo ajustado o presión significativa.",
+      "answer": "Se califica por cómo manejas la presión con método, no por heroísmos. La estructura fuerte: la relevancia (por qué importaba el plazo), qué cortaste o aplazaste para lograrlo (priorización bajo presión: el alcance es la palanca), cómo te comunicaste (transparencia con stakeholders temprano, malas noticias temprano), y el resultado: incluidos casos donde fallaste y qué eso te enseñó. La trampa: 'solo trabajé más horas' (sin proceso) o una historia donde todo salió mágicamente bien (sin presión real). Los entrevistadores escuchan: gestión de alcance, comunicación bajo estrés, y si proteges la calidad o la degradas en silencio. Versión Amazon: conectar con 'deliver results' y 'bias for action'.",
+      "key_points": ["Declarar la relevancia; el alcance es la palanca", "Comunicar temprano; malas noticias temprano", "Resultado honesto: incluidos fallos y lecciones", "Sin historias de 'solo trabajé más horas'"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-007",
+    "slug": "strengths-and-weaknesses",
+    "category": "behavioral",
+    "level": "junior",
+    "companies": ["Microsoft", "Google", "Amazon", "Meta"],
+    "tags": ["self-awareness", "growth", "universal"],
+    "en": {
+      "question": "What are your greatest strengths and weaknesses? (Microsoft asks: 'What improvement areas have you identified, and what have you done about them?')",
+      "answer": "Strengths: name 2–3 with evidence (a strength without a story is a claim, not proof). Weaknesses: the graded part — pick a real weakness (not 'I'm a perfectionist'), show self-awareness about its impact, and — most important — concrete actions you're taking to improve it plus progress evidence. Microsoft's version is literally their most-asked question and scores low because candidates give generic answers. The trap: a weakness that's actually a strength in disguise, or one unrelated to the job with no improvement plan. Interviewers listen for: honesty + action + progress.",
+      "key_points": ["Strengths with evidence/stories, not claims", "Real weakness + impact self-awareness", "Concrete improvement actions + progress", "Microsoft asks this most; generic answers score low"]
+    },
+    "es": {
+      "question": "¿Cuáles son tus mayores fortalezas y debilidades? (Microsoft pregunta: '¿Qué áreas de mejora has identificado y qué has hecho al respecto?')",
+      "answer": "Fortalezas: nombra 2–3 con evidencia (una fortaleza sin historia es una afirmación, no una prueba). Debilidades: la parte que se califica: elige una debilidad real (no 'soy perfeccionista'), muestra autoconocimiento sobre su impacto, y: lo más importante: acciones concretas que estás tomando para mejorarla más evidencia de progreso. La versión de Microsoft es literalmente su pregunta más preguntada y puntúa bajo porque los candidatos dan respuestas genéricas. La trampa: una debilidad que en realidad es una fortaleza disfrazada, o una ajena al trabajo sin plan de mejora. Los entrevistadores escuchan: honestidad + acción + progreso.",
+      "key_points": ["Fortalezas con evidencia/historias, no afirmaciones", "Debilidad real + autoconocimiento del impacto", "Acciones concretas de mejora + progreso", "Microsoft la pregunta más; las respuestas genéricas puntúan bajo"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "beh-008",
+    "slug": "influencing-without-authority",
+    "category": "behavioral",
+    "level": "senior",
+    "companies": ["Amazon", "Meta", "Google", "Microsoft"],
+    "tags": ["influence", "stakeholders", "Amazon LP"],
+    "en": {
+      "question": "Tell me about a time you had to convince others (stakeholders, leadership, other teams) to adopt an idea or decision you believed in.",
+      "answer": "This is Amazon's 'have backbone; disagree and commit' territory and tests persuasion with integrity. The strong structure: the idea and why it mattered (business/user impact, not preference), how you built the case (data, prototypes, user evidence — not enthusiasm alone), how you handled objections (engaged with them, adapted the idea where warranted), and the outcome — including cases where the idea was rejected and how you responded (supporting the decision anyway, or learning from it). The senior signal: showing you can advocate AND be persuaded — conviction without stubbornness.",
+      "key_points": ["Idea grounded in business/user impact", "Case built with data/prototypes, not enthusiasm", "Handled objections; adapted where warranted", "Advocate AND be persuadable; support decisions anyway"]
+    },
+    "es": {
+      "question": "Cuéntame una vez que tuviste que convencer a otros (stakeholders, liderazgo, otros equipos) de adoptar una idea o decisión en la que creías.",
+      "answer": "Es territorio de 'have backbone; disagree and commit' de Amazon y prueba persuasión con integridad. La estructura fuerte: la idea y por qué importaba (impacto de negocio/usuario, no preferencia), cómo construiste el caso (datos, prototipos, evidencia de usuario: no solo entusiasmo), cómo manejaste las objeciones (las enfrentaste, adaptaste la idea cuando tocaba), y el resultado: incluidos casos donde la idea fue rechazada y cómo respondiste (apoyando la decisión de todos modos, o aprendiendo de ella). La señal senior: mostrar que sabes abogar Y que te persuadan: convicción sin terquedad.",
+      "key_points": ["Idea fundamentada en impacto de negocio/usuario", "Caso construido con datos/prototipos, no entusiasmo", "Manejaste objeciones; adaptaste cuando tocaba", "Abogar Y dejarte persuadir; apoyar decisiones de todos modos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "fe-001",
+    "slug": "semantic-html",
+    "category": "frontend",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["HTML", "accessibility", "fundamentals"],
+    "en": {
+      "question": "What is semantic HTML, and why does it matter beyond 'clean code'?",
+      "answer": "Semantic HTML means using elements that describe their meaning (button, nav, article, header) instead of generic divs with classes. It matters because: accessibility — screen readers and assistive technologies rely on semantics to navigate (a div with onclick is invisible to them); SEO — crawlers understand structure; maintainability — the markup documents itself. Practical examples: using button for actions (gets keyboard focus and Enter/Space for free) instead of a clickable div; using heading levels in order for document outline; using label with for= for form controls. Interview signal: connecting semantics to accessibility and browser behavior, not just aesthetics.",
+      "key_points": ["Semantics = meaning, not just structure", "Screen readers depend on it; div+onclick is invisible", "button/nav/article describe intent; browsers add behavior free", "Connects to accessibility, SEO, maintainability"]
+    },
+    "es": {
+      "question": "¿Qué es el HTML semántico y por qué importa más allá del 'código limpio'?",
+      "answer": "El HTML semántico significa usar elementos que describen su significado (button, nav, article, header) en vez de divs genéricos con clases. Importa porque: accesibilidad: los lectores de pantalla y tecnologías de apoyo dependen de la semántica para navegar (un div con onclick les es invisible); SEO: los rastreadores entienden la estructura; mantenimiento: el marcado se documenta a sí mismo. Ejemplos prácticos: usar button para acciones (obtiene foco de teclado y Enter/Espacio gratis) en vez de un div clicable; usar niveles de encabezado en orden para el esquema del documento; usar label con for= para controles de formulario. Señal en entrevista: conectar la semántica con accesibilidad y comportamiento del navegador, no solo con estética.",
+      "key_points": ["Semántica = significado, no solo estructura", "Los lectores de pantalla dependen de ello; div+onclick es invisible", "button/nav/article describen intención; los navegadores añaden comportamiento gratis", "Se conecta con accesibilidad, SEO, mantenimiento"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-002",
+    "slug": "var-let-const",
+    "category": "frontend",
+    "level": "junior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["JavaScript", "fundamentals", "scope"],
+    "en": {
+      "question": "What is the difference between var, let and const in JavaScript?",
+      "answer": "var is function-scoped, hoisted (initialized as undefined), and re-declarable — it leaks outside blocks, which causes classic bugs in loops. let and const are block-scoped, in the temporal dead zone until declared (referencing them before declaration throws), and not re-declarable in the same scope. const prevents reassignment of the binding, but objects it points to can still be mutated (const obj = {}; obj.x = 1 is legal). Modern practice: const by default, let when reassignment is needed, never var. Interview follow-ups: hoisting details, the temporal dead zone, and why const doesn't make objects immutable (Object.freeze is shallow).",
+      "key_points": ["var: function-scoped, hoisted, leaks out of blocks", "let/const: block-scoped, temporal dead zone", "const = no reassignment, but objects still mutable", "Default to const; let when needed; avoid var"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre var, let y const en JavaScript?",
+      "answer": "var tiene ámbito de función, es elevada (hoisted: inicializada como undefined) y re-declarable: se escapa fuera de los bloques, lo que causa bugs clásicos en bucles. let y const tienen ámbito de bloque, están en la zona muerta temporal hasta su declaración (referenciarlos antes de declarar lanza error), y no son re-declarables en el mismo ámbito. const impide reasignar el vínculo, pero los objetos a los que apunta siguen siendo mutables (const obj = {}; obj.x = 1 es legal). La práctica moderna: const por defecto, let cuando se necesita reasignación, var nunca. Seguimientos en entrevista: detalles de hoisting, la zona muerta temporal, y por qué const no hace inmutables los objetos (Object.freeze es superficial).",
+      "key_points": ["var: ámbito de función, elevada, se escapa de bloques", "let/const: ámbito de bloque, zona muerta temporal", "const = sin reasignación, pero los objetos siguen mutables", "const por defecto; let cuando haga falta; evitar var"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-003",
+    "slug": "virtual-dom",
+    "category": "frontend",
+    "level": "semi_senior",
+    "companies": ["Meta", "Google", "Microsoft"],
+    "tags": ["React", "virtual DOM", "performance"],
+    "en": {
+      "question": "What is the virtual DOM, and why do frameworks like React use it?",
+      "answer": "The virtual DOM is an in-memory representation of the real DOM. When state changes, React builds a new virtual tree and diffs it against the previous one, computing the minimal set of changes to apply to the real DOM — because direct DOM manipulation is slow relative to JS execution. The diffing uses heuristics: element-type comparison (different type → rebuild subtree), keys for lists (stable identity → efficient reordering). The nuance interviewers probe: the virtual DOM isn't automatically faster than manual DOM code — it's a developer-experience trade-off that makes declarative UI predictable; frameworks without it (Solid, Svelte) achieve similar results with compile-time optimizations. Knowing this nuance separates senior from junior answers.",
+      "key_points": ["In-memory DOM representation; diff → minimal real-DOM updates", "Keys give list items stable identity", "Not automatically faster: DX/declarative trade-off", "Solid/Svelte skip it via compile-time tricks — know why"]
+    },
+    "es": {
+      "question": "¿Qué es el DOM virtual y por qué lo usan frameworks como React?",
+      "answer": "El DOM virtual es una representación en memoria del DOM real. Cuando cambia el estado, React construye un nuevo árbol virtual y lo compara (diff) contra el anterior, calculando el conjunto mínimo de cambios para aplicar al DOM real: porque la manipulación directa del DOM es lenta relativa a la ejecución de JS. El diff usa heurísticas: comparación de tipo de elemento (tipo distinto → reconstruir la subárbol), keys para listas (identidad estable → reordenamiento eficiente). El matiz que indagan los entrevistadores: el DOM virtual no es automáticamente más rápido que el código manual de DOM: es una compensación de experiencia de desarrollo que hace la UI declarativa predecible; frameworks sin él (Solid, Svelte) logran resultados similares con optimizaciones en tiempo de compilación. Conocer este matiz separa las respuestas senior de las junior.",
+      "key_points": ["Representación en memoria del DOM; diff → updates mínimos al DOM real", "Las keys dan identidad estable a los elementos de lista", "No es automáticamente más rápido: compensación DX/declarativa", "Solid/Svelte lo omiten con trucos de compilación: saber por qué"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-004",
+    "slug": "ssr-vs-csr",
+    "category": "frontend",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Vercel"],
+    "tags": ["SSR", "CSR", "rendering", "performance"],
+    "en": {
+      "question": "What is the difference between server-side rendering (SSR) and client-side rendering (CSR)? When would you choose each?",
+      "answer": "CSR: the server sends an almost-empty HTML shell; JavaScript builds the UI in the browser. Benefits: rich interactivity, server does less work; costs: blank screen until JS loads/executes, weaker SEO, slower first paint. SSR: the server renders full HTML and sends it; the browser shows content immediately, then hydration attaches interactivity. Benefits: fast first paint, SEO, shareable previews; costs: server load, hydration complexity (mismatches between server and client HTML cause bugs), double rendering work. Modern reality: hybrid — SSR for first paint of public/content pages, CSR for app-like dashboards behind login; streaming SSR and islands architecture refine further. Interview signal: connecting the choice to SEO requirements, time-to-interactive, and infrastructure cost.",
+      "key_points": ["CSR: JS builds UI; blank first, weak SEO", "SSR: full HTML first; fast paint, SEO, hydration cost", "Hybrid is the norm: SSR for content, CSR for apps", "Mention hydration mismatches and islands/streaming"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre renderizado del lado del servidor (SSR) y del lado del cliente (CSR)? ¿Cuándo elegirías cada uno?",
+      "answer": "CSR: el servidor envía un shell de HTML casi vacío; JavaScript construye la UI en el navegador. Beneficios: interactividad rica, el servidor hace menos trabajo; costos: pantalla en blanco hasta que carga/ejecuta el JS, SEO débil, primer pintado más lento. SSR: el servidor renderiza HTML completo y lo envía; el navegador muestra contenido de inmediato, luego la hidratación adjunta la interactividad. Beneficios: primer pintado rápido, SEO, vistas previas compartibles; costos: carga del servidor, complejidad de hidratación (los desajustes entre el HTML del servidor y del cliente causan bugs), trabajo de doble renderizado. La realidad moderna: híbrido: SSR para el primer pintado de páginas públicas/de contenido, CSR para dashboards tipo app tras login; el SSR en streaming y la arquitectura de islas refinan más. Señal en entrevista: conectar la elección con requisitos de SEO, time-to-interactive y costo de infraestructura.",
+      "key_points": ["CSR: JS construye la UI; vacío al inicio, SEO débil", "SSR: HTML completo primero; pintado rápido, SEO, costo de hidratación", "El híbrido es la norma: SSR para contenido, CSR para apps", "Mencionar desajustes de hidratación e islas/streaming"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-005",
+    "slug": "web-performance-optimization",
+    "category": "frontend",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft", "Amazon"],
+    "tags": ["performance", "Core Web Vitals", "optimization"],
+    "en": {
+      "question": "How do you optimize web performance? What metrics do you use?",
+      "answer": "Measure first with Core Web Vitals: LCP (largest contentful paint — loading speed), INP (interaction to next paint — responsiveness; replaced FID), CLS (cumulative layout shift — visual stability), plus TTFB and total blocking time. Then optimize by category: loading (code splitting, lazy loading, image optimization with modern formats, preconnect/preload, CDN), execution (reduce bundle size, tree-shaking, memoization, avoid main-thread blocking with workers), and layout stability (reserve space for ads/images, avoid late-inserted content). The senior signal: you diagnose with field data (RUM) and lab data (Lighthouse) before touching code, and you know performance is a product metric — it correlates with conversion and retention.",
+      "key_points": ["Core Web Vitals: LCP, INP, CLS + TTFB", "Loading: splitting, lazy load, images, CDN", "Execution: bundle size, memoization, workers", "Measure with RUM + Lighthouse first; performance = product metric"]
+    },
+    "es": {
+      "question": "¿Cómo optimizas el rendimiento web? ¿Qué métricas usas?",
+      "answer": "Se mide primero con los Core Web Vitals: LCP (largest contentful paint: velocidad de carga), INP (interaction to next paint: capacidad de respuesta; reemplazó a FID), CLS (cumulative layout shift: estabilidad visual), más TTFB y total blocking time. Después se optimiza por categoría: carga (code splitting, lazy loading, optimización de imágenes con formatos modernos, preconnect/preload, CDN), ejecución (reducir tamaño del bundle, tree-shaking, memoización, evitar bloqueos del main thread con workers), y estabilidad de layout (reservar espacio para anuncios/imágenes, evitar contenido insertado tarde). La señal senior: diagnosticas con datos de campo (RUM) y datos de laboratorio (Lighthouse) antes de tocar código, y sabes que el rendimiento es una métrica de producto: se correlaciona con conversión y retención.",
+      "key_points": ["Core Web Vitals: LCP, INP, CLS + TTFB", "Carga: splitting, lazy load, imágenes, CDN", "Ejecución: tamaño de bundle, memoización, workers", "Medir con RUM + Lighthouse primero; rendimiento = métrica de producto"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-006",
+    "slug": "cors-explain",
+    "category": "frontend",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft"],
+    "tags": ["CORS", "security", "networking"],
+    "en": {
+      "question": "Explain CORS. Why does the browser block requests, and how do you solve CORS errors?",
+      "answer": "CORS (Cross-Origin Resource Sharing) is a browser security mechanism: by default, scripts from origin A can't read responses from origin B (different scheme/domain/port) — this protects users from malicious sites reading your data. The server opts in via headers: Access-Control-Allow-Origin (which origins may read), plus Allow-Methods and Allow-Headers; preflight OPTIONS requests check permissions for non-simple requests first. The key insight interviewers probe: the request WAS sent and often executed — the browser just blocks the response from being read; so 'CORS errors' are server configuration, not a frontend bug. Solutions: configure the API server (the correct fix), or a dev proxy; never 'fix' it with browser flags in production. Also: credentials mode (withCredentials + Allow-Credentials) and the wildcard pitfall (cannot combine * with credentials).",
+      "key_points": ["Same-origin policy; servers opt in via headers", "Preflight OPTIONS for non-simple requests", "The request executed; browser blocks reading the response", "Fix = server config; wildcard + credentials don't mix"]
+    },
+    "es": {
+      "question": "Explica CORS. ¿Por qué el navegador bloquea las peticiones y cómo se resuelven los errores de CORS?",
+      "answer": "CORS (Cross-Origin Resource Sharing) es un mecanismo de seguridad del navegador: por defecto, los scripts del origen A no pueden leer respuestas del origen B (esquema/dominio/puerto distintos): esto protege a los usuarios de sitios maliciosos que lean tus datos. El servidor acepta mediante headers: Access-Control-Allow-Origin (qué orígenes pueden leer), más Allow-Methods y Allow-Headers; las peticiones preflight OPTIONS comprueban permisos primero para las peticiones no simples. La idea clave que indagan los entrevistadores: la petición SÍ se envió y a menudo se ejecutó: el navegador solo bloquea leer la respuesta; así que 'los errores de CORS' son configuración del servidor, no un bug del frontend. Soluciones: configurar el servidor de API (la corrección correcta), o un proxy de desarrollo; nunca 'arreglarlo' con flags del navegador en producción. También: modo de credenciales (withCredentials + Allow-Credentials) y la trampa del wildcard (no se combina * con credenciales).",
+      "key_points": ["Política del mismo origen; los servidores aceptan vía headers", "Preflight OPTIONS para peticiones no simples", "La petición se ejecutó; el navegador bloquea leer la respuesta", "Corrección = config del servidor; wildcard + credenciales no se mezclan"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-007",
+    "slug": "accessibility-aria",
+    "category": "frontend",
+    "level": "senior",
+    "companies": ["Google", "Meta", "Microsoft", "Amazon"],
+    "tags": ["accessibility", "ARIA", "inclusive design"],
+    "en": {
+      "question": "What is web accessibility, and when should you use ARIA over native HTML?",
+      "answer": "Web accessibility means everyone can use the interface, including people using screen readers, keyboard-only navigation, or assistive technologies. The first rule of ARIA: no ARIA is better than bad ARIA — prefer native HTML (button, nav, input, dialog) because browsers provide accessibility behavior for free (focus, keyboard, roles). Use ARIA only when no native equivalent exists: custom widgets (combobox, treegrid, tabs with custom behavior) need role, state (aria-expanded) and name attributes. Beyond ARIA: semantic structure, alt text, color contrast, focus management in SPAs, and testing with real assistive technology. The senior signal: 'semantic HTML first, ARIA as a last resort' and mentioning keyboard navigation + focus traps.",
+      "key_points": ["Accessibility = usable by everyone, including AT users", "First rule: native HTML > ARIA (browsers provide behavior free)", "ARIA only for custom widgets: role + state + name", "Also: contrast, alt text, focus management, keyboard nav"]
+    },
+    "es": {
+      "question": "¿Qué es la accesibilidad web y cuándo usar ARIA en vez de HTML nativo?",
+      "answer": "La accesibilidad web significa que todos pueden usar la interfaz, incluidas personas con lectores de pantalla, navegación solo por teclado o tecnologías de apoyo. La primera regla de ARIA: ningún ARIA es mejor que un ARIA malo: preferir HTML nativo (button, nav, input, dialog) porque los navegadores proveen comportamiento de accesibilidad gratis (foco, teclado, roles). Usar ARIA solo cuando no existe equivalente nativo: widgets personalizados (combobox, treegrid, tabs con comportamiento propio) necesitan role, estado (aria-expanded) y nombre. Más allá de ARIA: estructura semántica, texto alternativo, contraste de color, gestión de foco en SPAs, y probar con tecnología de apoyo real. La señal senior: 'HTML semántico primero, ARIA como último recurso' y mencionar navegación por teclado + trampas de foco.",
+      "key_points": ["Accesibilidad = usable por todos, incluidos usuarios de AT", "Primera regla: HTML nativo > ARIA (los navegadores dan comportamiento gratis)", "ARIA solo para widgets personalizados: role + estado + nombre", "Además: contraste, alt text, gestión de foco, navegación por teclado"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-008",
+    "slug": "state-management-redux",
+    "category": "frontend",
+    "level": "senior",
+    "companies": ["Meta", "Google", "Microsoft"],
+    "tags": ["React", "state management", "Redux"],
+    "en": {
+      "question": "When do you need a global state manager like Redux, and when is local state enough?",
+      "answer": "Local state (useState, component state) covers most cases: state that one component or a small subtree owns. Global state is needed when: multiple distant components need the same data (auth session, theme, shopping cart), server state needs caching/synchronization (React Query/TanStack Query handles this better than Redux for API data), or cross-cutting UI state (modals, toasts). The anti-pattern interviewers probe: putting everything in a global store 'because that's how Redux works' — global state adds boilerplate, makes data flow harder to trace, and duplicates server state. Modern guidance: server state → React Query; client state → local unless truly shared; global store only for genuinely app-wide client state. The senior answer explains the decision criteria, not a preference for one library.",
+      "key_points": ["Local state for most cases; global only when truly shared", "Server state → React Query, not Redux store", "Global state = boilerplate + harder tracing", "Decide by criteria, not library preference"]
+    },
+    "es": {
+      "question": "¿Cuándo necesitas un gestor de estado global como Redux y cuándo basta el estado local?",
+      "answer": "El estado local (useState, estado de componente) cubre la mayoría de los casos: estado que posee un componente o un subárbol pequeño. Se necesita estado global cuando: múltiples componentes distantes necesitan los mismos datos (sesión de auth, tema, carrito de compras), el estado del servidor necesita caché/sincronización (React Query/TanStack Query lo maneja mejor que Redux para datos de API), o estado de UI transversal (modales, toasts). La antipatrón que indagan los entrevistadores: poner todo en un store global 'porque así funciona Redux': el estado global añade boilerplate, hace más difícil rastrear el flujo de datos, y duplica el estado del servidor. La guía moderna: estado del servidor → React Query; estado del cliente → local salvo que sea realmente compartido; store global solo para estado de cliente genuinamente global. La respuesta senior explica los criterios de decisión, no la preferencia por una librería.",
+      "key_points": ["Estado local para la mayoría; global solo cuando es realmente compartido", "Estado del servidor → React Query, no store de Redux", "Estado global = boilerplate + rastreo más difícil", "Decidir por criterios, no por preferencia de librería"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-009",
+    "slug": "debounce-vs-throttle",
+    "category": "frontend",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Amazon"],
+    "tags": ["JavaScript", "performance", "events"],
+    "en": {
+      "question": "What is the difference between debounce and throttle? Give a use case for each.",
+      "answer": "Debounce delays execution until the event stops firing for a set time — it collapses a burst into one call at the end. Use case: search-as-you-type (wait until the user stops typing, then query). Throttle guarantees execution at a fixed maximum rate during a continuous event — it samples rather than waits. Use case: scroll or mousemove handlers (update at most every 100ms, not on every pixel). Implementation nuance interviewers probe: debounce needs a timer per call (clearTimeout); throttle can be timer-based or timestamp-based; both must handle the trailing call correctly (the last event usually matters). Modern alternative: requestAnimationFrame for visual updates instead of throttle.",
+      "key_points": ["Debounce: wait for silence → one call at the end (search)", "Throttle: max rate during continuous events (scroll)", "Trailing call handling matters", "requestAnimationFrame for visual updates"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre debounce y throttle? Pon un caso de uso para cada uno.",
+      "answer": "Debounce retrasa la ejecución hasta que el evento deja de dispararse durante un tiempo fijado: colapsa una ráfaga en una llamada al final. Caso de uso: búsqueda mientras escribes (esperar a que el usuario deje de escribir, luego consultar). Throttle garantiza ejecución a una tasa máxima fija durante un evento continuo: muestrea en vez de esperar. Caso de uso: handlers de scroll o mousemove (actualizar como máximo cada 100ms, no en cada píxel). El matiz de implementación que indagan los entrevistadores: debounce necesita un timer por llamada (clearTimeout); throttle puede ser por timer o por timestamp; ambos deben manejar correctamente la llamada final (el último evento usualmente importa). Alternativa moderna: requestAnimationFrame para actualizaciones visuales en vez de throttle.",
+      "key_points": ["Debounce: esperar el silencio → una llamada al final (búsqueda)", "Throttle: tasa máxima en eventos continuos (scroll)", "Manejar la llamada final importa", "requestAnimationFrame para actualizaciones visuales"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "fe-010",
+    "slug": "dom-performance",
+    "category": "frontend",
+    "level": "junior",
+    "companies": ["Google", "Microsoft", "Meta"],
+    "tags": ["JavaScript", "DOM", "performance"],
+    "en": {
+      "question": "Why is direct DOM manipulation slow, and how do you avoid DOM-related performance problems?",
+      "answer": "The DOM is a separate object model accessed through a JS-to-engine boundary; every read that depends on layout (offsetHeight, getComputedStyle) forces a synchronous reflow — reading and writing interleaved causes layout thrashing. Avoiding problems: batch reads then writes (read all layout properties first, then mutate), use DocumentFragment or innerHTML for bulk insertions instead of appending one node at a time, prefer CSS classes for styling over inline styles in loops, use transform/opacity for animations (compositor-only, no reflow), and virtualize long lists (render only visible items). The interview signal: knowing the read→write→read pattern is the classic thrashing bug, and that frameworks mitigate but don't eliminate it.",
+      "key_points": ["DOM access crosses a JS/engine boundary; layout reads force reflow", "Batch reads, then writes — avoid interleaving", "DocumentFragment/innerHTML for bulk; classes over inline styles", "transform/opacity animations; virtualize long lists"]
+    },
+    "es": {
+      "question": "¿Por qué la manipulación directa del DOM es lenta y cómo evitas los problemas de rendimiento relacionados con el DOM?",
+      "answer": "El DOM es un modelo de objetos separado al que se accede a través de una frontera entre JS y el motor; toda lectura que depende del layout (offsetHeight, getComputedStyle) fuerza un reflow sincrónico: leer y escribir intercalados causa layout thrashing. Evitar problemas: agrupar lecturas y luego escrituras (leer todas las propiedades de layout primero, después mutar), usar DocumentFragment o innerHTML para inserciones masivas en vez de añadir nodos uno por uno, preferir clases CSS para estilos en vez de estilos inline en bucles, usar transform/opacity para animaciones (solo compositor, sin reflow), y virtualizar listas largas (renderizar solo los elementos visibles). La señal en entrevista: saber que el patrón lectura→escritura→lectura es el bug clásico de thrashing, y que los frameworks lo mitigan pero no lo eliminan.",
+      "key_points": ["El acceso al DOM cruza una frontera JS/motor; las lecturas de layout fuerzan reflow", "Agrupar lecturas, después escrituras: evitar intercalar", "DocumentFragment/innerHTML para lotes; clases sobre estilos inline", "Animaciones con transform/opacity; virtualizar listas largas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

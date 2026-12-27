@@ -1,0 +1,282 @@
+[
+  {
+    "id": "sys-001",
+    "slug": "scalability-basics",
+    "category": "system_design",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft", "Meta"],
+    "tags": ["scalability", "fundamentals"],
+    "en": {
+      "question": "What is scalability, and what are the main techniques systems use to scale?",
+      "answer": "Scalability is a system's ability to handle growth (more users, data, traffic) by adding resources, without redesign. The main techniques: vertical scaling (bigger machines — simple but capped), horizontal scaling (more machines — needs stateless services and load balancing), caching (keep frequent reads in fast storage: Redis, CDN), database scaling (replication for read-heavy loads, sharding for write-heavy loads), and asynchronous processing (message queues decouple producers from consumers, absorbing spikes). The interview signal: knowing that every technique has a cost — caching adds invalidation complexity, sharding adds rebalancing pain — and choosing based on the actual bottleneck.",
+      "key_points": ["Scalability = handle growth by adding resources", "Vertical vs horizontal scaling trade-offs", "Caching, replication, sharding, queues as techniques", "Every technique has a cost; choose by bottleneck"]
+    },
+    "es": {
+      "question": "¿Qué es la escalabilidad y cuáles son las principales técnicas que usan los sistemas para escalar?",
+      "answer": "La escalabilidad es la capacidad de un sistema para manejar crecimiento (más usuarios, datos, tráfico) añadiendo recursos, sin rediseño. Las técnicas principales: escalado vertical (máquinas más grandes: simple pero con techo), escalado horizontal (más máquinas: necesita servicios sin estado y balanceo de carga), caché (mantener las lecturas frecuentes en almacenamiento rápido: Redis, CDN), escalado de bases de datos (replicación para cargas de lectura, sharding para cargas de escritura), y procesamiento asíncrono (colas de mensajes desacoplan productores de consumidores, absorbiendo picos). La señal en entrevista: saber que cada técnica tiene un costo: la caché añade complejidad de invalidación, el sharding añade dolor de reequilibrio: y elegir según el cuello de botella real.",
+      "key_points": ["Escalabilidad = manejar crecimiento añadiendo recursos", "Compensaciones de escalado vertical vs horizontal", "Caché, replicación, sharding, colas como técnicas", "Cada técnica tiene un costo; elegir por el cuello de botella"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-002",
+    "slug": "load-balancer",
+    "category": "system_design",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["load balancing", "networking", "fundamentals"],
+    "en": {
+      "question": "What is a load balancer, and what algorithms does it use to distribute traffic?",
+      "answer": "A load balancer distributes incoming traffic across multiple servers, preventing any single server from becoming a bottleneck or single point of failure. Common algorithms: round robin (sequential, ignores load), least connections (send to the server with fewest active connections — better for variable request durations), IP hashing (same client → same server, for session affinity), and consistent hashing (minimal redistribution when servers change — used in distributed caches). Types: L4 (transport layer, fast, doesn't inspect content) vs L7 (application layer, can route by URL, header, do TLS termination). Health checks remove dead servers automatically. Interview follow-up: what happens when the load balancer itself fails? (answer: redundant pairs, DNS failover).",
+      "key_points": ["Distributes traffic; removes bottleneck and SPOF", "Algorithms: round robin, least connections, IP hash, consistent hashing", "L4 vs L7: transport vs application routing", "Health checks; the LB itself needs redundancy"]
+    },
+    "es": {
+      "question": "¿Qué es un balanceador de carga y qué algoritmos usa para distribuir tráfico?",
+      "answer": "Un balanceador de carga distribuye el tráfico entrante entre múltiples servidores, evitando que un solo servidor se vuelva cuello de botella o punto único de fallo. Algoritmos comunes: round robin (secuencial, ignora la carga), least connections (enviar al servidor con menos conexiones activas: mejor para duraciones de petición variables), IP hashing (mismo cliente → mismo servidor, para afinidad de sesión), y consistent hashing (redistribución mínima cuando cambian los servidores: usado en cachés distribuidas). Tipos: L4 (capa de transporte, rápido, no inspecciona contenido) vs L7 (capa de aplicación, puede rutear por URL, header, terminar TLS). Los health checks eliminan servidores muertos automáticamente. Seguimiento en entrevista: ¿qué pasa cuando el propio balanceador falla? (respuesta: pares redundantes, failover de DNS).",
+      "key_points": ["Distribuye tráfico; elimina cuello de botella y punto único de fallo", "Algoritmos: round robin, least connections, IP hash, consistent hashing", "L4 vs L7: transporte vs ruteo de aplicación", "Health checks; el propio balanceador necesita redundancia"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-003",
+    "slug": "url-shortener-design",
+    "category": "system_design",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Microsoft", "Bitly"],
+    "tags": ["URL shortener", "case study", "key-value"],
+    "en": {
+      "question": "Design a URL shortener like bit.ly or TinyURL.",
+      "answer": "This is the #1 most-asked system design question — the 'hello world' of design interviews. Requirements: shorten long URLs, redirect fast, handle scale (reads vastly outnumber writes, ~10:1 or more). Core design: a key-value store mapping short code → original URL. Short code generation options: base62 encoding of a counter (needs a distributed counter or pre-allocated ID ranges — no coordination per request), or hashing the URL with collision handling. Storage: NoSQL key-value (DynamoDB/Cassandra) for scale; cache hot links (Redis). Redirect: 301 (browser-cached, less server load) vs 302 (server-controlled, analytics possible). Follow-ups interviewers push: analytics per link, custom aliases, expiration, rate limiting, and what happens at 100M links (sharding, hot-key mitigation).",
+      "key_points": ["Clarify scale first: reads >> writes", "Key-value store; base62 counter vs hashing for codes", "Cache hot links; 301 vs 302 trade-off", "Follow-ups: analytics, aliases, expiry, sharding at scale"]
+    },
+    "es": {
+      "question": "Diseña un acortador de URLs como bit.ly o TinyURL.",
+      "answer": "Es la pregunta de system design más preguntada: el 'hello world' de las entrevistas de diseño. Requisitos: acortar URLs largas, redirigir rápido, manejar escala (las lecturas superan ampliamente a las escrituras, ~10:1 o más). Diseño central: un almacén clave-valor que mapea código corto → URL original. Opciones de generación de código: codificación base62 de un contador (necesita un contador distribuido o rangos de IDs pre-asignados: sin coordinación por petición), o hashear la URL con manejo de colisiones. Almacenamiento: NoSQL clave-valor (DynamoDB/Cassandra) para escala; caché para enlaces calientes (Redis). Redirección: 301 (cacheada por el navegador, menos carga de servidor) vs 302 (controlada por el servidor, permite analítica). Los seguimientos que empujan los entrevistadores: analítica por enlace, alias personalizados, expiración, rate limiting, y qué pasa con 100M de enlaces (sharding, mitigación de claves calientes).",
+      "key_points": ["Aclarar la escala primero: lecturas >> escrituras", "Almacén clave-valor; contador base62 vs hashing para códigos", "Caché para enlaces calientes; compensación 301 vs 302", "Seguimientos: analítica, alias, expiración, sharding a escala"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-004",
+    "slug": "rate-limiter-design",
+    "category": "system_design",
+    "level": "semi_senior",
+    "companies": ["Stripe", "Google", "Uber", "Cloudflare", "OpenAI"],
+    "tags": ["rate limiter", "case study", "algorithms"],
+    "en": {
+      "question": "Design a rate limiter for an API.",
+      "answer": "First clarify: per user, per IP, or per API key? Hard limit (reject immediately) or soft (throttle/queue)? Distributed across many servers? Algorithms: fixed window (simple, boundary bursts), sliding window log (accurate, memory-heavy), sliding window counter (approximate, efficient), token bucket (allows bursts up to capacity, refills at a rate — most common in production), leaky bucket (smooths output rate). Distributed implementation: counters in Redis with atomic operations (INCR + EXPIRE), or a local limiter with periodic sync — with the trade-off that distributed counters add latency and a failure mode. Key decisions: fail-open vs fail-closed when the limiter itself dies (availability vs protection), and what response to send (429 + Retry-After). Interview signal: discussing boundary bursts and the fail-open/fail-closed decision unprompted.",
+      "key_points": ["Clarify: per what key, hard vs soft, distributed?", "Token bucket vs sliding window vs fixed window trade-offs", "Redis counters: atomicity, latency, failure mode", "Fail-open vs fail-closed; 429 + Retry-After"]
+    },
+    "es": {
+      "question": "Diseña un limitador de tasa (rate limiter) para una API.",
+      "answer": "Primero aclarar: ¿por usuario, por IP o por clave de API? ¿Límite duro (rechazar de inmediato) o suave (estrangular/encolar)? ¿Distribuido entre muchos servidores? Algoritmos: ventana fija (simple, ráfagas en los bordes), registro de ventana deslizante (preciso, intensivo en memoria), contador de ventana deslizante (aproximado, eficiente), bucket de tokens (permite ráfagas hasta la capacidad, se recarga a una tasa: el más común en producción), bucket de goteo (suaviza la tasa de salida). Implementación distribuida: contadores en Redis con operaciones atómicas (INCR + EXPIRE), o un limitador local con sincronización periódica: con la compensación de que los contadores distribuidos añaden latencia y un modo de fallo. Decisiones clave: fail-open vs fail-closed cuando el propio limitador muere (disponibilidad vs protección), y qué respuesta enviar (429 + Retry-After). Señal en entrevista: discutir ráfagas de borde y la decisión fail-open/fail-closed sin que se lo pidan.",
+      "key_points": ["Aclarar: ¿qué clave, duro vs suave, distribuido?", "Compensaciones de token bucket vs ventana deslizante vs ventana fija", "Contadores Redis: atomicidad, latencia, modo de fallo", "Fail-open vs fail-closed; 429 + Retry-After"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-005",
+    "slug": "cap-theorem",
+    "category": "system_design",
+    "level": "semi_senior",
+    "companies": ["Amazon", "Google", "Meta", "Microsoft"],
+    "tags": ["CAP theorem", "distributed systems", "consistency"],
+    "en": {
+      "question": "Explain the CAP theorem. What does it mean in practice when choosing a database?",
+      "answer": "CAP says a distributed data store can guarantee at most two of three properties during a network partition: Consistency (every read sees the latest write), Availability (every request gets a response), Partition tolerance (the system works despite lost messages). Since partitions are inevitable, the real choice is C vs A when a partition occurs. CP systems (HBase, MongoDB with majority writes) reject requests during partitions to stay consistent; AP systems (Cassandra, DynamoDB) stay available and accept eventual consistency — reads may return stale data until replicas converge. Practical mapping: payment balances → CP; social feeds, shopping carts → AP. PACELC refines it: even without partitions, you trade latency for consistency. Interview signal: knowing that 'choose 2 of 3' is a simplification — partitions aren't optional, so it's really C-vs-A-under-partition.",
+      "key_points": ["C, A, P: at most 2 during a partition", "Partitions inevitable → real choice is C vs A", "CP: reject during partition. AP: eventual consistency", "PACELC: latency vs consistency even without partitions"]
+    },
+    "es": {
+      "question": "Explica el teorema CAP. ¿Qué significa en la práctica al elegir una base de datos?",
+      "answer": "CAP dice que un almacén de datos distribuido puede garantizar a lo sumo dos de tres propiedades durante una partición de red: Consistencia (toda lectura ve la última escritura), Disponibilidad (toda petición recibe respuesta), y Tolerancia a particiones (el sistema funciona pese a mensajes perdidos). Como las particiones son inevitables, la elección real es C vs A cuando ocurre una partición. Los sistemas CP (HBase, MongoDB con escrituras majoritarias) rechazan peticiones durante particiones para mantener consistencia; los sistemas AP (Cassandra, DynamoDB) siguen disponibles y aceptan consistencia eventual: las lecturas pueden devolver datos viejos hasta que las réplicas convergen. Mapeo práctico: saldos de pagos → CP; feeds sociales, carritos de compra → AP. PACELC lo refina: incluso sin particiones, intercambias latencia por consistencia. Señal en entrevista: saber que 'elige 2 de 3' es una simplificación: las particiones no son opcionales, así que en realidad es C-vs-A-bajo-partición.",
+      "key_points": ["C, A, P: a lo sumo 2 durante una partición", "Particiones inevitables → la elección real es C vs A", "CP: rechazar durante partición. AP: consistencia eventual", "PACELC: latencia vs consistencia incluso sin particiones"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-006",
+    "slug": "sql-vs-nosql",
+    "category": "system_design",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["databases", "SQL", "NoSQL", "trade-offs"],
+    "en": {
+      "question": "When would you choose SQL over NoSQL, or vice versa?",
+      "answer": "SQL (relational): ACID transactions, joins, flexible queries, well-defined schemas — right for structured data with relationships and correctness requirements (payments, inventory, user accounts). NoSQL: four families, each for a shape — key-value (Redis, DynamoDB: cache, sessions, simple lookups), document (MongoDB: flexible schemas, content), wide-column (Cassandra, HBase: time series, IoT, massive write throughput), graph (Neo4j: social networks, recommendations). The choice is driven by access patterns, not fashion: if your queries are known and relational, SQL wins; if you need horizontal scale, flexible schemas or specific access patterns, NoSQL fits. Modern reality: polyglot persistence — use both, and many SQL systems now scale horizontally (CockroachDB, Spanner). Interview signal: asking about query patterns and consistency needs before recommending.",
+      "key_points": ["SQL: ACID, joins, schemas — correctness-heavy workloads", "NoSQL families: key-value, document, wide-column, graph", "Choose by access pattern and consistency needs, not fashion", "Polyglot persistence is normal; ask about queries first"]
+    },
+    "es": {
+      "question": "¿Cuándo elegirías SQL sobre NoSQL, o viceversa?",
+      "answer": "SQL (relacional): transacciones ACID, joins, consultas flexibles, esquemas bien definidos: correcto para datos estructurados con relaciones y requisitos de corrección (pagos, inventario, cuentas de usuario). NoSQL: cuatro familias, cada una para una forma: clave-valor (Redis, DynamoDB: caché, sesiones, búsquedas simples), documento (MongoDB: esquemas flexibles, contenido), columnas anchas (Cassandra, HBase: series de tiempo, IoT, throughput de escritura masivo), grafo (Neo4j: redes sociales, recomendaciones). La elección la guían los patrones de acceso, no la moda: si tus consultas son conocidas y relacionales, SQL gana; si necesitas escala horizontal, esquemas flexibles o patrones de acceso específicos, encaja NoSQL. La realidad moderna: persistencia políglota: usar ambos, y muchos sistemas SQL ahora escalan horizontalmente (CockroachDB, Spanner). Señal en entrevista: preguntar por patrones de consulta y necesidades de consistencia antes de recomendar.",
+      "key_points": ["SQL: ACID, joins, esquemas: cargas con mucha corrección", "Familias NoSQL: clave-valor, documento, columnas anchas, grafo", "Elegir por patrón de acceso y necesidades de consistencia, no por moda", "La persistencia políglota es normal; preguntar por consultas primero"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-007",
+    "slug": "caching-strategies",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta", "Netflix"],
+    "tags": ["caching", "Redis", "eviction", "invalidation"],
+    "en": {
+      "question": "Explain caching strategies: what to cache, eviction policies, and the invalidation problem.",
+      "answer": "What to cache: read-heavy, slowly-changing data (product pages, user profiles, computed results); never cache mutable state without a strategy. Eviction policies when the cache is full: LRU (evict least recently used — good for recency workloads), LFU (evict least frequently used — better for skewed access), TTL (expire by time — simple, handles staleness). Placement: cache-aside (app checks cache, falls back to DB, populates — most common), read-through/write-through (cache handles it), write-back (async writes — fast but risky on failure). The invalidation problem is famously hard: stale data is the main risk; mitigations are TTLs, event-driven invalidation on writes, and versioned keys. Interview signal: mentioning stampede protection (hot key expires → thousands of requests hit the DB at once: mitigate with locking, jittered TTLs, or probabilistic early expiration).",
+      "key_points": ["Cache read-heavy, slowly-changing data; never mutable state blindly", "LRU vs LFU vs TTL trade-offs", "Cache-aside is the common pattern; write-back risks data loss", "Invalidation is hard: TTLs, events, versioned keys; protect against stampedes"]
+    },
+    "es": {
+      "question": "Explica las estrategias de caché: qué cachear, políticas de expulsión y el problema de la invalidación.",
+      "answer": "Qué cachear: datos de mucha lectura que cambian lento (páginas de producto, perfiles de usuario, resultados calculados); nunca cachear estado mutable sin una estrategia. Políticas de expulsión cuando la caché se llena: LRU (expulsar el menos usado recientemente: buena para cargas de recencia), LFU (expulsar el menos usado con frecuencia: mejor para accesos sesgados), TTL (expirar por tiempo: simple, maneja el staleness). Ubicación: cache-aside (la app consulta la caché, cae al DB, puebla: el más común), read-through/write-through (la caché se encarga), write-back (escrituras asíncronas: rápido pero arriesgado ante fallos). El problema de la invalidación es conocido como difícil: los datos stale son el riesgo principal; mitigaciones: TTL, invalidación por eventos en escrituras, y claves versionadas. Señal en entrevista: mencionar protección contra stampede (una clave caliente expira: miles de peticiones golpean el DB a la vez: mitigar con bloqueos, TTL con jitter, o expiración temprana probabilística).",
+      "key_points": ["Cachear lectura intensiva que cambia lento; nunca estado mutable a ciegas", "Compensaciones LRU vs LFU vs TTL", "Cache-aside es el patrón común; write-back arriesga pérdida de datos", "La invalidación es difícil: TTL, eventos, claves versionadas; proteger de stampedes"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-008",
+    "slug": "news-feed-design",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Meta", "Twitter", "LinkedIn", "Google"],
+    "tags": ["news feed", "fan-out", "case study"],
+    "en": {
+      "question": "Design a social media news feed (like Twitter or Instagram).",
+      "answer": "The core challenge is fan-out: when a user posts, who sees it and when? Two strategies: fan-out on write (push the post into every follower's precomputed feed at post time — fast reads, expensive writes, breaks for celebrities with millions of followers) and fan-out on read (pull and assemble the feed at read time — cheap writes, expensive reads, needs caching). The production answer is hybrid: fan-out on write for normal users, fan-out on read for celebrities (celebrity problem), with ranked timelines (ML relevance, not chronological), pagination via cursors, and caching of hot feeds. Follow-ups interviewers push: what happens when a celebrity posts (millions of writes)? How do you handle deleted posts already fanned out? Read-your-writes consistency?",
+      "key_points": ["Fan-out on write vs read: the central trade-off", "Hybrid: write for normal users, read for celebrities", "Ranked timelines + cursor pagination + caching", "Follow-ups: celebrity posts, deletions, read-your-writes"]
+    },
+    "es": {
+      "question": "Diseña un feed de noticias de red social (como Twitter o Instagram).",
+      "answer": "El desafío central es el fan-out: cuando un usuario publica, ¿quién lo ve y cuándo? Dos estrategias: fan-out en escritura (empujar la publicación al feed precomputado de cada seguidor en el momento de publicar: lecturas rápidas, escrituras costosas, se rompe con celebridades de millones de seguidores) y fan-out en lectura (tirar y ensamblar el feed en el momento de leer: escrituras baratas, lecturas costosas, necesita caché). La respuesta de producción es híbrida: fan-out en escritura para usuarios normales, fan-out en lectura para celebridades (problema de celebridades), con timelines rankeados (relevancia ML, no cronológicos), paginación con cursores, y caché de feeds calientes. Los seguimientos que empujan los entrevistadores: ¿qué pasa cuando publica una celebridad (millones de escrituras)? ¿Cómo manejas publicaciones eliminadas ya difundidas? ¿Consistencia de leer-lo-que-escribiste?",
+      "key_points": ["Fan-out en escritura vs lectura: la compensación central", "Híbrido: escritura para usuarios normales, lectura para celebridades", "Timelines rankeados + paginación con cursores + caché", "Seguimientos: publicaciones de celebridades, eliminaciones, leer-lo-escrito"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-009",
+    "slug": "chat-system-design",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Meta", "WhatsApp", "Discord", "Slack"],
+    "tags": ["chat", "real-time", "websockets", "case study"],
+    "en": {
+      "question": "Design a real-time chat system (like WhatsApp or Slack).",
+      "answer": "Core requirements: low-latency message delivery, message ordering, offline delivery, and presence. Architecture: persistent connections (WebSockets) through a connection layer that maps user → server; message brokers (Kafka) to decouple sending from delivery; a message store partitioned by conversation (Cassandra/DynamoDB) with cursors for pagination; push notifications for offline users. Hard problems interviewers probe: message ordering across servers (timestamps + sequence numbers per conversation), exactly-once delivery vs at-least-once with dedup (client message IDs), group chat fan-out (write to all members' queues vs read-time assembly), and presence (heartbeats, eventually consistent). The senior signal: addressing offline delivery and dedup explicitly, not just the happy path.",
+      "key_points": ["WebSockets + connection layer + brokers", "Message store partitioned by conversation; cursors", "Ordering: sequence numbers; dedup with client IDs", "Offline delivery + presence via heartbeats; group fan-out trade-off"]
+    },
+    "es": {
+      "question": "Diseña un sistema de chat en tiempo real (como WhatsApp o Slack).",
+      "answer": "Requisitos centrales: entrega de mensajes de baja latencia, orden de mensajes, entrega sin conexión y presencia. Arquitectura: conexiones persistentes (WebSockets) a través de una capa de conexión que mapea usuario → servidor; brokers de mensajes (Kafka) para desacoplar envío de entrega; un almacén de mensajes particionado por conversación (Cassandra/DynamoDB) con cursores para paginación; notificaciones push para usuarios sin conexión. Los problemas difíciles que indagan los entrevistadores: orden de mensajes entre servidores (timestamps + números de secuencia por conversación), entrega exactamente-una-vez vs al-menos-una-vez con dedup (IDs de mensaje del cliente), fan-out de chats grupales (escribir a las colas de todos los miembros vs ensamblar en lectura), y presencia (heartbeats, eventualmente consistente). La señal senior: abordar la entrega sin conexión y el dedup explícitamente, no solo la ruta feliz.",
+      "key_points": ["WebSockets + capa de conexión + brokers", "Almacén de mensajes particionado por conversación; cursores", "Orden: números de secuencia; dedup con IDs del cliente", "Entrega sin conexión + presencia con heartbeats; compensación de fan-out grupal"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-010",
+    "slug": "video-streaming-design",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Netflix", "Google", "TikTok", "Apple"],
+    "tags": ["video streaming", "CDN", "case study"],
+    "en": {
+      "question": "Design a video streaming service (like Netflix or YouTube).",
+      "answer": "Pipeline: upload → transcode into multiple resolutions/bitrates (HLS/DASH segments) → store in object storage → distribute via CDN → adaptive bitrate streaming at playback (the client switches quality based on bandwidth). The CDN is the heart: caching segments at the edge serves ~99% of traffic and cuts origin load and latency. Hard problems interviewers probe: recommendation/feed at scale (same fan-out issues as social feeds), live streaming (lower latency, chunked delivery, ingest redundancy), content protection (DRM, signed URLs), and cost (egress is expensive: compression, cache hit ratios, tiered storage). The senior signal: separating ingest, storage, distribution and playback as distinct subsystems, and mentioning degradation strategy (drop quality instead of failing).",
+      "key_points": ["Transcode → object storage → CDN → adaptive playback", "CDN serves ~99% of traffic; edge caching", "Live streaming: chunked ingest, lower latency", "DRM, signed URLs; degrade quality instead of failing"]
+    },
+    "es": {
+      "question": "Diseña un servicio de streaming de video (como Netflix o YouTube).",
+      "answer": "Pipeline: subida → transcodificar en múltiples resoluciones/bitrates (segmentos HLS/DASH) → almacenar en almacenamiento de objetos → distribuir vía CDN → streaming de bitrate adaptativo en la reproducción (el cliente cambia la calidad según el ancho de banda). El CDN es el corazón: cachear segmentos en el borde sirve ~99% del tráfico y reduce la carga del origen y la latencia. Los problemas difíciles que indagan los entrevistadores: recomendaciones/feed a escala (los mismos problemas de fan-out que los feeds sociales), streaming en vivo (menor latencia, entrega por chunks, redundancia de ingesta), protección de contenido (DRM, URLs firmadas), y costo (el egress es caro: compresión, ratios de acierto de caché, almacenamiento por niveles). La señal senior: separar ingesta, almacenamiento, distribución y reproducción como subsistemas distintos, y mencionar la estrategia de degradación (bajar la calidad en vez de fallar).",
+      "key_points": ["Transcodificar → almacenamiento de objetos → CDN → reproducción adaptativa", "El CDN sirve ~99% del tráfico; caché en el borde", "Streaming en vivo: ingesta por chunks, menor latencia", "DRM, URLs firmadas; degradar calidad en vez de fallar"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-011",
+    "slug": "notification-system-design",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Amazon", "Meta", "Uber", "Airbnb"],
+    "tags": ["notifications", "case study", "queues"],
+    "en": {
+      "question": "Design a notification system (push, email, SMS) for millions of users.",
+      "answer": "Architecture: event producers emit notification events → a queue (Kafka/SQS) decouples production from delivery → delivery workers fan out to channels (push services like FCM/APNs, email providers, SMS gateways) → per-user preference and frequency management (users can opt out, cap frequency, choose channels). Hard problems interviewers probe: at-least-once delivery with dedup (notification IDs), retries with exponential backoff for failing providers, priority queues (security alerts vs marketing blasts), and preference consistency across devices. The senior signal: separating 'decide what to send' from 'deliver reliably', handling provider failures gracefully, and respecting user preferences as a first-class feature — not an afterthought.",
+      "key_points": ["Event → queue → delivery workers → channels", "Dedup with notification IDs; retries with backoff", "Priority queues: alerts vs marketing", "User preferences as first-class; provider failure handling"]
+    },
+    "es": {
+      "question": "Diseña un sistema de notificaciones (push, email, SMS) para millones de usuarios.",
+      "answer": "Arquitectura: los productores de eventos emiten eventos de notificación → una cola (Kafka/SQS) desacopla producción de entrega → workers de entrega hacen fan-out a canales (servicios push como FCM/APNs, proveedores de email, pasarelas SMS) → gestión de preferencias y frecuencia por usuario (los usuarios pueden excluirse, limitar frecuencia, elegir canales). Los problemas difíciles que indagan los entrevistadores: entrega al-menos-una-vez con dedup (IDs de notificación), reintentos con backoff exponencial para proveedores que fallan, colas de prioridad (alertas de seguridad vs envíos masivos de marketing), y consistencia de preferencias entre dispositivos. La señal senior: separar 'decidir qué enviar' de 'entregar de forma fiable', manejar fallos de proveedores con elegancia, y respetar las preferencias del usuario como feature de primera clase, no como apéndice.",
+      "key_points": ["Evento → cola → workers de entrega → canales", "Dedup con IDs de notificación; reintentos con backoff", "Colas de prioridad: alertas vs marketing", "Preferencias de usuario como primera clase; manejo de fallos de proveedores"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-012",
+    "slug": "autocomplete-design",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Yelp", "Meta"],
+    "tags": ["autocomplete", "trie", "case study"],
+    "en": {
+      "question": "Design a search autocomplete system (like Google Search's suggestions).",
+      "answer": "Requirements: suggestions must appear in milliseconds as the user types, at massive scale. Data structure: a trie (prefix tree) stores the vocabulary; each node can hold top completions. Serving: the trie (or a compressed version) lives in memory across servers; queries hit the nearest replica; updates from usage logs rebuild rankings periodically (frequency-based, personalized optional). Hard problems interviewers probe: ranking (frequency, recency, personalization, typing speed), incremental updates at scale (streaming log processing), typo tolerance (edit distance, fuzzy matching), and multilingual support. The senior signal: mentioning the trie explicitly, separating offline ranking computation from online serving, and discussing how suggestions stay fresh.",
+      "key_points": ["Trie/prefix tree for instant prefix lookups", "Offline: rank from usage logs. Online: serve from memory", "Typo tolerance: edit distance/fuzzy matching", "Freshness via periodic/streaming ranking updates"]
+    },
+    "es": {
+      "question": "Diseña un sistema de autocompletado de búsquedas (como las sugerencias de Google Search).",
+      "answer": "Requisitos: las sugerencias deben aparecer en milisegundos mientras el usuario escribe, a escala masiva. Estructura de datos: un trie (árbol de prefijos) almacena el vocabulario; cada nodo puede contener las mejores sugerencias de completion. Servicio: el trie (o una versión comprimida) vive en memoria entre servidores; las consultas golpean la réplica más cercana; las actualizaciones de logs de uso reconstruyen los rankings periódicamente (basados en frecuencia, personalización opcional). Los problemas difíciles que indagan los entrevistadores: ranking (frecuencia, recencia, personalización, velocidad de tipeo), actualizaciones incrementales a escala (procesamiento de logs en streaming), tolerancia a typos (distancia de edición, fuzzy matching), y soporte multiidioma. La señal senior: mencionar el trie explícitamente, separar el cálculo offline de rankings del servicio online, y discutir cómo las sugerencias se mantienen frescas.",
+      "key_points": ["Trie/árbol de prefijos para búsquedas de prefijo instantáneas", "Offline: ranking desde logs de uso. Online: servir desde memoria", "Tolerancia a typos: distancia de edición/fuzzy matching", "Frescura vía actualizaciones de ranking periódicas/en streaming"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-013",
+    "slug": "distributed-kv-store",
+    "category": "system_design",
+    "level": "senior",
+    "companies": ["Amazon", "LinkedIn", "Apple", "Microsoft"],
+    "tags": ["distributed systems", "sharding", "replication", "quorum"],
+    "en": {
+      "question": "Design a distributed key-value store (like DynamoDB).",
+      "answer": "Core mechanics: partition data across nodes with consistent hashing (minimal redistribution when nodes join/leave; virtual shards solve hot spots), replicate each partition across nodes (typically 3) for durability, and use quorum reads/writes (W + R > N guarantees reading the latest write; W=1, R=1 gives availability with eventual consistency — the DynamoDB option). Failure handling: node failures detected by heartbeats, suspected nodes verified before recovery, anti-entropy repair (Merkle trees) to reconcile replicas, and hinted handoff to store writes for down nodes. The senior signal: explaining why W + R > N prevents stale reads, and discussing the sloppier quorums real systems use (DynamoDB's speculative quorums) versus textbook ones.",
+      "key_points": ["Consistent hashing + virtual shards for partitioning", "Replication factor 3; quorum W + R > N for consistency", "Heartbeats, anti-entropy repair, hinted handoff", "Know DynamoDB's tunable consistency (W/R/N)"]
+    },
+    "es": {
+      "question": "Diseña un almacén clave-valor distribuido (como DynamoDB).",
+      "answer": "Mecánicas centrales: particionar datos entre nodos con consistent hashing (redistribución mínima cuando los nodos entran o salen; shards virtuales resuelven puntos calientes), replicar cada partición entre nodos (típicamente 3) para durabilidad, y usar lecturas/escrituras quórum (W + R > N garantiza leer la última escritura; W=1, R=1 da disponibilidad con consistencia eventual: la opción DynamoDB). Manejo de fallos: fallos de nodos detectados por heartbeats, nodos sospechosos verificados antes de recuperar, reparación anti-entropía (árboles Merkle) para reconciliar réplicas, y hinted handoff para almacenar escrituras de nodos caídos. La señal senior: explicar por qué W + R > N previene lecturas stale, y discutir los quórum más laxos que usan los sistemas reales (los quórum especulativos de DynamoDB) frente a los del libro de texto.",
+      "key_points": ["Consistent hashing + shards virtuales para particionar", "Factor de replicación 3; quórum W + R > N para consistencia", "Heartbeats, reparación anti-entropía, hinted handoff", "Conocer la consistencia ajustable de DynamoDB (W/R/N)"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "sys-014",
+    "slug": "cdn-purpose",
+    "category": "system_design",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta", "Cloudflare"],
+    "tags": ["CDN", "networking", "performance"],
+    "en": {
+      "question": "What is a CDN, and how does it improve performance and reliability?",
+      "answer": "A CDN (Content Delivery Network) is a distributed set of edge servers that cache content closer to users. Benefits: latency (users fetch from a nearby edge instead of the origin — tens of ms instead of hundreds), origin offload (the origin serves cache misses only, cutting load and cost), reliability (edge servers survive origin outages for cached content), and DDoS absorption (traffic is spread across edges). How it works: DNS or Anycast routing directs users to the nearest edge; the edge serves from cache or forwards to origin (cache-hit vs miss ratio is the key metric); invalidation/purge handles updates. Types: push CDN (content uploaded to edges ahead of time) vs pull CDN (fetch on first request). Interview follow-up: what content should NOT be cached? (personalized, mutable, authenticated responses).",
+      "key_points": ["Edge servers cache content near users", "Benefits: latency, origin offload, reliability, DDoS absorption", "DNS/Anycast routing; hit ratio is the key metric", "Don't cache personalized/mutable/authenticated content"]
+    },
+    "es": {
+      "question": "¿Qué es un CDN y cómo mejora el rendimiento y la fiabilidad?",
+      "answer": "Un CDN (Red de Distribución de Contenido) es un conjunto distribuido de servidores de borde que cachean contenido más cerca de los usuarios. Beneficios: latencia (los usuarios obtienen de un borde cercano en vez del origen: decenas de ms en vez de cientos), descarga del origen (el origen sirve solo los fallos de caché, reduciendo carga y costo), fiabilidad (los servidores de borde sobreviven caídas del origen para contenido cacheado), y absorción de DDoS (el tráfico se dispersa entre bordes). Cómo funciona: DNS o enrutamiento Anycast dirige a los usuarios al borde más cercano; el borde sirve desde caché o reenvía al origen (el ratio acierto/fallo es la métrica clave); la invalidación/purga maneja las actualizaciones. Tipos: CDN push (contenido subido a los bordes antes) vs pull (se obtiene en la primera petición). Seguimiento en entrevista: ¿qué contenido NO se debe cachear? (personalizado, mutable, respuestas autenticadas).",
+      "key_points": ["Servidores de borde cachean contenido cerca de los usuarios", "Beneficios: latencia, descarga del origen, fiabilidad, absorción de DDoS", "Enrutamiento DNS/Anycast; el ratio de acierto es la métrica clave", "No cachear contenido personalizado/mutable/autenticado"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]

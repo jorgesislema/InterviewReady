@@ -1,0 +1,242 @@
+[
+  {
+    "id": "data-001",
+    "slug": "inner-vs-left-join",
+    "category": "data_analysis",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["SQL", "joins", "fundamentals"],
+    "en": {
+      "question": "What is the difference between INNER JOIN and LEFT JOIN? What happens to unmatched rows?",
+      "answer": "INNER JOIN returns only rows that have matching values in both tables; unmatched rows disappear from the result. LEFT JOIN returns every row from the left table, with NULLs in the right-table columns where there is no match. The practical consequence: INNER JOIN silently drops data, which can hide problems (orders with no customer record vanish), while LEFT JOIN keeps them visible as NULLs. Analysts use LEFT JOIN plus a NULL check to find missing relationships — a common data-quality question in interviews.",
+      "key_points": ["INNER JOIN: only matches; unmatched rows dropped", "LEFT JOIN: all left rows kept; NULLs where no match", "INNER JOIN can silently hide data-quality problems", "LEFT JOIN + IS NULL finds orphans — classic follow-up"]
+    },
+    "es": {
+      "question": "¿Cuál es la diferencia entre INNER JOIN y LEFT JOIN? ¿Qué pasa con las filas que no coinciden?",
+      "answer": "INNER JOIN devuelve solo las filas que tienen valores coincidentes en ambas tablas; las filas sin coincidencia desaparecen del resultado. LEFT JOIN devuelve todas las filas de la tabla izquierda, con NULL en las columnas de la tabla derecha donde no hay coincidencia. La consecuencia práctica: INNER JOIN descarta datos silenciosamente, lo que puede ocultar problemas (pedidos sin registro de cliente desaparecen), mientras que LEFT JOIN los mantiene visibles como NULL. Los analistas usan LEFT JOIN con una comprobación de NULL para encontrar relaciones faltantes: una pregunta de calidad de datos común en entrevistas.",
+      "key_points": ["INNER JOIN: solo coincidencias; las filas sin par se descartan", "LEFT JOIN: conserva todas las filas izquierdas; NULL donde no hay par", "INNER JOIN puede ocultar silenciosamente problemas de calidad de datos", "LEFT JOIN + IS NULL encuentra huérfanos: seguimiento clásico"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-002",
+    "slug": "cleaning-messy-dataset",
+    "category": "data_analysis",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Stripe"],
+    "tags": ["data cleaning", "data quality", "ETL"],
+    "en": {
+      "question": "You receive a messy dataset for analysis. Walk me through your cleaning process.",
+      "answer": "First, profile: check size, types, missing-value rates, duplicates and ranges before touching anything. Then handle the common problems in order: duplicates (exact and fuzzy), missing values (decide per case: drop, fill with median/mode, or add an 'unknown' category — never fill blindly), invalid formats (dates, currencies, units), outliers (distinguish errors from real extremes), and inconsistencies (same entity written several ways). Document every transformation in a reproducible script. The interview signal is asking what the data will be used for before deciding how aggressive the cleaning should be.",
+      "key_points": ["Profile first: types, missingness, duplicates, ranges", "Missing values: decide per case, never fill blindly", "Outliers: errors get fixed, real extremes stay", "Document transformations; cleaning must be reproducible"]
+    },
+    "es": {
+      "question": "Recibes un conjunto de datos desordenado para analizarlo. Cuéntame tu proceso de limpieza.",
+      "answer": "Primero, perfilado: revisar tamaño, tipos, proporción de valores faltantes, duplicados y rangos antes de tocar nada. Después se abordan los problemas comunes en orden: duplicados (exactos y difusos), valores faltantes (decidir por caso: eliminar, rellenar con mediana/moda o añadir una categoría 'desconocido' — nunca rellenar a ciegas), formatos inválidos (fechas, monedas, unidades), atípicos (distinguir errores de extremos reales) e inconsistencias (la misma entidad escrita de varias formas). Documentar cada transformación en un script reproducible. La señal en la entrevista es preguntar para qué se usarán los datos antes de decidir lo agresiva que debe ser la limpieza.",
+      "key_points": ["Perfilado primero: tipos, faltantes, duplicados, rangos", "Valores faltantes: decidir por caso, nunca rellenar a ciegas", "Atípicos: los errores se corrigen, los extremos reales se conservan", "Documentar transformaciones; la limpieza debe ser reproducible"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-003",
+    "slug": "sql-window-functions",
+    "category": "data_analysis",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["SQL", "window functions"],
+    "en": {
+      "question": "What is a SQL window function, and how is it different from GROUP BY? Give an example.",
+      "answer": "A window function computes a value across a set of related rows (the 'window') without collapsing them, unlike GROUP BY which aggregates rows into one per group. With window functions you keep every row and add a column computed over its partition — for example ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) to rank employees within each department while keeping all rows. This enables running totals, moving averages, rankings and per-group top-N queries that GROUP BY cannot express. Classic interview question: find the second-highest salary per department — the answer is a window function or a correlated subquery.",
+      "key_points": ["GROUP BY collapses rows; window functions keep them", "OVER (PARTITION BY ... ORDER BY ...) defines the window", "Enables rankings, running totals, top-N per group", "Classic follow-up: second-highest salary per department"]
+    },
+    "es": {
+      "question": "¿Qué es una función de ventana en SQL y en qué se diferencia de GROUP BY? Pon un ejemplo.",
+      "answer": "Una función de ventana calcula un valor a lo largo de un conjunto de filas relacionadas (la 'ventana') sin colapsarlas, a diferencia de GROUP BY, que agregaba las filas en una por grupo. Con funciones de ventana conservas cada fila y añades una columna calculada sobre su partición — por ejemplo ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) para ordenar empleados dentro de cada departamento manteniendo todas las filas. Esto permite totales acumulados, medias móviles, rankings y consultas de top-N por grupo que GROUP BY no puede expresar. Pregunta clásica de entrevista: encontrar el segundo salario más alto por departamento — la respuesta es una función de ventana o una subconsulta correlacionada.",
+      "key_points": ["GROUP BY colapsa filas; las funciones de ventana las conservan", "OVER (PARTITION BY ... ORDER BY ...) define la ventana", "Permite rankings, totales acumulados, top-N por grupo", "Seguimiento clásico: segundo salario más alto por departamento"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-004",
+    "slug": "metric-drop-investigation",
+    "category": "data_analysis",
+    "level": "semi_senior",
+    "companies": ["Netflix", "Amazon", "Meta", "Google"],
+    "tags": ["analytics", "case study", "metrics"],
+    "en": {
+      "question": "A key metric (e.g., daily active users) dropped 15% overnight. How do you investigate?",
+      "answer": "First, validate the data: is the drop real or a pipeline/reporting bug? Check the ingestion, schema changes and deduplication. Then decompose the metric: by platform, geography, user segment, acquisition channel and funnel stage — a drop concentrated in one segment points to a cause, while a uniform drop suggests something global. Check recent changes: releases, experiments launched, marketing pauses, competitor events, seasonality (day-of-week comparisons). Finally, form hypotheses and test them with data and, if needed, user research. Structured decomposition is what interviewers grade, not a list of guesses.",
+      "key_points": ["Validate the data before believing the drop", "Decompose by segment/platform/channel to localize", "Check recent changes: releases, experiments, seasonality", "Form and test hypotheses; be structured, not random"]
+    },
+    "es": {
+      "question": "Una métrica clave (por ejemplo, usuarios activos diarios) cayó 15% de un día para otro. ¿Cómo investigas?",
+      "answer": "Primero, validar los datos: ¿la caída es real o un error del pipeline o del reporte? Se revisa la ingesta, los cambios de esquema y la deduplicación. Después se desglosa la métrica: por plataforma, geografía, segmento de usuarios, canal de adquisición y etapa del embudo — una caída concentrada en un segmento señala una causa, mientras una caída uniforme sugiere algo global. Se revisan los cambios recientes: despliegues, experimentos lanzados, pausas de marketing, eventos de la competencia, estacionalidad (comparaciones por día de la semana). Finalmente, se forman hipótesis y se prueban con datos y, si hace falta, investigación con usuarios. A los entrevistadores se les califica el desglose estructurado, no una lista de suposiciones.",
+      "key_points": ["Validar los datos antes de creer la caída", "Desglosar por segmento/plataforma/canal para localizar", "Revisar cambios recientes: despliegues, experimentos, estacionalidad", "Formar y probar hipótesis; ser estructurado, no aleatorio"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-005",
+    "slug": "design-executive-dashboard",
+    "category": "data_analysis",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["dashboard", "metrics", "communication"],
+    "en": {
+      "question": "You are asked to design a dashboard for leadership. How do you decide what goes on it?",
+      "answer": "Start from the decision the dashboard supports, not from available data: ask what question leadership must answer and how often. Pick a small number of metrics (5–7 max): one north-star metric, a few drivers, and guardrails that catch bad trends early. Every metric needs a definition, an owner, a target and a comparison (trend, goal, benchmark). Avoid vanity metrics that look good but don't inform decisions. Interviewers grade whether you tie metrics to decisions and whether you resist the urge to dump everything into the dashboard.",
+      "key_points": ["Design around the decision, not the data", "5–7 metrics max: north-star + drivers + guardrails", "Each metric: definition, owner, target, comparison", "No vanity metrics; dashboards should be actionable"]
+    },
+    "es": {
+      "question": "Te piden diseñar un dashboard para liderazgo. ¿Cómo decides qué incluye?",
+      "answer": "Se empieza por la decisión que el dashboard debe sostener, no por los datos disponibles: se pregunta qué debe responder liderazgo y con qué frecuencia. Se elige un número pequeño de métricas (5–7 como máximo): una métrica north-star, algunos conductores (drivers) y salvaguardas que detecten tendencias malas temprano. Cada métrica necesita una definición, un responsable, un objetivo y una comparación (tendencia, meta, referencia). Se evitan las métricas de vanidad que se ven bien pero no informan decisiones. A los entrevistadores se les califica si vinculas las métricas con decisiones y si resistes el impulso de volcar todo en el dashboard.",
+      "key_points": ["Diseñar en torno a la decisión, no a los datos", "Máximo 5–7 métricas: north-star + conductores + salvaguardas", "Cada métrica: definición, responsable, objetivo, comparación", "Sin métricas de vanidad; los dashboards deben ser accionables"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-006",
+    "slug": "handling-missing-data",
+    "category": "data_analysis",
+    "level": "semi_senior",
+    "companies": ["Google", "Meta", "Stripe"],
+    "tags": ["missing data", "data quality"],
+    "en": {
+      "question": "What strategies do you use for missing data, and how do you choose between them?",
+      "answer": "First diagnose the mechanism: missing completely at random (MCAR), missing at random (MAR, related to observed values), or missing not at random (MNAR, related to the missing value itself) — the mechanism decides whether dropping is safe. Strategies: drop rows/columns when missingness is low and unrelated; impute with mean/median/mode for simple cases; use model-based imputation when missingness correlates with other features; add a 'missing' indicator category when the absence itself is informative. The wrong choice — silent mean imputation on MNAR data — biases results, so interviews probe whether you ask 'why is it missing?' before 'how do I fill it?'",
+      "key_points": ["Diagnose mechanism: MCAR vs MAR vs MNAR", "Drop when missingness is low and unrelated", "Impute (mean/median/model) or use a 'missing' indicator", "MNAR: the absence itself carries information — never fill blindly"]
+    },
+    "es": {
+      "question": "¿Qué estrategias usas para datos faltantes y cómo eliges entre ellas?",
+      "answer": "Primero se diagnostica el mecanismo: faltantes completamente al azar (MCAR), faltantes al azar (MAR, relacionados con valores observados) o faltantes no al azar (MNAR, relacionados con el valor faltante mismo) — el mecanismo decide si eliminar es seguro. Estrategias: eliminar filas/columnas cuando los faltantes son pocos y ajenos; imputar con media/mediana/moda en casos simples; usar imputación basada en modelos cuando los faltantes se correlacionan con otras variables; añadir una categoría 'faltante' cuando la ausencia misma es informativa. La elección equivocada — imputación silenciosa con la media sobre datos MNAR — sesga los resultados, así que las entrevistas indagan si preguntas '¿por qué falta?' antes de '¿cómo lo relleno?'.",
+      "key_points": ["Diagnosticar mecanismo: MCAR vs MAR vs MNAR", "Eliminar cuando los faltantes son escasos y ajenos", "Imputar (media/mediana/modelo) o usar indicador 'faltante'", "MNAR: la ausencia misma lleva información — nunca rellenar a ciegas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-007",
+    "slug": "estimate-impact-from-data",
+    "category": "data_analysis",
+    "level": "senior",
+    "companies": ["Google", "Amazon", "Meta"],
+    "tags": ["estimation", "analytics", "product sense"],
+    "en": {
+      "question": "How would you estimate the impact of a product change using only observational data (no A/B test)?",
+      "answer": "Without an experiment you rely on quasi-experimental methods: before/after comparison adjusted for seasonality and trends (risk: confounding with other simultaneous changes), difference-in-differences comparing an affected group against a similar unaffected group, regression discontinuity at a threshold (e.g., users above an age limit), or synthetic controls building a counterfactual from untreated units. Each method has assumptions you must state. The interview signal is acknowledging that observational estimates are weaker than experiments and quantifying the uncertainty rather than presenting a single number as truth.",
+      "key_points": ["Before/after with seasonality adjustment; confounding risk", "Difference-in-differences: affected vs unaffected group", "Regression discontinuity and synthetic controls as alternatives", "State assumptions; quantify uncertainty; admit weaker than A/B"]
+    },
+    "es": {
+      "question": "¿Cómo estimarías el impacto de un cambio de producto usando solo datos observacionales (sin prueba A/B)?",
+      "answer": "Sin un experimento se depende de métodos cuasi-experimentales: comparación antes/después ajustada por estacionalidad y tendencias (riesgo: confusión con otros cambios simultáneos), diferencias en diferencias comparando un grupo afectado contra un grupo similar no afectado, interrupción de la regresión en un umbral (por ejemplo, usuarios por encima de un límite de edad), o controles sintéticos construyendo un contrafactual con unidades no tratadas. Cada método tiene supuestos que debes declarar. La señal en la entrevista es reconocer que las estimaciones observacionales son más débiles que los experimentos y cuantificar la incertidumbre en vez de presentar un solo número como verdad.",
+      "key_points": ["Antes/después con ajuste de estacionalidad; riesgo de confusión", "Diferencias en diferencias: grupo afectado vs no afectado", "Interrupción de la regresión y controles sintéticos como alternativas", "Declarar supuestos; cuantificar incertidumbre; admitir que es más débil que un A/B"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-008",
+    "slug": "insight-that-changed-decision",
+    "category": "data_analysis",
+    "level": "senior",
+    "companies": ["Amazon", "Meta", "Netflix"],
+    "tags": ["behavioral", "storytelling", "impact"],
+    "en": {
+      "question": "Tell me about a time data analysis changed a decision or revealed something surprising.",
+      "answer": "This is a behavioral question graded on structure and impact. Use STAR: Situation (context and stakes), Task (what you were asked to analyze), Action (your method — decomposition, experiment, validation), Result (the decision that changed and its measurable outcome). The strongest answers include a moment where the data contradicted intuition or a stakeholder's assumption, and show you communicated the finding to non-analysts. Interviewers listen for: was the insight actually acted on, and can you quantify the impact?",
+      "key_points": ["Use STAR: Situation, Task, Action, Result", "Best stories: data contradicted intuition or assumptions", "Show the decision changed + measurable outcome", "Emphasize communication to non-analysts"]
+    },
+    "es": {
+      "question": "Cuéntame una vez en que el análisis de datos cambió una decisión o reveló algo sorprendente.",
+      "answer": "Es una pregunta conductual que se califica por la estructura y el impacto. Usa STAR: Situación (contexto y relevancia), Tarea (qué te pidieron analizar), Acción (tu método: desglose, experimento, validación), Resultado (la decisión que cambió y su resultado medible). Las mejores respuestas incluyen un momento en que los datos contradijeron la intuición o la suposición de alguien, y muestran que comunicaste el hallazgo a personas no analistas. Los entrevistadores escuchan: ¿el hallazgo se actuó de verdad?, ¿puedes cuantificar el impacto?",
+      "key_points": ["Usa STAR: Situación, Tarea, Acción, Resultado", "Mejores historias: los datos contradijeron la intuición o suposiciones", "Mostrar la decisión cambiada + resultado medible", "Enfatizar la comunicación a audiencias no analistas"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-009",
+    "slug": "sql-second-highest-salary",
+    "category": "data_analysis",
+    "level": "semi_senior",
+    "companies": ["Google", "Amazon", "Meta", "Microsoft"],
+    "tags": ["SQL", "window functions", "coding"],
+    "en": {
+      "question": "Write a SQL query to find the second-highest salary in each department.",
+      "answer": "The window-function solution: rank rows within each department by salary descending, then keep rank 2: SELECT * FROM (SELECT name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rk FROM employees) t WHERE rk = 2. DENSE_RANK handles ties correctly (both top earners get rank 1, so the second-highest distinct salary is rank 2), while ROW_NUMBER would arbitrarily pick one. A correlated subquery (MAX salary below the max) also works but is slower. Interviewers check: did you handle ties, duplicates and empty departments?",
+      "key_points": ["DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC)", "Filter WHERE rk = 2", "DENSE_RANK handles ties; ROW_NUMBER doesn't", "Mention performance and edge cases: ties, empty departments"]
+    },
+    "es": {
+      "question": "Escribe una consulta SQL para encontrar el segundo salario más alto en cada departamento.",
+      "answer": "La solución con función de ventana: ordenar las filas dentro de cada departamento por salario descendente y quedarse con el puesto 2: SELECT * FROM (SELECT name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rk FROM employees) t WHERE rk = 2. DENSE_RANK maneja los empates correctamente (los dos primeros ganan puesto 1, así que el segundo salario más alto distinto es el puesto 2), mientras ROW_NUMBER elegiría uno arbitrariamente. Una subconsulta correlacionada (máximo salario por debajo del máximo) también funciona pero es más lenta. Los entrevistadores comprueban: ¿manejaste empates, duplicados y departamentos vacíos?",
+      "key_points": ["DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC)", "Filtrar WHERE rk = 2", "DENSE_RANK maneja empates; ROW_NUMBER no", "Mencionar rendimiento y casos límite: empates, departamentos vacíos"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-010",
+    "slug": "what-is-etl",
+    "category": "data_analysis",
+    "level": "junior",
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "tags": ["ETL", "data engineering", "fundamentals"],
+    "en": {
+      "question": "What is ETL, and why is data quality important in it?",
+      "answer": "ETL stands for Extract, Transform, Load: data is extracted from source systems, transformed (cleaned, joined, aggregated, reformatted) into a consistent shape, and loaded into a destination such as a data warehouse for analysis. The Transform step is where data quality is enforced: deduplication, validation against schemas, handling missing values, and standardizing formats. Quality matters because garbage in, garbage out — every downstream dashboard, model and decision inherits the flaws of the pipeline. Modern variants include ELT (load first, transform in the warehouse) and streaming pipelines.",
+      "key_points": ["Extract → Transform → Load into a warehouse", "Transform is where quality rules live", "Garbage in, garbage out: downstream inherits flaws", "Know the variants: ELT, streaming, batch"]
+    },
+    "es": {
+      "question": "¿Qué es ETL y por qué importa la calidad de los datos en él?",
+      "answer": "ETL significa Extraer, Transformar, Cargar: los datos se extraen de los sistemas de origen, se transforman (limpieza, uniones, agregaciones, reformateo) a una forma consistente y se cargan en un destino como un almacén de datos para su análisis. El paso de transformación es donde se aplica la calidad de los datos: deduplicación, validación contra esquemas, manejo de valores faltantes y estandarización de formatos. La calidad importa porque basura entra, basura sale: cada dashboard, modelo y decisión posterior hereda los defectos del pipeline. Las variantes modernas incluyen ELT (cargar primero, transformar en el almacén) y pipelines de streaming.",
+      "key_points": ["Extraer → Transformar → Cargar en un almacén de datos", "La transformación es donde viven las reglas de calidad", "Basura entra, basura sale: lo posterior hereda los defectos", "Conocer las variantes: ELT, streaming, por lotes"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-011",
+    "slug": "data-quality-validation",
+    "category": "data_analysis",
+    "level": "senior",
+    "companies": ["Meta", "Amazon", "Google"],
+    "tags": ["data quality", "pipelines", "monitoring"],
+    "en": {
+      "question": "How do you validate data quality in a pipeline before it reaches analysts and models?",
+      "answer": "Treat data quality as tests, not hope: schema validation (types, required fields), range and uniqueness constraints (no duplicate keys, values within expected bounds), referential integrity (foreign keys resolve), distribution checks against historical baselines (row counts, null rates, metric ranges with alerting), and freshness/complete-coverage checks (did all expected partitions arrive?). Tools like Great Expectations or dbt tests encode these as automated gates that block bad data. The senior signal: you monitor quality continuously in production, not just once at ingestion, and you have an incident path when quality breaches.",
+      "key_points": ["Schema, range, uniqueness and referential checks", "Distribution monitoring against historical baselines", "Freshness and completeness checks (partitions arrived?)", "Automated gates + production monitoring + incident path"]
+    },
+    "es": {
+      "question": "¿Cómo validas la calidad de los datos en un pipeline antes de que lleguen a analistas y modelos?",
+      "answer": "Se trata la calidad de los datos como pruebas, no como esperanza: validación de esquema (tipos, campos requeridos), restricciones de rango y unicidad (claves sin duplicar, valores dentro de límites esperados), integridad referencial (las claves foráneas resuelven), comprobaciones de distribución contra líneas base históricas (conteo de filas, tasas de nulos, rangos de métricas con alertas) y comprobaciones de frescura/cobertura completa (¿llegaron todas las particiones esperadas?). Herramientas como Great Expectations o las pruebas de dbt codifican esto como puertas automáticas que bloquean datos malos. La señal senior: monitoreas la calidad de forma continua en producción, no una sola vez en la ingesta, y tienes una ruta de incidentes cuando la calidad se rompe.",
+      "key_points": ["Comprobaciones de esquema, rango, unicidad y referenciales", "Monitoreo de distribución contra líneas base históricas", "Comprobaciones de frescura y completitud (¿llegaron las particiones?)", "Puertas automáticas + monitoreo en producción + ruta de incidentes"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  },
+  {
+    "id": "data-012",
+    "slug": "significant-test-flat-business-metrics",
+    "category": "data_analysis",
+    "level": "senior",
+    "companies": ["Meta", "Google", "Netflix"],
+    "tags": ["A/B testing", "metrics", "critical thinking"],
+    "en": {
+      "question": "An A/B test shows statistically significant results, but business metrics didn't move. What do you do?",
+      "answer": "First, check the test itself: was it underpowered, did it run too short, were there sample-ratio mismatches (SRM) or peeking? Then check metric alignment: the test metric may measure something different from the business metric (clicks up, revenue flat — maybe cannibalization or shifted users). Look at heterogeneity: the average effect can hide opposite effects in subgroups (Simpson's paradox). And consider novelty and learning effects: short-term significance can decay. The mature answer is 'the test says X; here is why the business metric disagrees, and here is what I would verify before acting' — not forcing a launch.",
+      "key_points": ["Validate the test: power, duration, SRM, peeking", "Metric mismatch: test metric ≠ business metric", "Subgroup heterogeneity can mask or fake effects", "Novelty/learning effects decay; don't force a launch"]
+    },
+    "es": {
+      "question": "Una prueba A/B muestra resultados estadísticamente significativos, pero las métricas de negocio no se movieron. ¿Qué haces?",
+      "answer": "Primero, revisar la prueba misma: ¿tenía potencia suficiente, corrió demasiado poco, hubo desbalances de muestra (SRM) o peeking? Después, revisar la alineación de métricas: la métrica de la prueba puede medir algo distinto de la métrica de negocio (clics arriba, ingresos planos: puede ser canibalización o usuarios desplazados). Buscar heterogeneidad: el efecto promedio puede ocultar efectos opuestos en subgrupos (paradoja de Simpson). Y considerar efectos de novedad y aprendizaje: la significancia a corto plazo puede decaer. La respuesta madura es: 'la prueba dice X; esta es la razón por la que la métrica de negocio discrepa, y esto es lo que verificaría antes de actuar' — no forzar un lanzamiento.",
+      "key_points": ["Validar la prueba: potencia, duración, SRM, peeking", "Desalineación de métricas: métrica de prueba ≠ métrica de negocio", "La heterogeneidad de subgrupos puede enmascarar o simular efectos", "Efectos de novedad/aprendizaje decaen; no forzar el lanzamiento"]
+    },
+    "translation_status": "complete",
+    "source": "curated"
+  }
+]
