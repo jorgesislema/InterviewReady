@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -60,7 +61,10 @@ class SessionStore:
     def __init__(self, db_path: Path):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(self.db_path))
+        # check_same_thread=False + lock: FastAPI runs sync endpoints in a
+        # threadpool, so the shared connection must be usable across threads.
+        self._lock = threading.Lock()
+        self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
         self.conn.commit()
@@ -80,7 +84,7 @@ class SessionStore:
                        user_id: str = "sim-user", seed: int | None = None) -> str:
         session_id = uuid.uuid4().hex
         now = _now()
-        with self.conn:
+        with self._lock, self.conn:
             self.conn.execute(
                 "INSERT INTO sessions (id, mode, category, level, profile,"
                 " user_id, status, seed, created_at, updated_at)"
@@ -94,7 +98,7 @@ class SessionStore:
         return dict(row) if row else None
 
     def close_session(self, session_id: str, status: str = "closed") -> None:
-        with self.conn:
+        with self._lock, self.conn:
             self.conn.execute(
                 "UPDATE sessions SET status = ?, updated_at = ? WHERE id = ?",
                 (status, _now(), session_id))
@@ -102,7 +106,7 @@ class SessionStore:
     # -- interactions ----------------------------------------------------
     def save_interaction(self, session_id: str, turn_no: int, speaker: str,
                          text: str, tool_calls: list | None = None) -> int:
-        with self.conn:
+        with self._lock, self.conn:
             cur = self.conn.execute(
                 "INSERT INTO interactions (session_id, turn_no, speaker, text,"
                 " tool_calls, created_at) VALUES (?, ?, ?, ?, ?, ?)",
@@ -126,7 +130,7 @@ class SessionStore:
 
     # -- reports ----------------------------------------------------------
     def save_report(self, session_id: str, report: dict) -> None:
-        with self.conn:
+        with self._lock, self.conn:
             self.conn.execute(
                 "INSERT OR REPLACE INTO reports (session_id, report, created_at)"
                 " VALUES (?, ?, ?)",
