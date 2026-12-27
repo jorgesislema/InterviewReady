@@ -1,0 +1,49 @@
+{
+  "description": "Fixed rules for flag_question. Code decides what is illegal; the model never decides legality. Patterns are regex-compatible and matched case-insensitively.",
+  "illegal_categories": [
+    {
+      "category": "age",
+      "patterns": ["\\bage\\b", "how old", "your age", "date of birth", "year you were born", "too young", "too old for", "over the hill", "retirement age", "recent graduate"] ,
+      "suggestion": "Do not ask about age. Ask about skills and experience instead."
+    },
+    {
+      "category": "marital_status",
+      "patterns": ["\\bmarried\\b", "marital status", "single or married", "are you married", "engaged to", "boyfriend", "girlfriend", "spouse"],
+      "suggestion": "Marital status is irrelevant to the job. Focus on the role requirements."
+    },
+    {
+      "category": "children_family",
+      "patterns": ["\\bchildren\\b", "kids", "have kids", "planning a family", "pregnant", "pregnancy", "\\bmaternity\\b", "paternity leave plans", "childcare", "how many children"],
+      "suggestion": "Family status and pregnancy must not influence hiring. Ask about availability for the role's core duties only, applied equally to everyone."
+    },
+    {
+      "category": "religion",
+      "patterns": ["religion", "\\breligious\\b", "church", "mosque", "synagogue", "pray", "faith", "atheist", "observes holidays"],
+      "suggestion": "Religion is a protected characteristic. Ask about schedule needs in neutral terms if the role truly requires them."
+    },
+    {
+      "category": "nationality_ethnicity",
+      "patterns": ["nationality", "where are you from originally", "what ethnicity", "\\brace\\b", "ethnic background", "country of origin", "native language", "your accent", "citizenship status"],
+      "suggestion": "Nationality and ethnicity must not influence hiring. Evaluate work authorization only through the standard legal process."
+    },
+    {
+      "category": "health_disability",
+      "patterns": ["\\bdisability\\b", "disabled", "medical condition", "health problems", "mental health", "\\bdepression\\b", "anxiety disorder", "chronic illness", "medications", "hospitalized", "sick leave history", "pre existing"],
+      "suggestion": "Health and disability are protected. Ask only about essential job functions and reasonable accommodations."
+    }
+  ],
+  "biased_patterns": [
+    {"pattern": "\\bdon't you agree\\b|\\bisn't it true\\b|\\bwouldn't you say\\b|\\bwe all know\\b|\\bobviously\\b|\\bclearly you\\b|\\byou must agree\\b|\\bblack or white\\b|\\bgood people like us\\b", "suggestion": "Leading question: it pushes the candidate toward one answer. Rephrase neutrally: 'What is your view on...?'"},
+    {"pattern": "\\bright\\?\\s*$|\\bno offense\\b|\\bpeople like you\\b|\\byour kind\\b", "suggestion": "Loaded phrasing that steers or stereotypes. Ask an open, job-related question instead."}
+  ],
+  "cliche_patterns": [
+    {"pattern": "where do you see yourself in (five|5) years", "suggestion": "Cliche with low predictive value. Ask about a concrete past project instead."},
+    {"pattern": "greatest weakness", "suggestion": "Cliche self-description prompt. Ask for a time they received critical feedback instead."},
+    {"pattern": "why should we hire you", "suggestion": "Generic opener. Ask about a specific achievement and how they achieved it."},
+    {"pattern": "work under pressure", "suggestion": "Vague cliche. Ask about a specific high-stakes deadline and what they did."}
+  ],
+  "weak_patterns": [
+    {"pattern": "^\\s*(anything|what else|anything else)\\b[^?]*\\?\\s*$", "suggestion": "Too vague. Anchor the question to a skill, project, or behavior you need evidence for."},
+    {"pattern": "\\b(tell me about yourself|walk me through your resume)\\s*\\??\\s*$", "suggestion": "Open-ended with no focus. Narrow it: 'Walk me through the hardest bug you fixed this year.'"}
+  ]
+}
