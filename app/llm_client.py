@@ -155,12 +155,18 @@ class LLMClient:
                 }
             except Exception as exc:  # noqa: BLE001 - logged and retried below
                 last_error = exc
+                detail = str(exc)[:300]
+                if isinstance(exc, urllib.error.HTTPError):
+                    try:
+                        detail += " body=" + exc.read().decode("utf-8", "replace")[:500]
+                    except Exception:  # noqa: BLE001
+                        pass
                 log_error(run_id, "llm_client", "chat_error", {
-                    "role": role, "attempt": attempt, "error": str(exc)[:300]},
+                    "role": role, "attempt": attempt, "error": detail},
                     log_dir=self.settings.log_dir)
                 if attempt < 2:
                     time.sleep(self.retry_delay * (attempt + 1))
-        raise RuntimeError(f"Model call failed after 3 attempts: {last_error}") from last_error
+        raise RuntimeError(f"Model call failed after 3 attempts: {detail}") from last_error
 
     @staticmethod
     def _normalize_tool_call(tc: dict) -> dict:
