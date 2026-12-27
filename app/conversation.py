@@ -226,23 +226,42 @@ class Runner:
             resp = self.client.chat("agent", agent_msgs, tools=TOOL_SCHEMAS,
                                     run_id=self.run_id)
             tool_records = []
+            raw_tool_calls = []
             for tc in resp.get("tool_calls", []):
                 name = tc["name"]
                 allowed = {"category", "level", "count", "question_id", "score",
                            "note", "role", "seniority", "question_text"}
                 args = {k: v for k, v in (tc.get("arguments") or {}).items() if k in allowed}
+                raw_tool_calls.append({
+                    "id": tc.get("id") or f"call_{len(raw_tool_calls)}",
+                    "type": "function",
+                    "function": {"name": name, "arguments": json.dumps(args)}})
                 tool_records.append(self.call_tool(name, args))
             self.add_turn("agent", resp.get("content", ""), tool_records)
-            agent_msgs.append({"role": "assistant", "content": resp.get("content", "")})
-            for rec in tool_records:
-                agent_msgs.append({"role": "tool", "name": rec["tool"],
+            assistant_msg = {"role": "assistant",
+                             "content": resp.get("content") or ""}
+            if raw_tool_calls:
+                assistant_msg["tool_calls"] = raw_tool_calls
+            agent_msgs.append(assistant_msg)
+            for rec, raw_tc in zip(tool_records, raw_tool_calls):
+                agent_msgs.append({"role": "tool", "tool_call_id": raw_tc["id"],
                                    "content": json.dumps(rec["result"], ensure_ascii=False)})
             if self.ended or len(self.turns) >= MAX_TURNS:
                 break
             uresp = self.client.chat("user_sim", user_msgs, run_id=self.run_id)
-            self.add_turn("user", uresp.get("content", ""))
-            user_msgs.append({"role": "assistant", "content": uresp.get("content", "")})
-            agent_msgs.append({"role": "user", "content": uresp.get("content", "")})
+            u_text = (uresp.get("content") or "").strip()
+            if not u_text:
+                # reasoning models can return empty content when truncated;
+                # retry once with an explicit nudge instead of sending an
+                # empty user message (rejected by the API).
+                retry = self.client.chat(
+                    "user_sim",
+                    user_msgs + [{"role": "user", "content": "Please respond briefly now."}],
+                    run_id=self.run_id)
+                u_text = (retry.get("content") or "").strip() or "Let's continue."
+            self.add_turn("user", u_text)
+            user_msgs.append({"role": "assistant", "content": u_text})
+            agent_msgs.append({"role": "user", "content": u_text})
         if not self.ended:
             self.call_tool("end_session", {})
 
