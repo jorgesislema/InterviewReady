@@ -46,6 +46,19 @@ Relay TwiML), `WS /twilio/relay` (stub until the credit lands), and
 `POST /preview-call` (dry preview through the same conversation runner;
 real model calls are refused here and must use the CLI approval flow).
 
+### Web page
+
+```bash
+python -m app.server --dry   # http://127.0.0.1:8000
+```
+
+One page (English, mobile-first): big tap-to-call number, a dry browser
+chat through the same conversation runner with short feedback, an optional
+"Call me" outbound callback (off by default; strict per-number and daily
+limits), and a browser-calling section (off by default) that mints a
+10-minute Twilio Voice AccessToken server-side when enabled. Screenshots
+at 360/768/1280 px live in `docs/screenshots/`.
+
 ## Dry suite results (last verified run)
 
 Category `system_design`, level `intermediate`, seed 1. Dry mode is scripted
