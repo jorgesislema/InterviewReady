@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterviewReady — practice job interviews by phone</title>
+<meta name="description" content="Practice job interviews by phone call, in your browser or on your phone.">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>InterviewReady</h1>
+  <p class="tagline">Practice job interviews by phone call. The AI interviews you, or plays the candidate while you practice asking good questions.</p>
+  <p>
+    <a id="phoneLink" class="phone-number" href="#" aria-label="Call the practice line">Phone line opening soon</a>
+  </p>
+</header>
+
+<main>
+  <p id="errorBox" class="error-box" role="alert" hidden></p>
+
+  <section aria-labelledby="tryHeading">
+    <h2 id="tryHeading">Try it in your browser</h2>
+    <p class="notice">Preview mode (dry): this is a scripted demo session in your browser. No live AI is spent here yet — the full practice happens by phone.</p>
+    <form id="chatForm">
+      <div class="field">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect" name="mode">
+          <option value="candidate" selected>Candidate (AI interviews you)</option>
+          <option value="interviewer">Interviewer (you interview the AI)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="profileSelect">Candidate quality</label>
+        <select id="profileSelect" name="profile">
+          <option value="strong">Strong</option>
+          <option value="average">Average</option>
+          <option value="weak" selected>Weak</option>
+          <option value="chaotic">Chaotic</option>
+          <option value="bad_interviewer">Bad interviewer (interviewer mode)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="levelSelect">Level</label>
+        <select id="levelSelect" name="level">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate" selected>Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <button id="chatStart" type="submit">Try it in your browser</button>
+    </form>
+    <div id="chatLog" class="chat-log" aria-live="polite" aria-label="Practice conversation"></div>
+    <div id="feedbackBox" class="feedback" hidden>
+      <h3>Short feedback</h3>
+      <p id="feedbackText"></p>
+      <ul id="feedbackScores"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="browserCallHeading">
+    <h2 id="browserCallHeading">Call from your browser</h2>
+    <p>Talk to the same practice agent right from this page, using your microphone. No phone needed.</p>
+    <div class="button-row">
+      <button id="browserCallBtn" type="button" disabled>Call from your browser</button>
+      <button id="browserHangupBtn" type="button" disabled>Hang up</button>
+    </div>
+    <p id="browserStatus" role="status">Browser calls are not open yet. Please call the number above or use the preview chat.</p>
+  </section>
+
+  <section aria-labelledby="callMeHeading">
+    <h2 id="callMeHeading">Call me</h2>
+    <p>We will call you once, shortly. The call lasts up to 6 minutes.</p>
+    <form id="callForm">
+      <div class="field">
+        <label for="phoneInput">Your phone number (international format)</label>
+        <input id="phoneInput" name="phone" type="tel" autocomplete="tel" required
+               placeholder="+593987654321" aria-describedby="callMeNote">
+      </div>
+      <button id="callMeBtn" type="submit">Call me</button>
+    </form>
+    <p id="callMeNote" class="note">Call-back opens soon. Please call the number above for now.</p>
+    <p id="callMeStatus" role="status"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>
+    <a href="https://github.com/jorgesislema/InterviewReady">GitHub repository</a> ·
+    License: MIT ·
+    Privacy: no audio is stored. Only anonymized transcripts are saved.
+  </p>
+  <p>
+    <strong>How AI is used:</strong> one AI agent plays the interviewer or the candidate,
+    a second simulated user plays the human, and a judge grades the agent with the help of
+    automatic code checks. Question legality is decided by fixed rules in code, never by the model.
+  </p>
+</footer>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>
