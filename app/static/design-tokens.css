@@ -1,0 +1,80 @@
+/* InterviewReady design tokens (P15 Zone A) — single source for the theme. */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-800.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f4f7fb;
+  --color-surface-alt: #eaf1f9;
+  --color-ink: #101828;
+  --color-muted: #475467;
+  --color-primary: #0b5cad;
+  --color-primary-dark: #084a8a;
+  --color-primary-soft: #dbeafe;
+  --color-accent: #b54708;
+  --color-accent-bright: #f59e0b;
+  --color-border: #c9d4e3;
+  --color-success: #067647;
+  --color-success-bg: #e6f4ea;
+  --color-danger: #b42318;
+  --color-warning-bg: #fffaeb;
+  --color-warning-border: #b54708;
+  --color-focus: #b54708;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.12);
+  --shadow-md: 0 10px 28px rgb(16 24 40 / 0.16);
+  --font-main: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 16px;
+  --line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b1220;
+    --color-surface: #121c2e;
+    --color-surface-alt: #1a2942;
+    --color-ink: #f2f4f7;
+    --color-muted: #b6c2d2;
+    --color-primary: #84caff;
+    --color-primary-dark: #b2ddff;
+    --color-primary-soft: #18406e;
+    --color-accent: #fdb022;
+    --color-accent-bright: #fdb022;
+    --color-border: #2e405e;
+    --color-success: #32d583;
+    --color-success-bg: #123528;
+    --color-danger: #fda29b;
+    --color-warning-bg: #3a2a08;
+    --color-warning-border: #fdb022;
+    --color-focus: #fdb022;
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 10px 28px rgb(0 0 0 / 0.45);
+  }
+}
