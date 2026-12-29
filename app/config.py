@@ -66,6 +66,7 @@ class Settings:
     enable_browser_call: bool = False
     max_browser_calls_per_day: int = 10
     public_base_url: str = ""
+    lab_token: str = ""
 
     @property
     def twilio_configured(self) -> bool:
@@ -137,4 +138,5 @@ def load_settings(env_file: Path | None = None) -> Settings:
         enable_browser_call=_bool(get("ENABLE_BROWSER_CALL"), False),
         max_browser_calls_per_day=_int(get("MAX_BROWSER_CALLS_PER_DAY"), 10),
         public_base_url=(get("PUBLIC_BASE_URL") or "").strip().rstrip("/"),
+        lab_token=(get("LAB_TOKEN") or "").strip(),
     )
