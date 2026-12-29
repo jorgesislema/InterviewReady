@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterviewReady Lab — simulator console</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/design-tokens.css">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/lab.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand"><img src="/static/logo.svg" alt="" width="32" height="32"> InterviewReady Lab</span>
+  <span class="lab-badge">Team only</span>
+</header>
+
+<main class="lab-main">
+  <p id="labError" class="error-box" role="alert" hidden></p>
+
+  <section class="card" aria-labelledby="authTitle">
+    <h2 id="authTitle">Unlock the Lab</h2>
+    <form id="unlockForm" class="inline-form">
+      <div class="field">
+        <label for="labTokenInput">Lab token</label>
+        <input id="labTokenInput" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-secondary">Unlock</button>
+    </form>
+    <p id="authStatus" role="status">Enter the token from .env (LAB_TOKEN) to enable the console.</p>
+  </section>
+
+  <div class="lab-grid">
+    <section class="card" aria-labelledby="runTitle">
+      <h2 id="runTitle">New run</h2>
+      <form id="runForm">
+        <div class="field"><label for="runMode">Mode</label>
+          <select id="runMode"><option value="candidate">Candidate (AI interviews)</option><option value="interviewer">Interviewer (you interview)</option></select></div>
+        <div class="field"><label for="runProfile">Simulated user profile</label>
+          <select id="runProfile"><option>strong</option><option>average</option><option selected>weak</option><option>chaotic</option><option>bad_interviewer</option></select></div>
+        <div class="field"><label for="runCategory">Category</label><select id="runCategory"></select></div>
+        <div class="field"><label for="runLevel">Level</label>
+          <select id="runLevel"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></div>
+        <div class="field"><label for="runSeed">Seed (optional)</label><input id="runSeed" type="number" placeholder="1"></div>
+        <div class="field"><label for="runKind">Kind</label>
+          <select id="runKind"><option value="dry" selected>Dry (no spend)</option><option value="real">Real (uses model calls)</option></select></div>
+        <button id="runBtn" type="button" class="btn btn-primary">Run</button>
+      </form>
+      <div id="approvePanel" class="approve-panel" hidden>
+        <h3>Approve this real run?</h3>
+        <p id="approveText"></p>
+        <div class="button-row">
+          <button id="approveRunBtn" type="button" class="btn btn-primary">Approve and run</button>
+          <button id="cancelApproveBtn" type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+      <div class="meter" aria-labelledby="meterTitle">
+        <h3 id="meterTitle">Model call budget</h3>
+        <div class="meter-track"><div id="meterFill" class="meter-fill"></div></div>
+        <p id="meterText">Loading…</p>
+        <p id="twilioMinutes" class="note">Twilio minutes: not tracked (no credit configured).</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="suiteTitle">
+      <h2 id="suiteTitle">Run suite</h2>
+      <p>All mode × valid profile combinations for one category and level.</p>
+      <form id="suiteForm">
+        <div class="field"><label for="suiteCategory">Category</label><select id="suiteCategory"></select></div>
+        <div class="field"><label for="suiteLevel">Level</label>
+          <select id="suiteLevel"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></div>
+        <div class="field"><label for="suiteKind">Kind</label>
+          <select id="suiteKind"><option value="dry" selected>Dry (no spend)</option><option value="real">Real (uses model calls)</option></select></div>
+        <button id="suiteBtn" type="button" class="btn btn-primary">Run suite</button>
+      </form>
+      <div id="suiteApprovePanel" class="approve-panel" hidden>
+        <h3>Approve this real suite?</h3>
+        <p id="suiteApproveText"></p>
+        <div class="button-row">
+          <button id="approveSuiteBtn" type="button" class="btn btn-primary">Approve and run suite</button>
+          <button id="cancelSuiteBtn" type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+      <div id="suiteResults"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">Run history</h2>
+    <div class="filters">
+      <div class="field"><label for="filterSearch">Search run id</label><input id="filterSearch" type="search"></div>
+      <div class="field"><label for="filterMode">Mode</label>
+        <select id="filterMode"><option value="">All</option><option>candidate</option><option>interviewer</option></select></div>
+      <div class="field"><label for="filterVerdict">Verdict</label>
+        <select id="filterVerdict"><option value="">All</option><option>pass</option><option>fail</option><option>unknown</option></select></div>
+      <button id="refreshRunsBtn" type="button" class="btn btn-secondary">Refresh</button>
+    </div>
+    <p class="note">Tick two runs to compare them side by side.</p>
+    <div class="table-wrap"><table id="runsTable">
+      <thead><tr><th>Compare</th><th>Run</th><th>Mode / profile</th><th>Category</th><th>Verdict</th><th>Violations</th><th>Turns</th></tr></thead>
+      <tbody id="runsBody"></tbody>
+    </table></div>
+    <div id="compareBox" class="compare" hidden></div>
+  </section>
+
+  <section id="detailSection" class="card" aria-labelledby="detailTitle" hidden>
+    <h2 id="detailTitle">Run detail</h2>
+    <p id="detailMeta"></p>
+    <div class="button-row">
+      <button id="exportMdBtn" type="button" class="btn btn-secondary">Export Markdown</button>
+      <button id="exportJsonBtn" type="button" class="btn btn-secondary">Export JSON</button>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <h3>Transcript</h3>
+        <div id="detailTranscript" class="chat-log"></div>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Run evidence">
+          <button type="button" role="tab" data-tab="tools" class="tab is-active" aria-selected="true">Tools</button>
+          <button type="button" role="tab" data-tab="checks" class="tab" aria-selected="false">Code checks</button>
+          <button type="button" role="tab" data-tab="judge" class="tab" aria-selected="false">Judge</button>
+        </div>
+        <div id="tabTools" role="tabpanel"><pre id="toolsPre"></pre></div>
+        <div id="tabChecks" role="tabpanel" hidden><div id="checksBody"></div></div>
+        <div id="tabJudge" role="tabpanel" hidden><div id="judgeBody"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/lab.js" defer></script>
+</body>
+</html>
