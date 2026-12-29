@@ -5,73 +5,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InterviewReady — practice job interviews by phone</title>
 <meta name="description" content="Practice job interviews by phone call, in your browser or on your phone.">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/design-tokens.css">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<header class="site-header">
-  <h1>InterviewReady</h1>
-  <p class="tagline">Practice job interviews by phone call. The AI interviews you, or plays the candidate while you practice asking good questions.</p>
-  <p>
-    <a id="phoneLink" class="phone-number" href="tel:+15550100199" aria-label="Call the practice line">Phone line opening soon</a>
-  </p>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="InterviewReady home">
+    <img src="/static/logo.svg" alt="" width="36" height="36">
+    <span>InterviewReady</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how" data-i18n="nav.how">How it works</a>
+    <a href="#modes" data-i18n="nav.modes">Modes</a>
+    <a href="#practice" data-i18n="nav.practice">Practice</a>
+    <a href="#plans" data-i18n="nav.plans">Plans</a>
+  </nav>
 </header>
 
 <main>
-  <p id="errorBox" class="error-box" role="alert" hidden></p>
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle" data-i18n="hero.title">Practice job interviews until you sound hired.</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">Two-minute phone practice with an AI interviewer — or flip it and practice asking the questions.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#practice" data-i18n="hero.practice">Practice in your browser</a>
+        <a class="btn btn-secondary" id="heroCallBtn" href="tel:+15550100199" data-i18n="hero.call">Call the practice line</a>
+      </div>
+      <p><a id="phoneLink" class="phone-number" href="tel:+15550100199" aria-label="Call the practice line">Phone line opening soon</a></p>
+      <p class="hero-trust" data-i18n="hero.trust_line">No audio stored · Anonymized transcripts · MIT license</p>
+    </div>
 
-  <section aria-labelledby="tryHeading">
-    <h2 id="tryHeading">Try it in your browser</h2>
-    <p class="notice">Preview mode (dry): this is a scripted demo session in your browser. No live AI is spent here yet — the full practice happens by phone.</p>
-    <form id="chatForm">
-      <div class="field">
-        <label for="modeSelect">Mode</label>
-        <select id="modeSelect" name="mode">
-          <option value="candidate" selected>Candidate (AI interviews you)</option>
-          <option value="interviewer">Interviewer (you interview the AI)</option>
-        </select>
+    <div class="mock-phone" aria-label="Example practice conversation (preview, no audio)">
+      <div class="mock-head">
+        <span class="mock-dot" aria-hidden="true"></span>
+        <span>Practice call · preview</span>
+        <span class="mock-badge">Dry demo</span>
       </div>
-      <div class="field">
-        <label for="profileSelect">Candidate quality</label>
-        <select id="profileSelect" name="profile">
-          <option value="strong">Strong</option>
-          <option value="average">Average</option>
-          <option value="weak" selected>Weak</option>
-          <option value="chaotic">Chaotic</option>
-          <option value="bad_interviewer">Bad interviewer (interviewer mode)</option>
-        </select>
+      <div class="mock-turn mock-agent" style="--d:0.2s">
+        <span class="who">Interviewer</span>
+        <p>Could you design a rate limiter for an API?</p>
       </div>
-      <div class="field">
-        <label for="categorySelect">Category</label>
-        <select id="categorySelect" name="category"></select>
+      <div class="mock-turn mock-user" style="--d:0.9s">
+        <span class="who">You</span>
+        <p>I'm not sure, but maybe a token bucket. We count requests per user in a time window.</p>
       </div>
-      <div class="field">
-        <label for="levelSelect">Level</label>
-        <select id="levelSelect" name="level">
-          <option value="beginner">Beginner</option>
-          <option value="intermediate" selected>Intermediate</option>
-          <option value="advanced">Advanced</option>
-        </select>
+      <div class="mock-turn mock-agent" style="--d:1.6s">
+        <span class="who">Interviewer</span>
+        <p>Good start. That sounds like a fixed window — how would you handle this across multiple servers?</p>
       </div>
-      <button id="chatStart" type="submit">Try it in your browser</button>
-    </form>
-    <div id="chatLog" class="chat-log" aria-live="polite" aria-label="Practice conversation"></div>
-    <div id="feedbackBox" class="feedback" hidden>
-      <h3>Short feedback</h3>
-      <p id="feedbackText"></p>
-      <ul id="feedbackScores"></ul>
+      <div class="mock-turn mock-user" style="--d:2.3s">
+        <span class="who">You</span>
+        <p>Maybe we use Redis to store the counters, so all servers share the same data.</p>
+      </div>
+      <div class="mock-feedback" style="--d:3s">
+        <strong>Score 4/10.</strong> Right idea — now add atomic counters for multiple servers.
+      </div>
+      <div class="mock-typing" style="--d:3.4s" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </section>
 
+  <p id="errorBox" class="error-box" role="alert" hidden></p>
+
+  <!-- ===== How it works ===== -->
+  <section id="how" aria-labelledby="howTitle">
+    <h2 id="howTitle" data-i18n="how.title">How it works</h2>
+    <div class="steps">
+      <article class="card">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>
+        <h3>1. Pick a mode</h3>
+        <p>Be the candidate and get interviewed, or be the interviewer and practice asking fair questions.</p>
+      </article>
+      <article class="card">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+        <h3>2. Practice out loud</h3>
+        <p>By phone, or right here in your browser. Short answers, like a real call.</p>
+      </article>
+      <article class="card">
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h3>3. Get short feedback</h3>
+        <p>A score per dimension and one clear next step — never a lecture.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Two modes ===== -->
+  <section id="modes" aria-labelledby="modesTitle">
+    <h2 id="modesTitle" data-i18n="modes.title">Two ways to practice</h2>
+    <div class="mode-cards">
+      <article class="card mode-card">
+        <h3>Candidate mode</h3>
+        <p>The AI interviews you. Answer out loud, get brief spoken feedback after each answer.</p>
+        <blockquote>
+          <p>"Could you design a rate limiter for an API?"</p>
+          <footer>Feedback: <strong>4/10</strong> — token bucket idea is right; add Redis counters shared across servers.</footer>
+        </blockquote>
+        <button type="button" class="btn btn-secondary" data-goto-mode="candidate">Try candidate mode</button>
+      </article>
+      <article class="card mode-card">
+        <h3>Interviewer mode</h3>
+        <p>You interview the AI. Practice asking clear, legal, unbiased questions.</p>
+        <blockquote>
+          <p>"How old are you?"</p>
+          <footer>Flagged before answering: <strong>illegal question</strong> — ask about experience instead.</footer>
+        </blockquote>
+        <button type="button" class="btn btn-secondary" data-goto-mode="interviewer">Try interviewer mode</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Practice ===== -->
+  <section id="practice" aria-labelledby="practiceTitle">
+    <h2 id="practiceTitle" data-i18n="practice.title">Try it in your browser</h2>
+    <p class="notice" data-i18n="practice.notice">Preview mode (dry): this is a scripted demo session in your browser. No live AI is spent here yet — the full practice happens by phone.</p>
+
+    <form id="chatForm" class="practice-grid">
+      <div class="practice-main">
+        <fieldset>
+          <legend>Mode</legend>
+          <div class="choice-row" role="radiogroup" aria-label="Mode">
+            <button type="button" class="choice-card is-selected" data-mode="candidate" role="radio" aria-checked="true">Candidate<span>AI interviews you</span></button>
+            <button type="button" class="choice-card" data-mode="interviewer" role="radio" aria-checked="false">Interviewer<span>You interview the AI</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Category</legend>
+          <div id="categoryCards" class="category-cards" role="radiogroup" aria-label="Category"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Level</legend>
+          <div class="choice-row" role="radiogroup" aria-label="Level">
+            <button type="button" class="choice-card level-btn" data-level="beginner" role="radio" aria-checked="false">Beginner</button>
+            <button type="button" class="choice-card level-btn is-selected" data-level="intermediate" role="radio" aria-checked="true">Intermediate</button>
+            <button type="button" class="choice-card level-btn" data-level="advanced" role="radio" aria-checked="false">Advanced</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="profileSelect">Candidate quality</label>
+          <select id="profileSelect" name="profile">
+            <option value="strong">Strong</option>
+            <option value="average">Average</option>
+            <option value="weak" selected>Weak</option>
+            <option value="chaotic">Chaotic</option>
+            <option value="bad_interviewer">Bad interviewer (interviewer mode)</option>
+          </select>
+        </div>
+
+        <button id="chatStart" class="btn btn-primary btn-big" type="submit" data-i18n="practice.start">Try it in your browser</button>
+
+        <div id="chatLog" class="chat-log" aria-live="polite" aria-label="Practice conversation"></div>
+        <p id="typingRow" class="typing-row" hidden><span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span> Interviewer is typing…</p>
+      </div>
+
+      <aside id="feedbackBox" class="feedback-card" hidden aria-labelledby="feedbackTitle">
+        <h3 id="feedbackTitle">Short feedback</h3>
+        <p id="feedbackText"></p>
+        <ul id="feedbackScores" class="score-bars"></ul>
+      </aside>
+    </form>
+  </section>
+
+  <!-- ===== Browser calling (P14B, gated) ===== -->
   <section aria-labelledby="browserCallHeading">
     <h2 id="browserCallHeading">Call from your browser</h2>
     <p>Talk to the same practice agent right from this page, using your microphone. No phone needed.</p>
     <div class="button-row">
-      <button id="browserCallBtn" type="button" disabled>Call from your browser</button>
-      <button id="browserHangupBtn" type="button" disabled>Hang up</button>
+      <button id="browserCallBtn" class="btn btn-secondary" type="button" disabled>Call from your browser</button>
+      <button id="browserHangupBtn" class="btn btn-secondary" type="button" disabled>Hang up</button>
     </div>
     <p id="browserStatus" role="status">Browser calls are not open yet. Please call the number above or use the preview chat.</p>
   </section>
 
+  <!-- ===== Call me (gated) ===== -->
   <section aria-labelledby="callMeHeading">
     <h2 id="callMeHeading">Call me</h2>
     <p>We will call you once, shortly. The call lasts up to 6 minutes.</p>
@@ -81,18 +191,73 @@
         <input id="phoneInput" name="phone" type="tel" autocomplete="tel" required
                placeholder="+593987654321" aria-describedby="callMeNote">
       </div>
-      <button id="callMeBtn" type="submit">Call me</button>
+      <button id="callMeBtn" class="btn btn-primary" type="submit">Call me</button>
     </form>
     <p id="callMeNote" class="note">Call-back opens soon. Please call the number above for now.</p>
     <p id="callMeStatus" role="status"></p>
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <section id="trust" aria-labelledby="trustTitle">
+    <h2 id="trustTitle" data-i18n="trust.title">Why you can trust it</h2>
+    <div class="steps">
+      <article class="card">
+        <h3>No audio stored</h3>
+        <p>Voice stays on the call. We only save text transcripts.</p>
+      </article>
+      <article class="card">
+        <h3>Anonymized transcripts</h3>
+        <p>Emails and phone numbers are removed before anything is saved.</p>
+      </article>
+      <article class="card">
+        <h3>Open source</h3>
+        <p>MIT license. <a href="https://github.com/jorgesislema/InterviewReady">Read the code on GitHub</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Plans (text only, coming soon) ===== -->
+  <section id="plans" aria-labelledby="plansTitle">
+    <h2 id="plansTitle" data-i18n="plans.title">Plans</h2>
+    <p class="note">Practice is free during the preview. Paid plans are <strong>coming soon</strong> — no charging yet.</p>
+    <div class="steps">
+      <article class="card plan-card">
+        <h3>Free</h3>
+        <p class="plan-badge">Available in preview</p>
+        <ul>
+          <li>Browser preview chat</li>
+          <li>Phone practice line</li>
+          <li>All 12 categories</li>
+        </ul>
+      </article>
+      <article class="card plan-card">
+        <h3>Pro</h3>
+        <p class="plan-badge">Coming soon</p>
+        <ul>
+          <li>Longer sessions</li>
+          <li>Saved history and progress</li>
+          <li>Company-specific preparation</li>
+        </ul>
+      </article>
+      <article class="card plan-card">
+        <h3>Teams</h3>
+        <p class="plan-badge">Coming soon</p>
+        <ul>
+          <li>Private practice for classrooms</li>
+          <li>Shared question banks</li>
+          <li>Coach dashboard</li>
+        </ul>
+      </article>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <p>
+    <img src="/static/logo.svg" alt="" width="24" height="24" class="footer-logo">
     <a href="https://github.com/jorgesislema/InterviewReady">GitHub repository</a> ·
     License: MIT ·
-    Privacy: no audio is stored. Only anonymized transcripts are saved.
+    <span data-i18n="footer.privacy">Privacy: no audio is stored. Only anonymized transcripts are saved.</span>
   </p>
   <p>
     <strong>How AI is used:</strong> one AI agent plays the interviewer or the candidate,
