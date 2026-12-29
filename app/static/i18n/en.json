@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "how": "How it works",
+    "modes": "Modes",
+    "practice": "Practice",
+    "plans": "Plans"
+  },
+  "hero": {
+    "title": "Practice job interviews until you sound hired.",
+    "subtitle": "Two-minute phone practice with an AI interviewer — or flip it and practice asking the questions.",
+    "practice": "Practice in your browser",
+    "call": "Call the practice line",
+    "trust_line": "No audio stored · Anonymized transcripts · MIT license"
+  },
+  "how": { "title": "How it works" },
+  "modes": { "title": "Two ways to practice" },
+  "practice": {
+    "title": "Try it in your browser",
+    "notice": "Preview mode (dry): this is a scripted demo session in your browser. No live AI is spent here yet — the full practice happens by phone.",
+    "start": "Try it in your browser"
+  },
+  "trust": { "title": "Why you can trust it" },
+  "plans": { "title": "Plans" },
+  "footer": {
+    "privacy": "Privacy: no audio is stored. Only anonymized transcripts are saved."
+  }
+}
