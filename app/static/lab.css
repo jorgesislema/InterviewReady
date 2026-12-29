@@ -1,0 +1,31 @@
+/* Lab console (P15 Zone B): desktop-first, usable on tablet. */
+.lab-main { max-width: 90rem; }
+.lab-badge { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--color-ink); border-radius: var(--radius-pill); padding: 0.2rem 0.7rem; font-weight: 800; font-size: 0.85rem; }
+.lab-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); margin: var(--space-4) 0; }
+@media (min-width: 1024px) { .lab-grid { grid-template-columns: 1fr 1fr; } }
+.inline-form { display: flex; gap: var(--space-3); align-items: end; flex-wrap: wrap; }
+.inline-form .field { flex: 1 1 260px; }
+.approve-panel { border: 3px solid var(--color-warning-border); background: var(--color-warning-bg); border-radius: var(--radius); padding: var(--space-4); margin-top: var(--space-4); }
+.meter-track { height: 14px; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.meter-fill { height: 100%; width: 0%; background: var(--color-primary); transition: width 0.5s ease; }
+.filters { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: end; }
+.filters .field { flex: 1 1 180px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { border-bottom: 1px solid var(--color-border); padding: 0.5rem; text-align: left; font-size: 0.95rem; }
+tr[data-run-id] { cursor: pointer; }
+tr[data-run-id]:hover { background: var(--color-surface-alt); }
+.verdict-pass { color: var(--color-success); font-weight: 800; }
+.verdict-fail { color: var(--color-danger); font-weight: 800; }
+.detail-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-5); margin-top: var(--space-4); }
+@media (min-width: 1024px) { .detail-grid { grid-template-columns: 1.1fr 0.9fr; } }
+.tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+.tab { flex: 1 1 auto; }
+.tab.is-active { background: var(--color-primary-dark); }
+pre { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3); overflow: auto; max-height: 480px; font-size: 0.82rem; }
+.word-badge { font-size: 0.78rem; font-weight: 800; border-radius: var(--radius-pill); padding: 0.05rem 0.5rem; background: var(--color-surface-alt); border: 1px solid var(--color-border); margin-left: 0.4rem; }
+.word-badge.over { background: var(--color-danger); color: #ffffff; border-color: var(--color-danger); }
+.compare { display: grid; grid-template-columns: 1fr; gap: var(--space-4); margin-top: var(--space-4); }
+@media (min-width: 900px) { .compare { grid-template-columns: 1fr 1fr; } }
+.compare .card { margin: 0; }
+.button-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
