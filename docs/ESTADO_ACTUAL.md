@@ -18,6 +18,7 @@
 - P13: README final en inglés con resultados reales y límites honestos.
 - P14: pantalla web (`python -m app.server --dry`) con chat dry en el navegador, Call me tras flags y topes, capturas reales en 360/768/1280 px sin scroll horizontal.
 - P14B: botón de llamada desde el navegador + token JWT de 10 min tras flags (apagado por defecto); guía oficial leída y anotada en T14B. Falta cuenta de Twilio para probarlo en vivo.
+- P15: rediseño profesional del sitio (tokens, fuente propia, portada con maqueta animada, tarjetas, planes "coming soon", i18n EN) y consola `/lab` protegida con `LAB_TOKEN` (panel Dry/Real con aprobación, transcripto + Tools/Code checks/Judge, suite, historial/comparación, exportación, medidor). Capturas reales 360–1920 revisadas visualmente.
 - Trazabilidad T01–T14B en `docs/trazabilidad/` (privado).
 
 ## Siguiente
