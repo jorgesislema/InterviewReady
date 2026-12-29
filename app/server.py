@@ -45,6 +45,7 @@ from app import twilio_adapter
 from app.config import ROOT, Settings, load_settings
 from app.conversation import run_simulation
 from app.data_store import DataStore
+from app.lab import register_lab_routes
 from app.llm_client import LLMClient
 from app.session_store import SessionStore
 
@@ -289,6 +290,10 @@ def create_app(settings: Settings | None = None,
             raise _friendly(502, "Browser calls are unavailable right now. "
                                  "Please call the number above.")
         return {"token": token, "expires_in": 600}
+
+    if settings.lab_token:
+        register_lab_routes(app, settings=settings, data_store=data_store,
+                            session_store=session_store, runs_dir=runs_dir)
 
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     return app
