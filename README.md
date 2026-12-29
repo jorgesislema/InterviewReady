@@ -59,6 +59,15 @@ limits), and a browser-calling section (off by default) that mints a
 10-minute Twilio Voice AccessToken server-side when enabled. Screenshots
 at 360/768/1280 px live in `docs/screenshots/`.
 
+Since P15 the page is a full redesign (design tokens, own Inter font and
+SVG logo, auto light/dark, animated conversation mock-up from a real
+session, selectable category cards, score bars, plans marked
+"coming soon", strings in `app/static/i18n/en.json`). The team console at
+`/lab` (only when `LAB_TOKEN` is set) runs the simulator with a Dry/Real
+approval step, transcript + Tools/Code-checks/Judge tabs, suite runs,
+history with side-by-side comparison, Markdown/JSON export and the
+model-call budget meter. New screenshots: `docs/screenshots/p15-*.png`.
+
 ## Dry suite results (last verified run)
 
 Category `system_design`, level `intermediate`, seed 1. Dry mode is scripted
